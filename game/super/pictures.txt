@@ -1,0 +1,1 @@
+# file name in www/fig|caption|authors|journal|year|PMC ID|licence path|width|height  (CC BY or CC0 only)

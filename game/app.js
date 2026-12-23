@@ -171,7 +171,7 @@ function finish(){
   if(n){S.tot.rounds++;if(G.mode==='mix'&&ok===5&&n===5)S.tot.sweep=(S.tot.sweep||0)+1;if(G.mode==='sprint')S.best.sprint=Math.max(S.best.sprint,ok);
     gain(n>=5&&ok===n?20:0);save();if(ok/n>=.6){confetti();sound('win')}catEnd(ok,n);setTimeout(ceremony,1100)}
 }
-function close(){if(D)leave();G=null;clearInterval(clock);$('ses').hidden=true;$('red').classList.remove('on');$('veil').style.background='';show();music();ceremony()}
+function close(){if(D)leave();G=null;clearInterval(clock);clearInterval(sclk);$('ses').hidden=true;$('red').classList.remove('on');$('veil').style.background='';show();music();ceremony()}
 function hud(){
   const m=G.mode,[k]=at(),rd=red(),dots=h=>`<div class="dots">${G.steps.map(([a,id],i)=>a==='b'||a==='r'||a==='x'||isH(id)!==h?'':`<i class="${a} ${a==='q'&&id in G.res?G.res[id]?'ok':'no':a==='c'&&i<G.i?'ok':i===G.i?'now':''}"></i>`).join('')}</div>`;
   const mid=m==='cards'?`<b style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${deckName(S.sub)}</b><span class="mut" style="white-space:nowrap">${pool().filter(isDue).length} due, ${Math.max(0,Math.min(S.lim-S.newDone,pool().filter(c=>!S.c[c.id]).length))} new</span>`
@@ -183,9 +183,10 @@ function hud(){
 const LET='ABCD';
 function draw(){
   if(!G)return;clearInterval(clock);calm_();
-  const el=$('ses'),[k,id]=at();el.hidden=false;for(const v of['play','cards','store','me'])$(v).hidden=true;$('tabs').hidden=true;
+  const el=$('ses'),[k,id]=at();el.hidden=false;el.classList.remove('sup');for(const v of['play','cards','store','me'])$(v).hidden=true;$('tabs').hidden=true;
   const arena=k!=='c';el.classList.toggle('dark',arena);const rd=red();el.classList.toggle('boss',rd);$('red').classList.toggle('on',rd);
   $('veil').style.background=arena?'linear-gradient(rgba(16,6,34,.25),rgba(16,6,34,.62))':'light-dark(rgba(255,255,255,.3),rgba(10,6,20,.55))';
+  if(G.mode==='super'){scene(artOf('All',wkNo()));el.classList.add('dark','sup');$('veil').style.background='rgba(12,8,24,.8)';sview();music();return}
   if(id)scene(sceneOf(id));
   if(k==='c')el.innerHTML=hud()+cardView(id);
   if(k==='r')el.innerHTML=hud()+`<div class="glass end offer"><svg class="ecg" viewBox="0 0 300 60" aria-hidden="true"><path pathLength="1" d="M0 34h70l8-8 8 8h14l6 8 10-40 11 54 7-22h22l10-12 12 12h122"/></svg><h2 class="res">Code Red</h2><p>5 very hard questions have come in. 60 seconds each. <b>Double XP.</b> Get 4 right to win a crate with a chance of a Mythic skin.</p><p class="mut">Your round waits for you.</p><button class="go" data-a="red">Take Code Red</button><button class="soft" data-a="calm">Continue my round</button></div>`;
@@ -268,7 +269,7 @@ function home(){
   $('topic').innerHTML=`<span>${deckName(S.topic)}</span><span class="mut">Change</span>`;
   $('modes').innerHTML=[['quiz',I.list,'Quiz','10 questions'],['sprint',I.clock,'Sprint',S.best.sprint?'Best: '+S.best.sprint+' right':'90 seconds'],['fix',I.fix,'Mistakes',m?m+' to fix':'None yet']].map(([k,i,a,b])=>`<button class="glass" data-play="${k}">${ico(i)}<span>${a}<small>${b}</small></span></button>`).join('');
   const nm=nextMedal();$('next').hidden=!nm;if(nm){const p=[...MEDAL].reverse().find(m=>m.xp<nm.xp)?.xp||0;$('next').dataset.b=nm.k;$('next').innerHTML=`${slot(nm.k)}<span><b>${nm.xp-S.xp} XP to ${nm.n}</b><span class="trk"><u style="width:${Math.max(4,(S.xp-p)/(nm.xp-p)*100)}%"></u></span></span>`}
-  $('lbt').innerHTML=lbTile();$('duelS').textContent=S.duel.w?S.duel.w+(S.duel.w===1?' win':' wins')+' so far':'Live rival or the computer';fill();
+  supTile();$('lbt').innerHTML=lbTile();$('duelS').textContent=S.duel.w?S.duel.w+(S.duel.w===1?' win':' wins')+' so far':'Live rival or the computer';fill();
   const d=new Date(),wk=(d.getDay()+6)%7;
   $('today').innerHTML=`<div class="line"><h3>${n>=GOAL?'Daily goal done':'Daily goal'}</h3><b>${n} of ${GOAL}</b></div><div class="trk"><u style="width:${Math.min(100,n/GOAL*100)}%"></u></div><div class="line"><h3>${streak()}-day streak</h3><span class="mut">${n?'Safe for today':'One card or question keeps it'}</span></div><p class="mut">${S.goalDay===t?`Today's crate is yours. `:'Finish the goal for a Ward crate. '}${(x=>`Golden crate at ${x} days.`)((Math.floor((streak()+(S.goalDay===t?0:-1))/7)+1)*7)}</p><div class="week">${[...'MTWTFSS'].map((x,i)=>{const k=t-wk+i,y=did(k)>0;return`<span>${x}<i class="${y?'y':''} ${i===wk?'t':''}">${y?ico(I.ok):''}</i></span>`}).join('')}</div>`;
 }
@@ -309,7 +310,7 @@ function parse(txt){
   for(const k of EB.keys()){const x=o.ev?.[k];if(x&&num(x.p)&&num(x.n)&&num(x.d))out.ev[k]={p:x.p,n:x.n,d:x.d}}
   out.bad=[...MEDAL.map(m=>m.k),...BADGE.map(b=>b[0]),...[...EB.keys()].map(k=>'ev:'+k)].filter(k=>Array.isArray(o.bad)&&o.bad.includes(k));for(const k of out.bad)if(num(o.got?.[k]))out.got[k]=o.got[k];for(const k of['w','l','d','run','live'])if(num(o.duel?.[k]))out.duel[k]=o.duel[k];out.nick=typeof o.nick==='string'?o.nick.slice(0,14):'';for(const k of['spent','cred','ap','ad','an','rd'])if(num(o[k]))out[k]=Math.min(1e7,o[k]);for(const k in BOX){out.cr[k]=num(o.cr?.[k])?Math.min(999,Math.floor(o.cr[k])):0;if(num(o.pity?.[k]))out.pity[k]=Math.floor(o.pity[k])}
   const list=x=>Array.isArray(x)?x:[];out.own=ITEMS.map(i=>i.id).filter(i=>list(o.own).includes(i));out.sold=out.bad.filter(k=>list(o.sold).includes(k)&&worth(k));out.wear=out.bad.includes(o.wear)?o.wear:'';for(const c in CAT)if(out.own.includes(o.eq?.[c]))out.eq[c]=o.eq[c];
-  out.snd=S.snd;out.hap=S.hap;out.mus=S.mus;out.vol=S.vol;out.sfx=S.sfx;out.hs=S.hs;out.dr=S.dr;out.kt=S.kt;return out;
+  exParse(o,out);out.snd=S.snd;out.hap=S.hap;out.mus=S.mus;out.vol=S.vol;out.sfx=S.sfx;out.hs=S.hs;out.dr=S.dr;out.kt=S.kt;return out;
 }
 const act={calm(){if(moving)return;G.steps.splice(G.i,1);step()},red:takeRed,back(){go(0,next)},close,next,undo,flip,
   hide:()=>$('sheet').close(),

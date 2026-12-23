@@ -41,3 +41,6 @@ The source is in `game/`. Edit it there, run `sh game/build.sh`, then `npx cap s
 
 ## Imported Anki decks
 Decks are read and kept on the phone. They are never uploaded.
+
+## Super Test
+Two full exam papers open every weekend. The question bank and how to update it: `game/super/README.md`.

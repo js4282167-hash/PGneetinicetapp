@@ -48,7 +48,7 @@ function kface(){const b=$('kfab');b.innerHTML=catSvg(bid(),'face').replace('vie
 function kwake(id=bid()){if(K.p&&K.id===id)return;K.p?.stop();K.id=id;K.p=puppet($('kbox'),id)}
 function khide(now){clearTimeout(K.off);const e=$('kitty');$('kbub').hidden=true;if(S.kt?.mn){kfold();return}if(kmode()===2&&!now&&!quiet()){K.on=1;idle();return}K.on=0;K.p?.stop();K.p=null;e.classList.add('bye');setTimeout(()=>{if(!K.on&&!S.kt?.mn){e.hidden=true;$('kbox').innerHTML=''}},still.matches?0:260)}
 function kfold(){K.p?.stop();K.p=null;$('kbox').innerHTML='';$('kbox').hidden=$('kmin').hidden=$('kbub').hidden=true;$('kfab').hidden=false;$('kitty').hidden=false;$('kitty').classList.remove('bye');kface();kplace()}
-const quiet=()=>!!(D&&D.phase!=='end'&&D.phase!=='lobby')||!!G&&(G.mode==='sprint'&&at()[0]!=='e'||red()&&G.pick===null)||$('box').open||!!$('boot')&&!$('boot').hidden&&getComputedStyle($('boot')).display!=='none';
+const quiet=()=>!!(D&&D.phase!=='end'&&D.phase!=='lobby')||!!G&&(G.mode==='super'||G.mode==='sprint'&&at()[0]!=='e'||red()&&G.pick===null)||$('box').open||!!$('boot')&&!$('boot').hidden&&getComputedStyle($('boot')).display!=='none';
 /* the kitten turns up: mood s, p or i, and a line */
 function meet(mood,k,own){
   if(!kmode()||quiet())return;clearTimeout(K.wait);K.last=Date.now();const txt=line_(k,own);

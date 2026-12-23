@@ -21,7 +21,7 @@ function blend(a,b){
   for(const f of['xl','log','qlog','tot','best','duel'])for(const[k,v]of Object.entries(z[f]))o[f][k]=max(o[f][k],v);
   for(const k of['xp','spent','cred','goalDay'])o[k]=max(o[k],z[k]);
   for(const k of['own','bad','sold','lbc','noq'])if(o[k]||z[k])o[k]=[...new Set([...(o[k]||[]),...(z[k]||[])])];for(const[k,v]of Object.entries(z.got))o.got[k]=o.got[k]?Math.min(o.got[k],v):v;
-  for(const[k,v]of Object.entries(z.ev))if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]=v;return o;
+  for(const[k,v]of Object.entries(z.ev))if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]=v;exBlend(o,z);return o;
 }
 /* bring this phone and the ID into step. Returns true when they agree */
 async function sync(){

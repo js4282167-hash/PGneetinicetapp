@@ -45,7 +45,7 @@ const MU={k:null,bus:null,n:0,t:0,iv:0};
 const level_=()=>{if(MU.bus){const g=MU.bus.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(S.vol*3,t,.1)}};
 let hear=0;
 function preview(){clearTimeout(hear);hear=0;music();if(S.mus){hear=setTimeout(()=>{hear=0;music()},6e3);music()}} // a short sample while changing settings
-function theme(){
+function theme(){if(G?.mode==='super')return null;
   if(document.hidden||!S.mus)return null;const own=eq('track');
   if(demoK)return demoK;if(D)return['vs','q','r'].includes(D.phase)?'duel':'lobby';
   if(!G)return hear&&view==='me'?'All':null;const[k,id]=at();if(red())return'boss';if(k==='r')return MU.k||'All';if(G.mode==='sprint')return k==='q'?'sprint':'All';if(own!=='std')return own;

@@ -16,3 +16,4 @@ android/local.properties
 *.apkg
 *.colpkg
 game/index.html
+game/super-data.js
