@@ -1,0 +1,8 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.ENT||=[]).push(
+[5454,0,"22 y/o man got hit in the face by basketball. Anterior rhinoscopy reveals no bleeding. There is soft, fluctuant swelling of the septum bilaterally.<br>Dx?","<b>Septal hematoma</b>",["Septal hematoma","Nasal polyp","Deviated septum","Rhinosporidiosis"],0],
+[5474,0,"Tragal tenderness is clasically seen in ______","<b>otitis externa</b>",["Otitis externa","Otitis media","Mastoiditis","Otosclerosis"],"Tragal tenderness is clasically seen in <b>otitis externa</b>"],
+[5506,1,"Characteristic voice in patients of adenoid hypertrophy is ______","<b>rhinolalia clausa</b>",["Rhinolalia clausa","Rhinolalia aperta","Hot potato voice","Hoarseness"],"Characteristic voice in patients of adenoid hypertrophy is <b>rhinolalia clausa</b>"],
+[5534,1,"BC>AC in right ear. AC>BC in left ear. Weber lateralizes to the right ear. Dx?","<b>CHL of right ear</b>",["CHL of right ear","SNHL of right ear","CHL of left ear","SNHL of left ear"],0],
+[5714,1,"Why should a battery stuck in nose removed urgently?","<b>Battery can leak and cause tissue necrosis</b>",["Battery can leak and cause tissue necrosis","It can cause sneezing","It blocks the sinus","It attracts insects"],0],
+[5719,2,"One way of differentiating HSV -1 infection and Herpangina on oral examination is that HSV-1 vesicles/ulcers are located on [anterior/posterior] oropharynx","<b>anterior</b>",["Anterior","Posterior"],"One way of differentiating HSV -1 infection and Herpangina on oral examination is that HSV-1 vesicles/ulcers are located on <b>anterior</b> oropharynx"]);

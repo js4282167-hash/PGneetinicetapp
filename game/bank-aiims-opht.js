@@ -1,0 +1,17 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.Ophthalmology||=[]).push(
+[7024,1,"In Keratoconus, epithelial iron ring surrounds the base of cone. It is called ______ Ring.","<b>Fleischer</b>",["Fleischer","Kayser-Fleischer","Stocker","Hudson-Stahli"],"In Keratoconus, epithelial iron ring surrounds the base of cone. It is called <b>Fleischer</b> Ring."],
+[7034,1,"In serous retinopathy, the fluid accumulates in the ______ space","<b>subretinal</b>",["Subretinal","Vitreous","Suprachoroidal","Sub-Tenon"],"In serous retinopathy, the fluid accumulates in the <b>subretinal</b> space"],
+[7036,2,"Is blind spot enlarged in hypoplasia of optic disc?","<b>NO</b>",0,0],
+[7367,2,"In Horner's syndrome, will phenylephrine drops cause pupillary dilation?","<b>Yes</b>",0,0],
+[7368,2,"In Horner's syndrome, will cocaine drops cause pupillary dilation?","<b>NO</b>",0,0],
+[7369,2,"In Horner's syndrome with injury to 3rd order neurons, will amphetamine drops cause pupillary dilation?","<b>NO</b>",0,0],
+[7371,2,"What is the response of horner syndrome pupil to apraclonidine?","<b>Dilate</b>",["Dilate","Constrict","No change","Turns oval"],0],
+[7372,1,"Adie pupil is due to damage to the ______ neurons","<b>post-ganglionic parasympathetic</b>",["Post-ganglionic parasympathetic","Pre-ganglionic parasympathetic","Sympathetic","Optic"],"Adie pupil is due to damage to the <b>post-ganglionic parasympathetic</b> neurons"],
+[7373,2,"What test do you do to test adie pupils?","<b>0.1% Pilocarpine</b>",["0.1% Pilocarpine","1% Pilocarpine","4% Cocaine","10% Phenylephrine"],0],
+[7374,2,"What drug can you put in eyes to differentiate between<br>1) Mydriasis due to accidnetal application of anti-muscarinic drug, and<br>2) Mydriasis due to CN3 palsy<br>______","<b>1% Pilocarpine</b>",["1% Pilocarpine","0.1% Pilocarpine","4% Cocaine","Apraclonidine"],"What drug can you put in eyes to differentiate between<br>1) Mydriasis due to accidnetal application of anti-muscarinic drug, and<br>2) Mydriasis due to CN3 palsy<br><b>1% Pilocarpine</b>"],
+[7813,2,"ETDRS study was a clinical trial that studied the effect of photocoagulation on ______","<b>diabetic macular edema</b>",["Diabetic macular edema","Central vein occlusion","Macular hole","Glaucoma"],"ETDRS study was a clinical trial that studied the effect of photocoagulation on <b>diabetic macular edema</b>"],
+[7815,2,"The centre for vertical gaze is which nucleus?","<b>Rostral interstitial nucleus of the MLF</b><br>It sits in the midbrain. The interstitial nucleus of Cajal holds the gaze there.",["Rostral interstitial nucleus of the MLF","PPRF","Abducens nucleus","Superior olivary nucleus"],"It sits in the midbrain. The interstitial nucleus of Cajal holds the gaze there."],
+[7817,1,"Feathery margins is a feature of ______ corneal ulcer","<b>fungal</b>",["Fungal","Bacterial","Viral","Acanthamoeba"],"Feathery margins is a feature of <b>fungal</b> corneal ulcer"],
+[7818,1,"Treatment of bacterial endophthalmitis is ______ and ______","<b>intravitreal antibiotics, vitrectomy</b>",["Intravitreal antibiotics, vitrectomy","Oral antibiotics, eye pad","Topical steroids, laser","IV antifungals, enucleation"],0],
+[7821,1,"MC lacrimal gland tumor is ______","<b>pleomorphic adenoma</b>",["Pleomorphic adenoma","Adenoid cystic carcinoma","Lymphoma","Mucoepidermoid carcinoma"],"MC lacrimal gland tumor is <b>pleomorphic adenoma</b>"]);

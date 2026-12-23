@@ -1,0 +1,8 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.ENT||=[]).push(
+[3204,1,"Surgery done to widen the cartilagenous part of the external auditory canal is ______","<b>meatoplasty</b>",["Meatoplasty","Canaloplasty","Stapedotomy","Tympanoplasty"],"Surgery done to widen the cartilagenous part of the external auditory canal is <b>meatoplasty</b>"],
+[3205,1,"Surgery for atrophic rhinitis is ______","<b>young's operation</b>",["Young's operation","Caldwell-Luc operation","Killian operation","Septoplasty"],"Surgery for atrophic rhinitis is <b>young's operation</b>"],
+[3206,1,"Pott's puffy tumor is ______ of the frontal bone","<b>subperiosteal abscess</b>",["Subperiosteal abscess","Tumour","Osteoma","Mucocele only"],"Pott's puffy tumor is <b>subperiosteal abscess</b> of the frontal bone"],
+[3209,1,"Elongated Styloid process can impinge upon glossopharyngeal nerve leading to styalgia (______ syndrome)","<b>Eagle</b>",["Eagle","Frey","Trotter","Costen"],"Elongated Styloid process can impinge upon glossopharyngeal nerve leading to styalgia (<b>Eagle</b> syndrome)"],
+[3347,1,"Dohlman's procedure is done for ______","<b>Zenker's diverticulum</b>",["Zenker's diverticulum","Achalasia","Laryngeal web","Oesophageal cancer"],"Dohlman's procedure is done for <b>Zenker's diverticulum</b>"],
+[3376,1,"______ is a combination of herpes zoster(shingles) and facial nerve palsy","<b>Ramsay hunt syndrome</b>",["Ramsay hunt syndrome","Bell palsy","Melkersson-Rosenthal syndrome","Gradenigo syndrome"],"<b>Ramsay hunt syndrome</b> is a combination of herpes zoster(shingles) and facial nerve palsy"]);

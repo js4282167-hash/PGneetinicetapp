@@ -1,0 +1,9 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.Psychiatry||=[]).push(
+[3221,2,"Maximum period of voluntary self admission under mental health act 2017 is ______","<b>30 days</b>",["30 days","15 days","60 days","90 days"],"Maximum period of voluntary self admission under mental health act 2017 is <b>30 days</b>"],
+[3222,0,"______ is the scientific name for sleep walking","<b>Somnambulism</b>",["Somnambulism","Somniloquy","Bruxism","Narcolepsy"],"<b>Somnambulism</b> is the scientific name for sleep walking"],
+[3224,0,"Scientific name of fear of heights is ______","<b>acrophobia</b>",["Acrophobia","Agoraphobia","Claustrophobia","Xenophobia"],"Scientific name of fear of heights is <b>acrophobia</b>"],
+[3225,0,"Scientific name of fear of open or crowded places is ______","<b>agoraphobia</b>",["Agoraphobia","Acrophobia","Claustrophobia","Social phobia"],"Scientific name of fear of open or crowded places is <b>agoraphobia</b>"],
+[3226,1,"______ was previously known as minimal brain dysfunction","<b>ADHD</b>",["ADHD","Autism","Tourette syndrome","Conduct disorder"],"<b>ADHD</b> was previously known as minimal brain dysfunction"],
+[3227,1,"Seman's squeeze technique is used for ______","<b>premature ejaculation</b>",["Premature ejaculation","Erectile dysfunction","Vaginismus","Delayed ejaculation"],"Seman's squeeze technique is used for <b>premature ejaculation</b>"],
+[3229,1,"Emotional release and discharge after conciously reliving a painful experience that has been repressed is known as ______","<b>abreaction</b>",["Abreaction","Catharsis denial","Transference","Suppression"],"Emotional release and discharge after conciously reliving a painful experience that has been repressed is known as <b>abreaction</b>"]);

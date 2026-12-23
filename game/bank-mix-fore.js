@@ -1,0 +1,6 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS["Forensic Medicine"]||=[]).push(
+[5384,1,"Active principle of dhatura is hyoscine(scopolamine) and ______","<b>atropine</b>",["Atropine","Strychnine","Nicotine","Aconitine"],"Active principle of dhatura is hyoscine(scopolamine) and <b>atropine</b>"],
+[5385,0,"______ poisoning mimics tetanus disease","<b>Strychnine</b>",["Strychnine","Dhatura","Opium","Organophosphate"],"<b>Strychnine</b> poisoning mimics tetanus disease"],
+[5672,1,"Surgeon accidentally left a cotton swab inside the abdominal cavity. This pattern of negligence is called ______ (forensic principle).","<b>Res Ipsa Loquitor</b>",["Res Ipsa Loquitor","Contributory negligence","Volenti non fit injuria","Novus actus interveniens"],"Surgeon accidentally left a cotton swab inside the abdominal cavity. This pattern of negligence is called <b>Res Ipsa Loquitor</b>."],
+[5710,2,"Under the BNS 2023 (section 116), pain that keeps a person from normal work for how many days makes a hurt grievous?","<b>15 days</b><br>The old IPC section 320 said 20 days.",["15 days","7 days","20 days","30 days"],"The old IPC section 320 said 20 days."]);

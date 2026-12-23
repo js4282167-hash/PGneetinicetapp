@@ -1,0 +1,20 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.Pathology||=[]).push(
+[3000,1,"______ ring and Mesenteric nodes are commonly involved in Non-Hodgkin Lymphoma, and help to differentiate it from Hodgkin Lymphoma.","<b>Waldeyer</b>",["Waldeyer","Para-aortic","Cervical","Axillary"],"<b>Waldeyer</b> ring and Mesenteric nodes are commonly involved in Non-Hodgkin Lymphoma, and help to differentiate it from Hodgkin Lymphoma."],
+[3002,0,"Extranodal presentation is common in [Hodgkin/Non-Hodgkin] Lymphoma","<b>Non-Hodgkin</b>",["Non-Hodgkin","Hodgkin"],"Extranodal presentation is common in <b>Non-Hodgkin</b> Lymphoma"],
+[3174,2,"MC sarcoma in adults is ______","<b>liposarcoma</b>",["Liposarcoma","Leiomyosarcoma","Synovial sarcoma","Osteosarcoma"],"MC sarcoma in adults is <b>liposarcoma</b>"],
+[3176,2,"Retroperitoneal mass with 12:16 translocation is likely to be ______","<b>myxoid liposarcoma</b>",["Myxoid liposarcoma","Synovial sarcoma","Ewing sarcoma","Alveolar rhabdomyosarcoma"],"Retroperitoneal mass with 12:16 translocation is likely to be <b>myxoid liposarcoma</b>"],
+[3179,1,"Type of anemia likely to be seen in lead poisoning:<br>______","<b>Sideroblastic anemia (type of microcytic anemia)</b>",["Sideroblastic anemia (type of microcytic anemia)","Megaloblastic anemia","Aplastic anemia","Hemolytic anemia only"],"Type of anemia likely to be seen in lead poisoning:<br><b>Sideroblastic anemia (type of microcytic anemia)</b>"],
+[3184,1,"______ syndrome is aka progeria of adulthood.","<b>Werner</b>",["Werner","Hutchinson-Gilford","Bloom","Cockayne"],"<b>Werner</b> syndrome is aka progeria of adulthood."],
+[3185,2,"In Werner Syndrome, there is a mutation of ______","<b>DNA helicase</b>",["DNA helicase","Lamin A","Fibrillin","Telomerase"],"In Werner Syndrome, there is a mutation of <b>DNA helicase</b>"],
+[3188,0,"An ______ is a graft of tissue between two individuals who are genetically identical (i.e. monozygotic twins)","<b>Isograft</b>",["Isograft","Allograft","Xenograft","Autograft"],"An <b>Isograft</b> is a graft of tissue between two individuals who are genetically identical (i.e. monozygotic twins)"],
+[3189,0,"______ is a graft which is given from an animal to human","<b>Xenograft</b>",["Xenograft","Isograft","Allograft","Autograft"],"<b>Xenograft</b> is a graft which is given from an animal to human"],
+[3190,0,"______ are grafts transferred from the same individual.","<b>Autografts</b>",["Autografts","Isografts","Allografts","Xenografts"],"<b>Autografts</b> are grafts transferred from the same individual."],
+[3191,0,"Name of the fusion protein formed due to 15:17 translocation in AML?","<b>PML/RARA</b>",["PML/RARA","BCR/ABL","EWS/FLI1","RUNX1/RUNX1T1"],0],
+[3194,1,"Gene abnormality in fragile X syndorme?","<b>FMR1 gene</b>",["FMR1 gene","HTT gene","DMPK gene","FXN gene"],0],
+[3195,1,"What is the trinucleotide repeat in fragile X syndrome?","<b>CGG</b>",["CGG","CAG","CTG","GAA"],0],
+[3198,1,"What is the tumor which one must know which causes purely osteoblastic metastasis/<br>______","<b>Prostate</b>",["Prostate","Kidney","Thyroid","Lung"],"What is the tumor which one must know which causes purely osteoblastic metastasis/<br><b>Prostate</b>"],
+[3200,1,"______ giant cells are seen in Measles","<b>Warthin-Finkeldey</b>",["Warthin-Finkeldey","Touton","Langhans","Reed-Sternberg"],"<b>Warthin-Finkeldey</b> giant cells are seen in Measles"],
+[3201,1,"The maximum duration for TRALI to ccur after blood transfusion is ______","<b>6 hours</b>",["6 hours","48 hours","7 days","14 days"],"The maximum duration for TRALI to ccur after blood transfusion is <b>6 hours</b>"],
+[3202,1,"What host factor predisposes them to graft vs host disease?","<b>Immunocompromised</b>",["Immunocompromised","Diabetes","Obesity","Asthma"],0],
+[3306,1,"IgG-mediated immune hemolytic anemia causes ______ hemolysis","<b>extravascular</b>",0,"IgG-mediated immune hemolytic anemia causes <b>extravascular</b> hemolysis"]);

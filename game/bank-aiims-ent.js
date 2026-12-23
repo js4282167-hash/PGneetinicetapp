@@ -1,0 +1,13 @@
+// Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
+(BROS.ENT||=[]).push(
+[7800,1,"Is fossa of rosenmuller visualized in posterior rhinoscopy?","<b>Yes</b>",0,0],
+[7801,1,"Is torus tubaris visualized in posterior rhinoscopy?","<b>Yes</b>",0,0],
+[7802,2,"Superior semicircular canal dehiscence syndome can cause [conductive/sensorineural] hearing loss","<b>conductive</b>",["Conductive","Sensorineural"],"Superior semicircular canal dehiscence syndome can cause <b>conductive</b> hearing loss"],
+[7803,1,"In ______ test in normal ear, when the pressure in the EAC is raised by siegel speculum, the tympanic membrane is pushed inwards and the bone conduction decreases.","<b>Gelle</b>",["Gelle","Rinne","Weber","Schwabach"],"In <b>Gelle</b> test in normal ear, when the pressure in the EAC is raised by siegel speculum, the tympanic membrane is pushed inwards and the bone conduction decreases."],
+[7804,1,"In otosclerosis, the Gelle test is [+ve/-ve]","<b>negative</b>",0,"In otosclerosis, the Gelle test is <b>negative</b>"],
+[7805,2,"What would be the stage of the following oral tumor:<br>Size 2-4 cm<br>Depth &lt;10mm<br>______","<b>Stage 2</b>",["Stage 2","Stage 1","Stage 3","Stage 4"],"What would be the stage of the following oral tumor:<br>Size 2-4 cm<br>Depth &lt;10mm<br><b>Stage 2</b>"],
+[7808,2,"Juvenile nasopharyngeal angiofibroma with extension into the sphenoid sinus will be staged as stage ______","<b>IB</b>",["IB","IA","IIA","III"],"Juvenile nasopharyngeal angiofibroma with extension into the sphenoid sinus will be staged as stage <b>IB</b>"],
+[7809,2,"Involvement of [pre/post]-styloid compartment can lead to trismus.","<b>pre</b>",["Pre","Post"],"Involvement of <b>pre</b>-styloid compartment can lead to trismus."],
+[7810,2,"Vocal cord palsy can be seen in infection of [pre/post]-styloid compartment of paraphyryngeal space.","<b>post</b>",["Post","Pre"],"Vocal cord palsy can be seen in infection of <b>post</b>-styloid compartment of paraphyryngeal space."],
+[7811,2,"Horner syndrome can be seen in infection of [pre/post]-styloid compartment of paraphyryngeal space.","<b>post</b>",["Post","Pre"],"Horner syndrome can be seen in infection of <b>post</b>-styloid compartment of paraphyryngeal space."],
+[7812,2,"Prolapse of tonsils and tonsillar fossa can be seen in infection of [pre/post]-styloid compartment of paraphyryngeal space.","<b>pre</b>",["Pre","Post"],"Prolapse of tonsils and tonsillar fossa can be seen in infection of <b>pre</b>-styloid compartment of paraphyryngeal space."]);
