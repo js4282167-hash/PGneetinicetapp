@@ -1,0 +1,20 @@
+# Builds WardRush.ipa without an Apple membership. It is unsigned: a tool such as Sideloadly signs it with your own Apple ID when it installs it
+name: iPhone file
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx cap sync ios
+      - run: |
+          xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/app.xcarchive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir Payload && cp -R "$RUNNER_TEMP"/app.xcarchive/Products/Applications/*.app Payload/ && zip -qry WardRush.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: WardRush-iPhone, path: WardRush.ipa }
