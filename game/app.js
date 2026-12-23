@@ -143,7 +143,7 @@ function play(mode){
 }
 const at=()=>G.steps[G.i]||['e'];
 /* Code Red steps: r = the offer, H questions, x = the result. Then the round goes on */
-const isH=id=>id?.[0]==='H',red=()=>!!G&&(at()[0]==='x'||at()[0]==='q'&&isH(at()[1]));
+const isH=id=>id?.[0]==='H'||!!G?.hx?.includes(id),red=()=>!!G&&(at()[0]==='x'||at()[0]==='q'&&isH(at()[1]));
 const tally=h=>{const v=Object.entries(G.res).filter(([k])=>isH(k)===h);return[v.filter(x=>x[1]).length,v.length]};
 function sweep(on,then){ // the glass wave that carries one theme into the other
   const e=$('wave');if(still.matches||!e.animate){then();return}
@@ -155,7 +155,7 @@ const go=(on,f)=>{if(moving)return;moving=1;const g=G;sweep(on,()=>{moving=0;if(
 function takeRed(){
   played('red');
   const r=q=>{const x=S.q[q.id];return!x?0:x.box?2+x.box:1};
-  sound('alarm');buzz('alarm');go(1,()=>{G.xp0=G.xp;G.steps.splice(G.i,1,...shuf([...HQ]).sort((a,b)=>r(a)-r(b)).slice(0,5).map(q=>['q',q.id]),['x']);step()});
+  sound('alarm');buzz('alarm');go(1,()=>{G.xp0=G.xp;const had=new Set(G.steps.map(x=>x[1])),hx=shuf([...HQ,...shuf(QS.filter(q=>q.k&&q.o.length>3&&lvOf(q)===2&&inT(q,S.topic)&&!had.has(q.id))).slice(0,HQ.length)]).sort((a,b)=>r(a)-r(b)).slice(0,5).map(q=>q.id);G.hx=hx;G.steps.splice(G.i,1,...hx.map(i=>['q',i]),['x']);step()});
 }
 function step(){
   G.shown=false;G.pick=null;G.order=null;
@@ -231,7 +231,7 @@ function figure(id){const f=FIG[id];return`<button class="fig" data-f="${id}" ar
 function zoom(id){const f=FIG[id];sheet(`<img class="full" src="fig/${id}.jpg" width="${f[6]}" height="${f[7]}" alt="${f[0]}"><h3>${f[0]}</h3><p class="mut">${f[1]}, ${f[2]}, ${f[3]}. <a href="https://pmc.ncbi.nlm.nih.gov/articles/${f[4]}/" target="_blank" rel="noopener">Open the article</a>. Resized, used under <a href="https://creativecommons.org/${f[5]}/" target="_blank" rel="noopener">${f[5][0]==='l'?'CC BY '+f[5].slice(12):'CC0'}</a>.</p><button class="soft" data-a="hide">Close</button>`)}
 function quizView(q){
   const p=G.pick;
-  return`<div class="arena"><div class="qq glass" ${p===null?'':'style="animation:none"'}>${q.q}</div>${G.order.map((o,i)=>`<label class="opt ${p===null?'':o===0?'ok':o===p?'no':'off'}"><input type="checkbox" switch data-o="${o}" ${p===null?'':'disabled'}><i>${p!==null&&o===0?'✓':p===o?'✕':LET[i]}</i><span>${q.o[o]}</span></label>`).join('')}</div>`
+  return`<div class="arena"><div class="qq glass" ${p===null?'':'style="animation:none"'}>${lvOf(q)===null?'':`<small class="lv l${lvOf(q)}">${LV[lvOf(q)]}</small>`}${q.q}</div>${G.order.map((o,i)=>`<label class="opt ${p===null?'':o===0?'ok':o===p?'no':'off'}"><input type="checkbox" switch data-o="${o}" ${p===null?'':'disabled'}><i>${p!==null&&o===0?'✓':p===o?'✕':LET[i]}</i><span>${q.o[o]}</span></label>`).join('')}</div>`
     +(p===null?'':`<div class="glass why" role="status"><h3>${p<0?'Time is up. ':''}${p===0?['Correct','Nailed it','Spot on'][G.i%3]:'Answer: '+q.o[0]}</h3>${FIG[q.id]?`<div class="wy"><p>${q.w}</p>${figure(q.id)}</div>`:`<p>${q.w}</p>`}${source(q.id)}${q.u?`<p class="mut sm">Made from your card.</p><button class="soft" data-nq="${q.id}">Bad question? Remove it</button>`:''}<button class="go" data-a="next">Continue</button></div>`);
 }
 function mark(id,ok){

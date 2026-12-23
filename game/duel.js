@@ -3,7 +3,7 @@ const HURT=8,LIFE=[[60,'Quick'],[100,'Normal'],[200,'Long'],[0,'No knockout']];
 const rules=n=>({s:S.dr.s,h:S.dr.h||n*28}); // 28 is the most a player can lose in one question, so nobody is knocked out
 const clampR=r=>({s:Math.max(5,Math.min(60,Math.round(+r?.s)||15)),h:Math.max(40,Math.min(600,Math.round(+r?.h)||100))});
 let D=null,room=null,roomSt='wait',dc=0;
-const liveBank=()=>{const b=bank().filter(q=>!q.u);return b.length?b:QS.filter(q=>!q.u)}; // a live rival does not have your decks
+const liveBank=()=>{const b=bank().filter(q=>!q.u&&!q.k);return b.length?b:QS.filter(q=>!q.u&&!q.k)}; // a live rival does not have your decks, and may have an older version without the bank questions
 const esc=s=>String(s??'').replace(/[\u0000-\u001f]/g,'').slice(0,14).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const others=()=>room?room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'):[],mine=()=>room?.peers().find(p=>p.sameTab);
 const pub=o=>room?.presence(o).catch(()=>{});
