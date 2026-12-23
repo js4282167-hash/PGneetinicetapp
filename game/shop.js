@@ -35,7 +35,7 @@ function sfx(k,u=1){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.
 const tag=r=>`<span class="rar" style="--rc:${RCOL[r]}">${RAR[r]}</span>`;
 const cslot=k=>{const u=shots['box'+k];return`<img class="mdl bx" data-k="box${k}" alt="" ${u?`src="${u}"`:''}>`};
 function store(){
-  scene('dna');dress();$('bal').innerHTML=`${nf(bal())} XP`;
+  scene(artOf('All',today()+3));dress();$('bal').innerHTML=`${nf(bal())} XP`;
   $('evs2').innerHTML=live().map(banner).join('');$('boxes').innerHTML=Object.entries(BOX).filter(([,b])=>!b.ev).map(([k,b])=>{const n=S.cr[k]||0,left=b.cap-(S.pity[k]||0),t=best_(k);
     return`<div class="crate c_${k}">${cslot(k)}<div><h3>${b.n}</h3><p class="mut">${b.how}, or buy one</p></div>${n?`<button class="go" data-o3="${k}">Open${n>1?` (${n})`:''}</button>`:`<button class="go" data-buy="${k}" ${bal()<b.price?'disabled':''}>${nf(b.price)} XP</button>`}<button class="soft" data-odds="${k}">What's inside</button><p class="mut sm">${left<=1?`Next one has a ${RAR[t]} skin`:`${RAR[t]} within ${left} crates`}</p></div>`}).join('');
   $('kroom').innerHTML=`<div class="line"><h2>${BREED[bid()].n}</h2><span class="mut">${TEMPER[BREED[bid()].h]}</span></div>${playroom(bid(),1)}`;

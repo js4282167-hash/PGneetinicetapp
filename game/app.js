@@ -17,13 +17,13 @@ const CM=new Map(CARDS.map(c=>[c.id,c])),QM=new Map([...QS,...HQ].map(q=>[q.id,q
 const names=[...new Set(CARDS.map(c=>c.s))].sort(),subs=['All','My bookmarks',...names],topics=['All','My bookmarks',...names];
 if(!subs.includes(S.sub))S.sub='All';if(!topics.includes(S.topic))S.topic='All';
 const deckName=s=>s==='All'?'All subjects':s;
-const sceneOf=id=>QM.get(id)?.v||SCENE[CM.get(id)?.s||QM.get(id)?.s]||'tissue';
+const sceneOf=id=>{const a=CM.get(id),b=QM.get(id);return artFor((b||a)?.s,id,b?b.q+' '+b.o[0]:a?a.f+' '+a.b:'')},topicArt=()=>artOf(S.topic,today()+(S.tot?.rounds||0));
 const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I={x:'M6 6l12 12M18 6 6 18',undo:'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12',list:'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01',clock:'M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6',fix:'M4 12a8 8 0 1 0 3-6.200M4 4v5h5',ok:'M5 13l4 4L19 7'};
 I.undo='M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3';
 
 /* backgrounds */
-const uri={},pic=v=>uri[v]||(uri[v]=`url("data:image/svg+xml,${encodeURIComponent(SC[v]())}")`);
+const uri={},pic=v=>uri[v=SC[v]?v:ARTK[0]]||(uri[v]=`url("data:image/svg+xml,${encodeURIComponent(SC[v]())}")`);
 let layer=0,sc='';
 function scene(v){if(v===sc)return;sc=v;layer^=1;$('b'+layer).style.backgroundImage=pic(v);$('b'+layer).classList.add('on');$('b'+(layer^1)).classList.remove('on');drift(v)}
 
@@ -262,7 +262,7 @@ function show(){calm_();
   ({play:home,cards:decks,store,me})[v]();
 }
 function home(){
-  const l=level(),t=today(),n=did(t),m=missed().length,v=SCENE[S.topic],seen=bank().filter(q=>S.q[q.id]).length;scene(v);
+  const l=level(),t=today(),n=did(t),m=missed().length,v=topicArt(),seen=bank().filter(q=>S.q[q.id]).length;scene(v);
   $('chip').innerHTML=`${holds(S.wear)?`${slot(S.wear)}Level ${l.l}`:`Level ${l.l}, ${rank(l.l)}`}`;const L=Object.keys(BOX).filter(k=>S.cr[k]>0).flatMap(k=>Array(S.cr[k]).fill(k));$('loot').hidden=!L.length;$('loot').innerHTML=lootBtn(L);$('evs').innerHTML=live().map(banner).join('');$('hero').style.backgroundImage=pic(v);
   $('heroT').textContent=`${seen} of ${bank().length} questions tried`;
   $('topic').innerHTML=`<span>${deckName(S.topic)}</span><span class="mut">Change</span>`;
@@ -273,15 +273,15 @@ function home(){
   $('today').innerHTML=`<div class="line"><h3>${n>=GOAL?'Daily goal done':'Daily goal'}</h3><b>${n} of ${GOAL}</b></div><div class="trk"><u style="width:${Math.min(100,n/GOAL*100)}%"></u></div><div class="line"><h3>${streak()}-day streak</h3><span class="mut">${n?'Safe for today':'One card or question keeps it'}</span></div><p class="mut">${S.goalDay===t?`Today's crate is yours. `:'Finish the goal for a Ward crate. '}${(x=>`Golden crate at ${x} days.`)((Math.floor((streak()+(S.goalDay===t?0:-1))/7)+1)*7)}</p><div class="week">${[...'MTWTFSS'].map((x,i)=>{const k=t-wk+i,y=did(k)>0;return`<span>${x}<i class="${y?'y':''} ${i===wk?'t':''}">${y?ico(I.ok):''}</i></span>`}).join('')}</div>`;
 }
 function decks(){
-  scene('tissue');const q=$('find').value.trim().toLowerCase();$('decks').hidden=!!q;
+  scene(artOf('All',today()));const q=$('find').value.trim().toLowerCase();$('decks').hidden=!!q;
   if(q){const m=CARDS.filter(c=>(c.s+' '+c.f+' '+c.b).replace(/<[^>]+>/g,' ').toLowerCase().includes(q));
     $('hits').innerHTML=`<p class="mut" style="margin-bottom:10px">${m.length?m.length+(m.length===1?' card':' cards')+(m.length>60?', first 60 shown':''):'No cards match. Try a shorter word.'}</p>`+(m.length?`<div class="glass">${m.slice(0,60).map(c=>`<article><span class="mut">${c.s}</span><br><b>${c.f}</b><div>${c.b}</div></article>`).join('')}</div>`:'');return}
   $('hits').innerHTML='';
   $('decks').innerHTML=subs.map(s=>{const p=pool(s),n=p.filter(c=>S.c[c.id]).length,d=p.filter(isDue).length;
-    return`<button data-s="${s}" style='background-image:${pic(SCENE[s])}'><span>${deckName(s)}<small>${n} of ${p.length} learned${d?`, ${d} due`:''}</small></span></button>`}).join('');
+    return`<button data-s="${s}" style='background-image:${pic(artOf(s))}'><span>${deckName(s)}<small>${n} of ${p.length} learned${d?`, ${d} due`:''}</small></span></button>`}).join('');
 }
 function me(){
-  scene('tissue');const l=level(),t=today(),all=CARDS.filter(c=>S.c[c.id]);
+  scene(topicArt());const l=level(),t=today(),all=CARDS.filter(c=>S.c[c.id]);
   $('lvl').innerHTML=`<div class="line"><div><h2>Level ${l.l}</h2><span class="mut">${rank(l.l)}</span></div><b>${l.n-l.x} XP to level ${l.l+1}</b></div><div class="trk"><u style="width:${l.x/l.n*100}%"></u></div>`;
   $('figs').innerHTML=[[streak(),'day streak'],[S.tot.ans?Math.round(S.tot.ok/S.tot.ans*100)+'%':'–',`right of ${S.tot.ans} answered`],[S.best.combo+'x','best combo'],[all.length,`of ${CARDS.length} cards learned`]].map(([a,b])=>`<div class="glass"><b class="big">${a}</b>${b}</div>`).join('');
   const tile=(k,n,h)=>`<button data-b="${k}" class="${holds(k)?'y':''}">${slot(k)}${n}<small>${holds(k)?S.wear===k?'Wearing':'Earned':S.bad.includes(k)?'Traded':h}</small></button>`,isM=k=>medal(k).my;
@@ -331,7 +331,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.g)rate(+t.dataset.g);
   else if(t.dataset.play)play(t.dataset.play);
   else if(t.dataset.t){S.topic=t.dataset.t;save();$('sheet').close();home()}
-  else if(t.id==='topic')sheet('<h2>Choose a topic</h2><div class="tiles">'+topics.map(s=>{const b=QS.filter(q=>inT(q,s));return`<button data-t="${s}" aria-pressed="${s===S.topic}" style='background-image:${pic(SCENE[s])}'><span>${deckName(s)}<small>${b.filter(q=>S.q[q.id]).length} of ${b.length} tried</small></span></button>`}).join('')+'</div>')
+  else if(t.id==='topic')sheet('<h2>Choose a topic</h2><div class="tiles">'+topics.map(s=>{const b=QS.filter(q=>inT(q,s));return`<button data-t="${s}" aria-pressed="${s===S.topic}" style='background-image:${pic(artOf(s))}'><span>${deckName(s)}<small>${b.filter(q=>S.q[q.id]).length} of ${b.length} tried</small></span></button>`}).join('')+'</div>')
   else if(t.dataset.s){S.sub=t.dataset.s;save();play('cards')}
   else if(t.id==='backup')sheet('<h2>Back up progress</h2><p>Copy your code and keep it in Notes. Paste it here on any device to pick up where you left off.</p><button class="go" data-a="copy">Copy backup code</button><textarea id="code" rows="3" placeholder="Paste a backup code" aria-label="Backup code"></textarea><button class="soft" data-a="restore">Restore from code</button><p id="msg" class="mut" role="status"></p>');
   else if(t.id==='reset')sheet('<h2>Erase all progress?</h2><p>This removes your cards, XP, streak, duel record, medals, crates and skins from this device. It cannot be undone.</p><button class="r0" style="color:#fff;min-height:56px" data-a="wipe">Erase progress</button><button class="soft" data-a="hide">Cancel</button>');

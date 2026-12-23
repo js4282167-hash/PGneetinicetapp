@@ -6,9 +6,9 @@ function bootTheme(){
     if(lp.m==='red')return{c:['#16010a','#d3122f','#ffd0c8','#ff5a36'],g:'pulse',n:'Code Red'};
     if(lp.m==='duel')return{c:['#0a0d2e','#1c4fe0','#ffe08a','#d3122f'],g:'crown',n:'1v1 duel'};
     const k=[S.eq.card,S.eq.hit].find(i=>S.own.includes(i)&&IT.get(i)?.ev),E=k&&EB.get(IT.get(k).ev);if(E)return{...ev(E),n:IT.get(k).n};
-    return{c:['#160c28','#e0427f','#ffd3e3','#8d5bff'],sc:SCENE[lp.t]||'tissue',n:deckName(lp.t)};
+    return{c:['#160c28','#e0427f','#ffd3e3','#8d5bff'],sc:artOf(lp.t,S.tot?.rounds||0),n:deckName(lp.t)};
   }
-  return L.length?ev((L.find(x=>x.E.e.id!=='rush')||L[0]).E):{c:['#160c28','#e0427f','#ffd3e3','#8d5bff'],sc:'tissue',n:''};
+  return L.length?ev((L.find(x=>x.E.e.id!=='rush')||L[0]).E):{c:['#160c28','#e0427f','#ffd3e3','#8d5bff'],sc:artOf('All'),n:''};
 }
 function boot(skip,then){
   const b=$('boot');if(!b||skip){b?.remove();then();return}

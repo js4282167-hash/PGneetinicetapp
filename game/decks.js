@@ -118,11 +118,11 @@ async function makeQs(C,say){
     if(W.length===3)p.c.q=[p.a,...W]}
 }
 /* ---- into the app ---- */
-const deckQ=c=>({id:c.id,s:c.s,v:SCENE[c.s]||'tissue',q:c.qf||c.f.replace(/<b>\[\.\.\.\]<\/b>/g,'<b>______</b>'),o:c.q.map(escT),w:c.b,u:1,y:c.y});
+const deckQ=c=>({id:c.id,s:c.s,q:c.qf||c.f.replace(/<b>\[\.\.\.\]<\/b>/g,'<b>______</b>'),o:c.q.map(escT),w:c.b,u:1,y:c.y});
 function plug(){ // put every deck in use into the lists the rest of the app reads
   for(const A of[CARDS,QS])for(let i=A.length-1;i>=0;i--)if(A[i].u){(A===CARDS?CM:QM).delete(A[i].id);A.splice(i,1)}
   const bad=new Set(S.noq||[]);for(const d of DK.list)if(!d.off)for(const c of d.cards){if(CM.has(c.id))continue;const x={id:c.id,s:c.s,f:c.f,b:c.b,u:1,y:c.y};CARDS.push(x);CM.set(c.id,x);if(c.q&&!bad.has(c.id)){const q=deckQ(c);QS.push(q);QM.set(c.id,q)}}
-  const any=CARDS.some(c=>c.u),yr=QS.some(q=>q.y),oth=CARDS.some(c=>c.s==='Other cards');SCENE['My decks']='brain';SCENE[PYQ]='people';SCENE['Other cards']='mol';
+  const any=CARDS.some(c=>c.u),yr=QS.some(q=>q.y),oth=CARDS.some(c=>c.s==='Other cards');
   for(const L of[subs,topics]){L.length=0;L.push('All',...(any?['My decks']:[]),...(yr?[PYQ]:[]),'My bookmarks',...names,...(oth?['Other cards']:[]))}if(!subs.includes(S.sub))S.sub='All';if(!topics.includes(S.topic))S.topic='All';
 }
 async function loadDecks(){try{const k=await idbDo('decks','readonly',s=>s.getAll());if(k?.length){DK.list=k;plug();if(!G&&!D)show()}}catch(e){DK.mem=1}}
