@@ -25,7 +25,7 @@ I.undo='M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3';
 /* backgrounds */
 const uri={},pic=v=>uri[v]||(uri[v]=`url("data:image/svg+xml,${encodeURIComponent(SC[v]())}")`);
 let layer=0,sc='';
-function scene(v){if(v===sc)return;sc=v;layer^=1;$('b'+layer).style.backgroundImage=pic(v);$('b'+layer).classList.add('on');$('b'+(layer^1)).classList.remove('on')}
+function scene(v){if(v===sc)return;sc=v;layer^=1;$('b'+layer).style.backgroundImage=pic(v);$('b'+layer).classList.add('on');$('b'+(layer^1)).classList.remove('on');drift(v)}
 
 /* touch and sound */
 let ac=null,fxG=null;
@@ -182,7 +182,7 @@ function hud(){
 }
 const LET='ABCD';
 function draw(){
-  if(!G)return;clearInterval(clock);
+  if(!G)return;clearInterval(clock);calm_();
   const el=$('ses'),[k,id]=at();el.hidden=false;for(const v of['play','cards','store','me'])$(v).hidden=true;$('tabs').hidden=true;
   const arena=k!=='c';el.classList.toggle('dark',arena);const rd=red();el.classList.toggle('boss',rd);$('red').classList.toggle('on',rd);
   $('veil').style.background=arena?'linear-gradient(rgba(16,6,34,.25),rgba(16,6,34,.62))':'light-dark(rgba(255,255,255,.3),rgba(10,6,20,.55))';
@@ -253,7 +253,7 @@ function endView(){
 
 /* tabs */
 let view='play';
-function show(){
+function show(){calm_();
   const h={study:'play',subjects:'cards',progress:'me'}[location.hash.slice(1)]||location.hash.slice(1),v=['play','cards','store','me'].includes(h)?h:'play',moved=v!==view||$(v).hidden;view=v;
   if(G||D)return;
   for(const x of['play','cards','store','me'])$(x).hidden=x!==v;$('tabs').hidden=false;
@@ -288,7 +288,7 @@ function me(){
   $('myb').innerHTML=MEDAL.filter(m=>m.my).map(m=>tile(m.k,m.n,m.xp.toLocaleString('en-IN')+' XP')).join('')+BADGE.filter(b=>isM(b[0])).map(([k,n,h])=>tile(k,n,h)).join('');const em=S.bad.filter(k=>k.startsWith('ev:')&&medal(k)).map(k=>tile(k,medal(k).n,'')).join('');$('evm').hidden=!em;$('evm').innerHTML=em;$('xpb').innerHTML=MEDAL.filter(m=>!m.my).map(m=>tile(m.k,m.n,m.xp.toLocaleString('en-IN')+' XP')).join('');$('bads').innerHTML=BADGE.filter(b=>!isM(b[0])).map(([k,n,h])=>tile(k,n,h)).join('');fill();
   const days=[...Array(7)].map((_,i)=>all.filter(c=>i?S.c[c.id].due===t+i:S.c[c.id].due<=t).length),mx=Math.max(1,...days);
   $('ahead').innerHTML=days.map((n,i)=>{const d=new Date();d.setDate(d.getDate()+i);return`<div class="bar"><span>${i?i===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}):'Today'}</span><u style="width:${n/mx*100}%"></u><span>${n}</span></div>`}).join('');
-  $('lim').value=S.lim;$('snd').checked=S.snd;$('hap').checked=S.hap;$('mus').checked=S.mus;$('vol').value=S.mus?S.vol*100:0;$('sfx').value=S.snd?S.sfx*100:0;$('hsB').innerHTML=hseg();kmodes();
+  $('lim').value=S.lim;$('snd').checked=S.snd;$('hap').checked=S.hap;$('mus').checked=S.mus;bgSet();$('vol').value=S.mus?S.vol*100:0;$('sfx').value=S.snd?S.sfx*100:0;$('hsB').innerHTML=hseg();kmodes();
 }
 
 /* sheets and backup */

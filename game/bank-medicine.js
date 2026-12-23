@@ -1,5 +1,5 @@
 // Recall cards from a deck shared with permission, checked and rated one by one. [number, level 0-2, front, back, [right, wrong...] or 0, why]
-BROS.Medicine=[
+(BROS.Medicine||=[]).push(
 [0,1,"Patient has ipsilateral cranial nerve signs, but contralateral deficits of descending tracts. Broadly, where in the CNS is the lesion expected?","<b>Brainstem</b>",["Brainstem","Cerebral cortex","Internal capsule","Cervical spinal cord"],0],
 [1,0,"Lesions of the cerebellum will present with ______ tone of the muscles.","<b>decreased</b>",["Decreased","Increased","Normal","Fluctuating"],"Lesions of the cerebellum will present with <b>decreased</b> tone of the muscles."],
 [2,0,"Fixed wide split S2 is seen in ______","<b>Atrial Septal Defect</b>",["Atrial Septal Defect","Ventricular septal defect","Patent ductus arteriosus","Tetralogy of Fallot"],"Fixed wide split S2 is seen in <b>Atrial Septal Defect</b>"],
@@ -812,4 +812,4 @@ BROS.Medicine=[
 [930,1,"Fever, non-productive cough for 4 week. Pleural effusion present.<br>Thoracentesis:Pr: 4.9g/dL<br>Glc: 40 mg/dL<br>WBC: 1200/mm³<br>Lymphocytes: 90%<br>Neutrophils: 4%<br>Monocytes: 6%<br>Dx: [TB/empyema]","<b>TB</b>",["TB","Empyema"],"Fever, non-productive cough for 4 week. Pleural effusion present.<br>Thoracentesis:Pr: 4.9g/dL<br>Glc: 40 mg/dL<br>WBC: 1200/mm³<br>Lymphocytes: 90%<br>Neutrophils: 4%<br>Monocytes: 6%<br>Dx: <b>TB</b>"],
 [931,2,"Vaginal sponge should be removed ______ (time) after intercourse","<b>6-8 hrs</b>",["6-8 hrs","1-2 hrs","10 mins","24-48 hrs"],"Vaginal sponge should be removed <b>6-8 hrs</b> after intercourse"],
 [932,1,"Antibodies present in myasthenia gravis are ______ and anti-MuSK(muscle sp kinase)","<b>anti- Ach-Receptor</b>",["Anti- Ach-Receptor","Anti-VGCC","Anti-GQ1b","Anti-Hu"],"Antibodies present in myasthenia gravis are <b>anti- Ach-Receptor</b> and anti-MuSK(muscle sp kinase)"],
-[933,0,"In myasthenia gravis, there is an [increase/decrease/no change] in the number of acetylcholine receptors","<b>decrease</b>",["Decrease","Increase","No change"],"In myasthenia gravis, there is an <b>decrease</b> in the number of acetylcholine receptors"]];
+[933,0,"In myasthenia gravis, there is an [increase/decrease/no change] in the number of acetylcholine receptors","<b>decrease</b>",["Decrease","Increase","No change"],"In myasthenia gravis, there is an <b>decrease</b> in the number of acetylcholine receptors"]);
