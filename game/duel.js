@@ -3,7 +3,9 @@ const HURT=8,LIFE=[[60,'Quick'],[100,'Normal'],[200,'Long'],[0,'No knockout']];
 const rules=n=>({s:S.dr.s,h:S.dr.h||n*28}); // 28 is the most a player can lose in one question, so nobody is knocked out
 const clampR=r=>({s:Math.max(5,Math.min(60,Math.round(+r?.s)||15)),h:Math.max(40,Math.min(600,Math.round(+r?.h)||100))});
 let D=null,room=null,roomSt='wait',dc=0;
-const liveBank=()=>{const b=bank().filter(q=>!q.u&&!q.k);return b.length?b:QS.filter(q=>!q.u&&!q.k)}; // a live rival does not have your decks, and may have an older version without the bank questions
+// Live questions. Your own imported decks stay out, as a rival does not have them. The bank questions (q.k) are used only when the rival sends the same bank fingerprint: an older copy would not know their ids
+let BKF='';const bankF=()=>{if(!BKF){let h=5381;for(const q of QS)if(q.k)for(const c of q.id+q.q+q.o.join('|'))h=h*33+c.codePointAt(0)|0;BKF=(h>>>0).toString(36)}return BKF};
+const liveBank=p=>{const k=p?.presence.b===bankF(),f=q=>!q.u&&q.o.length===4&&(k||!q.k),b=bank().filter(f);return b.length?b:QS.filter(f)};
 const esc=s=>String(s??'').replace(/[\u0000-\u001f]/g,'').slice(0,14).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const others=()=>room?room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'):[],mine=()=>room?.peers().find(p=>p.sameTab);
 const pub=o=>room?.presence(o).catch(()=>{});
@@ -20,7 +22,7 @@ async function connect(){
 const crowd=()=>{const n=others().length,e=$('crowd');if(e)e.textContent=roomSt==='slow'?"Can't reach live play. Check your internet. Still trying.":roomSt==='off'?'Live play is not available here. It needs both players signed in to Claude, with access given to them by name in Share.':roomSt==='wait'?'Connecting to live play':n?`${n} other ${OWN?n===1?'player is in 1v1 now':'players are in 1v1 now':n===1?'player has the app open':'players have the app open'}`:OWN?'Nobody else is in 1v1 right now':'Nobody else has the app open right now'};
 function lobby(){if(OWN)room?.start();G=null;D={phase:'lobby',ban:{}};pub({st:null,vs:null,id:null,q:null,a:null});clearInterval(dc);scene(SCENE[S.topic]);dview()}
 function find(){
-  nick();D={phase:'find',ban:{},since:Date.now(),t0:Date.now()};pub({n:S.nick,tt:eq('title'),hk:eq('hit'),wm:holds(S.wear)?S.wear:'',l:level().l,t:Date.now(),st:'look',vs:null,id:null,q:null,a:null});dview();clearInterval(dc);dc=setInterval(()=>{const s=Date.now()-D.t0;if($('wait')&&s>12e3)$('wait').textContent='Nobody is searching yet. Ask a friend to open this app and tap Find a live rival, or warm up against the computer.';pair()},300);
+  nick();D={phase:'find',ban:{},since:Date.now(),t0:Date.now()};pub({b:bankF(),n:S.nick,tt:eq('title'),hk:eq('hit'),wm:holds(S.wear)?S.wear:'',l:level().l,t:Date.now(),st:'look',vs:null,id:null,q:null,a:null});dview();clearInterval(dc);dc=setInterval(()=>{const s=Date.now()-D.t0;if($('wait')&&s>12e3)$('wait').textContent='Nobody is searching yet. Ask a friend to open this app and tap Find a live rival, or warm up against the computer.';pair()},300);
 }
 const nick=()=>{const v=$('nick')?.value.trim();if(v!==undefined)S.nick=v.slice(0,14)||'Player';save()};
 function pair(){
@@ -32,11 +34,11 @@ function pair(){
   if(h){Object.assign(D,{join:h.peer,id:h.presence.id,q:[...h.presence.q],r:clampR(h.presence.r),till:now+6e3});pub({st:'in',vs:h.peer,id:D.id});return}
   const L=all.filter(p=>p.presence.st==='look'&&!(D.ban[p.peer]>now)).map(p=>[+p.presence.t||0,p.peer]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:1)).map(x=>x[1]);if(!L.length)return;
   const f=by(L[0]).presence.t||0,m=me.presence.t||0; // whoever started searching first hosts, and sets the rules
-  if(m<f||m===f&&me.peer<L[0]){Object.assign(D,{host:L[0],id:Math.random().toString(36).slice(2),q:shuf(liveBank()).slice(0,S.dr.n).map(q=>q.id),till:now+5e3});D.r=rules(D.q.length);pub({st:'host',vs:D.host,id:D.id,q:D.q,r:D.r})}
+  if(m<f||m===f&&me.peer<L[0]){Object.assign(D,{host:L[0],id:Math.random().toString(36).slice(2),q:shuf(liveBank(by(L[0]))).slice(0,S.dr.n).map(q=>q.id),till:now+5e3});D.r=rules(D.q.length);pub({st:'host',vs:D.host,id:D.id,q:D.q,r:D.r})}
   else if(now-D.since>7e3){D.ban[L[0]]=now+15e3;D.since=now}
 }
 function fight(peer,q){
-  const live=!!peer;q=q||(live?shuf(liveBank()).slice(0,S.dr.n).map(x=>x.id):choose(999).filter(i=>QM.get(i).o.length===4).slice(0,S.dr.n));const R=D.r&&live?D.r:rules(q.length);if(!live){nick();pub({st:null})}
+  const live=!!peer;q=q||(live?shuf(liveBank(peer)).slice(0,S.dr.n).map(x=>x.id):choose(999).filter(i=>QM.get(i).o.length===4).slice(0,S.dr.n));const R=D.r&&live?D.r:rules(q.length);if(!live){nick();pub({st:null})}
   played('duel');const rk=live?peer.presence.hk:pick1(['',...ITEMS.filter(i=>i.cat==='hit'&&vis(i)).map(i=>i.id)]);
   D={phase:'vs',live,rk:typeof rk==='string'&&IT.get(rk)?.cat==='hit'?rk:'',id:D.id,peer:peer?.peer,rn:live?esc(peer.presence.n)||'Rival':'Computer',rl:live?Math.max(1,Math.floor(+peer.presence.l)||1):level().l,pay:0,rt:live&&IT.get(peer.presence.tt)?.cat==='title'?peer.presence.tt:'',rm:live&&typeof peer.presence.wm==='string'&&medal(peer.presence.wm)?peer.presence.wm:'',q,qt:R.s*1e3,hp:R.h,i:0,me:[],op:[],hm:R.h,ho:R.h,t0:Date.now(),n:4,gone:0,miss:0};
   if(D.rk&&IT.get(D.rk).ev){peek.add(IT.get(D.rk).ev);evCss()}
