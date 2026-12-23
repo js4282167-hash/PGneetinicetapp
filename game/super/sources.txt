@@ -1,1 +1,324 @@
 # PubMed ID|title|journal|year  (only ones checked on PubMed)
+28613460|Sarcoidosis|StatPearls|2026
+28613465|Hypercalcemia|StatPearls|2024
+28613469|Renal Artery Stenosis|StatPearls|2026
+28613472|Thrombotic Thrombocytopenic Purpura|StatPearls|2023
+28613490|Cor Pulmonale (Archived)|StatPearls|2023
+28613507|Necrotizing Fasciitis|StatPearls|2023
+28613539|Hypertrophic Cardiomyopathy|StatPearls|2026
+28613547|Ascariasis|StatPearls|2026
+28613556|Paget Bone Disease|StatPearls|2026
+28613559|Boerhaave Syndrome|StatPearls|2023
+28613561|Bronchiectasis|StatPearls|2023
+28613582|Amebic Liver Abscess|StatPearls|2025
+28613606|Hepatorenal Syndrome|StatPearls|2026
+28613619|Hepatic Encephalopathy|StatPearls|2025
+28613625|Systemic Sclerosis (Scleroderma)|StatPearls|2024
+28613632|Oral Contraceptive Pills|StatPearls|2026
+28613633|Borderline Personality Disorder|StatPearls|2026
+28613634|Propofol|StatPearls|2023
+28613640|Amblyopia|StatPearls|2024
+28613647|Hepatitis C|StatPearls|2023
+28613663|Coarctation of the Aorta|StatPearls|2024
+28613681|Tricyclic Antidepressant Toxicity|StatPearls|2026
+28613682|Abdominal Compartment Syndrome|StatPearls|2025
+28613692|Panic Disorder|StatPearls|2023
+28613693|Impetigo|StatPearls|2023
+28613708|Clostridioides difficile infection|StatPearls|2026
+28613738|Acromegaly|StatPearls|2023
+28613745|Cervical Cancer|StatPearls|2023
+28613795|Strongyloidiasis|StatPearls|2026
+28722861|Brucellosis|StatPearls|2023
+28722864|Disseminated Intravascular Coagulation|StatPearls|2024
+28722868|Attention Deficit Hyperactivity Disorder|StatPearls|2023
+28722888|Leptospirosis|StatPearls|2024
+28722917|Open Angle Glaucoma|StatPearls|2024
+28722924|Primary Hyperparathyroidism|StatPearls|2026
+28722927|Molluscum Contagiosum|StatPearls|2025
+28722928|Hypoparathyroidism|StatPearls|2024
+28722929|Celiac Disease|StatPearls|2026
+28722992|Aortic Dissection|StatPearls|2024
+28722999|Internuclear Ophthalmoplegia|StatPearls|2023
+28723028|Rheumatoid Arthritis|StatPearls|2023
+28723033|Wilms Tumor|StatPearls|2023
+28723034|De Quervain Tenosynovitis|StatPearls|2023
+28846243|Febrile Seizure|StatPearls|2026
+28846255|Esophageal Varices|StatPearls|2026
+28846271|Congenital Adrenal Hyperplasia|StatPearls|2025
+28846288|Graves Disease|StatPearls|2023
+28846304|Infantile Spasm (Archived)|StatPearls|2023
+28846314|Varicocele|StatPearls|2023
+28846321|Carpal Tunnel Syndrome|StatPearls|2023
+28846325|Testicular Torsion|StatPearls|2023
+28846330|Measles|StatPearls|2026
+28846333|Idiopathic Pulmonary Fibrosis|StatPearls|2026
+28846335|Rhabdomyolysis|StatPearls|2025
+28846336|Asherman Syndrome|StatPearls|2023
+28846337|Spontaneous Bacterial Peritonitis (Archived)|StatPearls|2023
+28846349|Atopic Dermatitis|StatPearls|2026
+28846355|Neuroblastoma|StatPearls|2026
+28846361|Histoplasmosis|StatPearls|2026
+29083582|Doxorubicin|StatPearls|2026
+29083585|Prolactinoma|StatPearls|2026
+29083619|Obstructive Sleep Apnea|StatPearls|2025
+29083621|Sheehan Syndrome|StatPearls|2023
+29083627|Primary Biliary Cholangitis|StatPearls|2026
+29083630|Acute Diverticulitis (Archived)|StatPearls|2023
+29083637|Iron Toxicity (Archived)|StatPearls|2023
+29083654|Bacterial Vaginosis|StatPearls|2025
+29083661|Esophageal Cancer|StatPearls|2024
+29083666|Takayasu Arteritis|StatPearls|2023
+29083670|Acne Vulgaris|StatPearls|2026
+29083681|Narcolepsy|StatPearls|2023
+29083688|Giant Cell Arteritis (Temporal Arteritis)|StatPearls|2024
+29083708|Von Willebrand Disease|StatPearls|2023
+29083737|Von Hippel-Lindau Syndrome (Archived)|StatPearls|2023
+29083743|Anorexia Nervosa|StatPearls|2023
+29083746|Gastric Cancer|StatPearls|2024
+29083748|Ulcerative Colitis|StatPearls|2025
+29083758|Hashimoto Thyroiditis|StatPearls|2026
+29083768|Fragile X Syndrome|StatPearls|2023
+29083784|Neurofibromatosis|StatPearls|2025
+29083797|Sturge-Weber Syndrome|StatPearls|2026
+29083825|Acute Promyelocytic Leukemia (Archived)|StatPearls|2023
+29083827|Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis|StatPearls|2026
+29261861|Cryptorchidism|StatPearls|2024
+29261864|Chronic Lymphocytic Leukemia|StatPearls|2026
+29261872|Prostate Cancer|StatPearls|2024
+29261900|Cushing Syndrome (Archived)|StatPearls|2023
+29261921|Aspiration Pneumonia|StatPearls|2026
+29261941|Polycystic Kidney Disease In Adults (Archived)|StatPearls|2023
+29261950|Shoulder Dystocia|StatPearls|2026
+29261972|Parkinson Disease|StatPearls|2025
+29261981|Duodenal Atresia and Stenosis|StatPearls|2023
+29261987|Benign Paroxysmal Positional Vertigo|StatPearls|2025
+29261996|Ankylosing Spondylitis|StatPearls|2023
+29262026|Lactic Acidosis|StatPearls|2025
+29262029|Digoxin Toxicity (Archived)|StatPearls|2023
+29262041|Alport Syndrome|StatPearls|2023
+29262080|Behcet Disease|StatPearls|2026
+29262083|Ketamine|StatPearls|2024
+29262098|Acoustic Neuroma (Archived)|StatPearls|2023
+29262111|Hyponatremia|StatPearls|2026
+29262112|Varicose Veins|StatPearls|2023
+29262132|Colon Cancer|StatPearls|2025
+29262134|Abdominal Aortic Aneurysm|StatPearls|2025
+29262160|Keratoconus|StatPearls|2024
+29262176|Acute Otitis Media|StatPearls|2026
+29262192|Erythema Nodosum|StatPearls|2022
+29262216|Nephrotic Syndrome|StatPearls|2023
+29489152|Benzodiazepine Toxicity|StatPearls|2023
+29489184|Aspergillosis|StatPearls|2026
+29489232|Hyperosmolar Hyperglycemic Syndrome|StatPearls|2023
+29489261|Actinomycosis|StatPearls|2026
+29489285|Amiodarone|StatPearls|2023
+29493913|Breast Cancer|StatPearls|2024
+29493915|Bell Palsy|StatPearls|2024
+29493939|Klinefelter Syndrome|StatPearls|2025
+29493952|Amphotericin B|StatPearls|2024
+29493971|Duchenne Muscular Dystrophy|StatPearls|2023
+29493976|Ludwig Angina|StatPearls|2025
+29493979|Lung Cancer|StatPearls|2023
+29493992|Pneumocystis jirovecii Pneumonia|StatPearls|2026
+29494065|Small Cell Lung Cancer|StatPearls|2026
+29494070|Pulmonary Hypertension|StatPearls|2024
+29494072|Hypokalemia|StatPearls|2025
+29494075|Acute Pancreatitis|StatPearls|2025
+29630258|Cystic Fibrosis|StatPearls|2026
+29763024|Multiple Sclerosis|StatPearls|2024
+29763060|Fat Embolism and Fat Embolism Syndrome|StatPearls|2026
+29763134|Pelvic Inflammatory Disease|StatPearls|2025
+29763160|Succinylcholine Chloride|StatPearls|2025
+29763172|Zenker Diverticulum|StatPearls|2023
+29763176|Horner Syndrome|StatPearls|2023
+29939530|Deep Venous Thrombosis|StatPearls|2026
+29939550|Anthrax|StatPearls|2026
+29939637|Creutzfeldt-Jakob Disease|StatPearls|2025
+29939653|Kwashiorkor (Archived)|StatPearls|2023
+29939668|Lambert-Eaton Myasthenic Syndrome|StatPearls|2023
+29939678|Orbital Cellulitis|StatPearls|2026
+30020703|Chancroid|StatPearls|2026
+30020704|Inguinal Hernia (Archived)|StatPearls|2023
+30020729|Necrotizing Enterocolitis|StatPearls|2023
+30085517|Acute Subarachnoid Hemorrhage (Archived)|StatPearls|2022
+30085525|Metformin|StatPearls|2023
+30085527|Tumor Lysis Syndrome|StatPearls|2024
+30085550|Pertussis|StatPearls|2026
+30085586|Renal Tubular Acidosis|StatPearls|2023
+30137803|Retinitis Pigmentosa|StatPearls|2024
+30247826|Splenic Rupture|StatPearls|2025
+30247829|Cervical Insufficiency|StatPearls|2024
+30247846|Uterine Inversion|StatPearls|2026
+30247851|Autism Spectrum Disorder|StatPearls|2025
+30252237|Endometrial Cancer|StatPearls|2024
+30252241|Central Retinal Vein Occlusion|StatPearls|2023
+30252272|Down Syndrome|StatPearls|2026
+30252295|Polio Vaccine|StatPearls|2024
+30252328|Atrial Fibrillation|StatPearls|2026
+30252332|Laryngeal Cancer|StatPearls|2026
+30335283|Osteomyelitis|StatPearls|2026
+30335287|Guillain-Barre Syndrome|StatPearls|2026
+30335305|Focal Segmental Glomerulosclerosis|StatPearls|2024
+30335311|Hepatitis E|StatPearls|2025
+30422512|Hyperemesis Gravidarum|StatPearls|2025
+30422549|Ventricular Tachycardia|StatPearls|2026
+30475563|Flail Chest|StatPearls|2025
+30480951|Aplastic Anemia|StatPearls|2025
+30480957|Chikungunya Fever|StatPearls|2026
+30521201|Syphilis|StatPearls|2024
+30521206|Mumps|StatPearls|2026
+30521213|Peptic Ulcer Disease|StatPearls|2026
+30521247|Trichomoniasis|StatPearls|2026
+30521259|Listeria monocytogenes Infection (Listeriosis)|StatPearls|2026
+30521262|Hypoglycemia|StatPearls|2022
+30570966|Breast Fibroadenoma|StatPearls|2022
+30570985|Etomidate|StatPearls|2023
+30570997|Tracheoesophageal Fistula|StatPearls|2024
+30570999|Phenylketonuria (PKU)|StatPearls|2026
+30571003|Anatomy, Shoulder and Upper Limb, Hand Carpal Bones|StatPearls|2022
+30571061|Atrial Septal Defect|StatPearls|2025
+30725608|Bladder Cancer|StatPearls|2024
+30725609|Idiopathic Intracranial Hypertension|StatPearls|2026
+30725624|Preterm Labor|StatPearls|2025
+30725642|Osteogenesis Imperfecta|StatPearls|2023
+30725685|Alopecia Areata|StatPearls|2024
+30725715|Gas Gangrene (Archived)|StatPearls|2023
+30725738|Hyperthyroidism|StatPearls|2023
+30725795|Syringomyelia|StatPearls|2024
+30725820|Heat Stroke (Archived)|StatPearls|2023
+30725848|Kawasaki Disease|StatPearls|2026
+30725866|Primary Sclerosing Cholangitis|StatPearls|2026
+30725937|IgA Vasculitis (Henoch-Schönlein Purpura)|StatPearls|2026
+30725947|Biliary Atresia|StatPearls|2026
+30725964|Osteoid Osteoma|StatPearls|2023
+30726024|Marfan Syndrome|StatPearls|2023
+30726032|Femoral Neck Fractures|StatPearls|2023
+30844162|Brown-Séquard Syndrome|StatPearls|2024
+30844175|Burkitt Lymphoma|StatPearls|2025
+30844203|Septic Arthritis|StatPearls|2026
+30844206|Anaplastic Thyroid Cancer|StatPearls|2024
+30855807|Hemothorax|StatPearls|2023
+30855821|Familial Adenomatous Polyposis|StatPearls|2024
+30855886|Slipped Capital Femoral Epiphysis|StatPearls|2023
+30860727|Tuberous Sclerosis Complex|StatPearls|2025
+30969619|Hereditary Spherocytosis|StatPearls|2023
+30969640|Placenta Previa|StatPearls|2026
+30969690|Adenomyosis|StatPearls|2026
+31082037|Uveitis|StatPearls|2023
+31082141|Lead Toxicity|StatPearls|2026
+31082169|Arsenic Toxicity|StatPearls|2026
+31194363|Androgen Insensitivity Syndrome|StatPearls|2026
+31194398|Umbilical Cord Prolapse|StatPearls|2026
+31194404|Idiopathic Normal Pressure Hydrocephalus|StatPearls|2026
+31334961|Cluster Headache|StatPearls|2023
+31334986|Laryngomalacia|StatPearls|2024
+31335019|Insulinoma|StatPearls|2025
+31424777|Myxedema Coma|StatPearls|2025
+31424780|Gestational Diabetes|StatPearls|2025
+28613732|Child Intussusception|StatPearls|2023
+31536213|Gout|StatPearls|2026
+31536286|Uterine Leiomyomata|StatPearls|2025
+31613475|Cisplatin|StatPearls|2026
+31751045|Plague (Yersinia pestis Infection)|StatPearls|2026
+31855346|Retinal Detachment|StatPearls|2024
+31855401|Clubfoot|StatPearls|2023
+31869071|Hemophilia|StatPearls|2023
+31869080|Osteomalacia|StatPearls|2024
+31971727|Cyclophosphamide|StatPearls|2023
+32119324|Wolff-Parkinson-White Syndrome (Archived)|StatPearls|2023
+32119373|Trigeminal Neuralgia|StatPearls|2024
+32119508|Turner Syndrome|StatPearls|2026
+32310355|Bleomycin|StatPearls|2023
+32310445|Asbestosis|StatPearls|2022
+32310498|Hemolytic Uremic Syndrome|StatPearls|2026
+32310536|Congenital Diaphragmatic Hernia|StatPearls|2026
+32310574|Methotrexate|StatPearls|2024
+32310611|Amyotrophic Lateral Sclerosis|StatPearls|2024
+32491335|Intrauterine Device Placement and Removal|StatPearls|2025
+32491382|Thoracic Outlet Syndrome|StatPearls|2023
+32491420|Rifampin|StatPearls|2023
+32491445|Typhoid Fever|StatPearls|2026
+32491560|Aortic Stenosis|StatPearls|2026
+32491573|Infective Endocarditis|StatPearls|2026
+32491575|Herpes Simplex Encephalitis|StatPearls|2026
+32491592|Polycythemia Vera|StatPearls|2023
+32491667|Meralgia Paresthetica|StatPearls|2023
+32491759|Granulomatosis With Polyangiitis|StatPearls|2024
+32491817|Gastroschisis|StatPearls|2026
+32496733|Optic Neuritis|StatPearls|2025
+32644327|Scrub Typhus and Other Orientia Infections|StatPearls|2026
+32644329|Gonorrhea|StatPearls|2026
+32644339|Congenital Hypothyroidism|StatPearls|2023
+32644343|Dermatomyositis|StatPearls|2026
+32644346|Benign Prostatic Hyperplasia|StatPearls|2024
+32644424|Bipolar Disorder|StatPearls|2026
+32644466|Rubella|StatPearls|2025
+32644476|Ethambutol|StatPearls|2024
+32644504|Major Depressive Disorder|StatPearls|2023
+32644505|Endophthalmitis|StatPearls|2026
+32644555|Posttraumatic Stress Disorder|StatPearls|2024
+32644575|Vitiligo|StatPearls|2026
+32644592|Huntington Disease|StatPearls|2025
+32644595|Membranous Nephropathy|StatPearls|2023
+32644635|Uterine Rupture|StatPearls|2023
+32644689|Achondroplasia|StatPearls|2025
+32644707|Chronic Obstructive Pulmonary Disease (COPD)|StatPearls|2026
+32644757|Myasthenia Gravis|StatPearls|2023
+32809386|Acute Pulmonary Embolism|StatPearls|2024
+32809450|HELLP Syndrome|StatPearls|2023
+32809474|Minimal Change Disease|StatPearls|2023
+32809510|Ovarian Torsion|StatPearls|2026
+32809581|Nasal Polyps|StatPearls|2025
+32809613|Macular Degeneration|StatPearls|2023
+32809640|Diabetic Retinopathy|StatPearls|2023
+32809695|Pemphigus Vulgaris|StatPearls|2024
+32809716|Posterior Urethral Valves|StatPearls|2024
+32965813|Hirschsprung Disease|StatPearls|2026
+32965953|Immune Thrombocytopenia|StatPearls|2024
+33085304|Developmental Dysplasia of the Hip|StatPearls|2024
+33085409|Vesicoureteral Reflux|StatPearls|2024
+33085433|Toxoplasmosis|StatPearls|2024
+33232090|Tay-Sachs Disease|StatPearls|2024
+33620854|Endometriosis|StatPearls|2026
+33760475|Acute Lymphocytic Leukemia (Nursing)|StatPearls|2023
+33760519|Asthma (Nursing)|StatPearls|2024
+34033373|Preeclampsia|StatPearls|2024
+35015458|Vernal Keratoconjunctivitis|StatPearls|2023
+36944004|Pheochromocytoma|StatPearls|2024
+37603629|Acute Rheumatic Fever|StatPearls|2025
+37603636|Silicosis|StatPearls|2023
+28613742|Cardiac Tamponade|StatPearls|2026
+28722952|Vitamin B12 Deficiency|StatPearls|2024
+28846338|Middle Ear Cholesteatoma|StatPearls|2024
+29083720|Cytomegalovirus Infections|StatPearls|2025
+29083738|Torsade de Pointes|StatPearls|2026
+29261968|Chromoblastomycosis|StatPearls|2024
+29261983|Erythema Multiforme|StatPearls|2024
+29262146|Inferior Myocardial Infarction (Archived)|StatPearls|2025
+29489205|Sickle Cell Disease|StatPearls|2026
+29626250|Effect of voice therapy on vocal fold polyp treatment|Eur Arch Otorhinolaryngol|2018
+29630245|Appendicitis|StatPearls|2024
+29763144|Hodgkin Lymphoma|StatPearls|2023
+30137852|Brugada Syndrome|StatPearls|2025
+30285351|Leishmaniasis|StatPearls|2026
+30480939|Diabetic Nephropathy|StatPearls|2025
+30725628|Papillary Thyroid Carcinoma|StatPearls|2024
+30855879|Papilledema|StatPearls|2025
+30855900|Pneumothorax Overview|StatPearls|2025
+30969511|Corneal Ulcer|StatPearls|2024
+30969573|Echinococcus Granulosus|StatPearls|2026
+30969682|Ectopic Pregnancy|StatPearls|2025
+31335016|Osteochondroma|StatPearls|2024
+31335026|Scabies|StatPearls|2025
+31335084|Mucormycosis|StatPearls|2026
+31412178|Warm Autoimmune Hemolytic Anemia|N Engl J Med|2019
+31424783|Third-Degree Atrioventricular Block|StatPearls|2023
+31424824|Nasopharyngeal Angiofibroma|StatPearls|2025
+31424848|Intussusception in Adults|StatPearls|2026
+31424862|Herpes Simplex Keratitis|StatPearls|2024
+31869175|Malaria Overview|StatPearls|2026
+32119496|Chiari Malformation Type 1|StatPearls|2026
+32644609|Ewing Sarcoma|StatPearls|2024
+32644733|Leprosy|StatPearls|2026
+32809459|Candidiasis|StatPearls|2026
+32809768|Supracondylar Humerus Fractures|StatPearls|2023

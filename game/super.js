@@ -10,18 +10,24 @@ if(OWN){try{useSup(JSON.parse(localStorage.getItem('wr-super')))}catch(e){}
   setTimeout(()=>fetch((NAT?SITE:'')+'super.json',{cache:'no-cache'}).then(r=>r.ok?r.json():0).then(d=>{if(useSup(d)){try{localStorage.setItem('wr-super',JSON.stringify(d))}catch(e){}if(!G&&!D)show()}}).catch(()=>{}),2500)}
 /* one shape for both kinds of question: the weekly bank, and clinical cases from the main bank */
 const CASE=/\b(year|month|week|day)s?[ -]old\b|\bpresents\b|\bprimigravida\b|\b(patient|man|woman|boy|girl|child|newborn|farmer) (with|has|is|who|develops|on|cannot|presents)\b/i;
-function sq(){if(sqm)return sqm;sqm=new Map();for(const[id,s,q,o,w,r,f]of SUP.q)sqm.set(id,{id,s,q:xe(q),o:o.map(xe),w:xe(w),r,f,x:1});
-  for(const q of QS)if(!q.u&&q.id[0]!=='H'&&q.o.length===4&&q.q.length>62&&CASE.test(q.q)&&!/____|\b(image|picture|shown|figure)\b/i.test(q.q)&&ART[q.s])sqm.set(q.id,{id:q.id,s:q.s,q:q.q,o:q.o,w:q.w});return sqm}
+function sq(){if(sqm)return sqm;sqm=new Map();for(const[id,s,q,o,w,r,f]of SUP.q)sqm.set(id,{id,s,q:xe(q),o:o.map(xe),w:xe(w),r,f,x:1,t:0});
+  /* t = how close to exam style: 0 new for this test, 1 a case, 2 a written question, 3 a one-line question from the decks */
+  for(const q of QS)if(!q.u&&q.id[0]!=='H'&&q.o.length===4&&ART[q.s]&&!/____|\b(image|picture|shown|figure|marrow)\b|\baka\b/i.test(q.q)){
+    const c=q.q.length>62&&CASE.test(q.q);if(!c&&q.k&&!(/\?\s*$/.test(q.q)&&q.q.length>28&&q.o.every(o=>o.length>1&&o.length<90)&&!q.o.some(o=>/^(yes|no|true|false|none|all of)\b/i.test(o))))continue;
+    sqm.set(q.id,{id:q.id,s:q.s,q:q.q,o:q.o,w:q.w,t:c?1:q.k?3:2})}
+  return sqm}
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},mixUp=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const wkNo=(d=today())=>Math.floor((d-2)/7),isWk=(d=today())=>d%7===2||d%7===3,ordO=(id,w)=>mixUp([0,1,2,3],rng(hsh(id+w)));
-/* Each player's own paper: questions never seen in a paper come first, then the ones seen longest ago (S.xs = question: last weekend).
-   Within that, the clinical cases written for this test are shared fairly between the two papers */
+/* Each player's own paper. A question already seen (S.xs = question: weekend) comes back only when no unseen one is left in any subject, oldest first.
+   SHR = the share of each kind in a subject, so the new cases are spread over many weekends */
+const SHR=[.5,.12,.13,.25];
 function paper(k,w){
-  const M=XM[k],N=M.sec*M.per,tot=Object.values(MIXS).reduce((a,b)=>a+b),P=[],used=new Set(),xs=S.xs||{},r=rng(hsh(w+k+Math.random()));
-  const all=[...sq().values()].map(q=>({q,k:(xs[q.id]||0)*4+(q.x?0:1)+r()})).sort((a,b)=>a.k-b.k).map(x=>x.q),put=q=>{P.push(q);used.add(q.id)};
-  const pics=all.filter(q=>q.f);pics.slice(0,Math.min(20,Math.floor(pics.length/2))).forEach(put);
-  for(const s in MIXS){const need=Math.round(MIXS[s]*N/tot),L=all.filter(q=>q.s===s&&!q.f&&xs[q.id]!==w),cap=Math.max(1,Math.ceil(L.filter(q=>q.x).length*(k==='ini'?.52:1)));let have=P.filter(q=>q.s===s).length,x=0;
-    for(const q of L)if(have<need&&P.length<N&&(!q.x||x<cap)){put(q);have++;if(q.x)x++}}
+  const M=XM[k],N=M.sec*M.per,tot=Object.values(MIXS).reduce((a,b)=>a+b),P=[],used=new Set(),xs=S.xs||{},r=rng(hsh(w+k+Math.random())),n={};
+  const all=[...sq().values()].map(q=>({q,k:(xs[q.id]||0)*4+r()})).sort((a,b)=>a.k-b.k).map(x=>x.q),put=q=>{P.push(q);used.add(q.id);n[q.s]=(n[q.s]||0)+1};
+  const pics=all.filter(q=>q.f),np=pics.filter(q=>!xs[q.id]).length;(np?pics.filter(q=>!xs[q.id]):pics).slice(0,np?Math.min(20,Math.max(10,Math.ceil(np/6))):10).forEach(put);
+  for(const s in MIXS){const need=Math.round(MIXS[s]*N/tot),L=all.filter(q=>q.s===s&&!q.f),F=L.filter(q=>!xs[q.id]),n0=need-(n[s]||0);
+    SHR.forEach((h,t)=>{let c=Math.round(h*n0);for(const q of F)if(c>0&&q.t===t&&n[s]!==need&&P.length<N){put(q);c--}});
+    for(const q of F.sort((a,b)=>a.t-b.t))if((n[s]||0)<need&&P.length<N&&!used.has(q.id))put(q)}
   for(const q of all)if(P.length<N&&!used.has(q.id)&&!q.f)put(q);
   return mixUp(P.slice(0,N),r).map(q=>q.id)}
 const seenX=(ids,w)=>{S.xs||={};for(const i of ids)S.xs[i]=w;for(const i in S.xs)if(!sq().has(i)||S.xs[i]<w-52)delete S.xs[i]};
@@ -39,7 +45,7 @@ function sview(){
     el.innerHTML=top_('Super Test')+`<div class="glass supH"><h2>Full papers, real clock</h2><p>${isWk()?'Open until Sunday midnight.':opens()+'. It stays open until Sunday midnight.'} A paper you have started can be finished later.</p></div>`+['ini','neet'].map(e=>{const m=XM[e],y=EX(e),on=exOn(e),d=y?.done&&y.w===w,r=y?.done?res(e,y):0,n=m.sec*m.per;
       return`<div class="glass supP"><h3>${m.n}</h3><p class="mut">${n} questions in ${m.sec} sections of ${m.per}, ${m.min} minutes each. +${m.ok} right, ${e==='ini'?'−⅓':'−1'} wrong.</p>${r?`<p>${d?'This weekend':'Last paper'}: <b>${r.sc} of ${r.max}</b></p>`:''}${on?`<button class="go" data-sx="go:${e}">Go on with section ${'ABCDE'[on.sec]}</button>`:!d&&isWk()?`<button class="go" data-sx="new:${e}">Start paper</button>`:''}${r?`<button class="soft" data-sx="see:${e}">See result and answers</button>`:!on&&!isWk()?`<button class="soft" disabled>${opens()}</button>`:''}</div>`}).join('')
       +(S.exh?.length?`<div class="glass supP"><h3>Your papers so far</h3>${S.exh.slice(-6).reverse().map(h=>`<div class="line"><span>${XM[h.k].n}<small class="mut" style="display:block">${new Date(h.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</small></span><b>${h.sc} of ${h.max}</b></div>`).join('')}</div>`:'')
-      +`<div class="glass supP"><h3>What is new in the bank</h3>${SUP.log.slice(-3).reverse().map(([d,t])=>`<p>${xe(t)}<small class="mut" style="display:block">${xe(d)}</small></p>`).join('')}<p class="mut">Questions are original and written in exam style. They are not leaked or copied papers. The number from each subject is our own estimate.</p></div>`}
+      +`<div class="glass supP"><h3>What is new in the bank</h3>${SUP.log.slice(-3).reverse().map(([d,t])=>`<p>${xe(t)}<small class="mut" style="display:block">${xe(d)}</small></p>`).join('')}<p class="mut">Questions are original and written in exam style. They are not leaked or copied papers. Some one-line questions come from the card decks. A question repeats only after you have seen the whole bank. The number from each subject is our own estimate.</p></div>`}
   if(p==='ready')el.innerHTML=top_(M.n)+`<div class="glass end"><h2>Section ${'ABCDE'[x.sec]}</h2><div class="big">${M.min}:00</div><p>${M.per} questions. The clock keeps running if you leave the app.</p><p class="mut">When time ends, or you submit, this section closes and you cannot come back to it.</p><button class="go" data-sx="run">Start section ${'ABCDE'[x.sec]}</button><button class="soft" data-sx="home">Not yet</button></div>`;
   if(p==='q'){const b=x.sec*M.per,i=x.i,q=sq().get(x.ids[i]),o=ordO(q.id,x.w),a=x.a[i];if(!x.v.includes(i))x.v.push(i);
     el.innerHTML=top_(`Section ${'ABCDE'[x.sec]}`,'<span class="pill" id="stm" role="timer"></span>','sleave')+`<div class="supQ"><div class="line"><b>Question ${i-b+1} of ${M.per}</b><button class="soft sm_" data-sx="grid">All questions</button></div><div class="qq glass" style="animation:none">${q.q}${q.f?supPic(q.f):''}</div>${o.map((n,j)=>`<label class="opt ${a===n?'mine':''}" style="--oan:none"><input type="radio" name="so" data-so="${n}" ${a===n?'checked':''}><i>${LET[j]}</i><span>${q.o[n]}</span></label>`).join('')}<div class="line sup3"><button class="soft" data-sx="clear" ${a===undefined?'disabled':''}>Clear</button><button class="soft ${x.m.includes(i)?'on':''}" aria-pressed="${x.m.includes(i)}" data-sx="mark">${x.m.includes(i)?'Marked':'Mark for review'}</button></div><div class="line sup3"><button class="soft" data-sx="prev" ${i===b?'disabled':''}>Back</button><button class="go" data-sx="${i===b+M.per-1?'grid':'next'}">${i===b+M.per-1?'Check and submit':'Next'}</button></div></div>`;

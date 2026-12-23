@@ -1,1 +1,56 @@
 # file name in www/fig|caption|authors|journal|year|PMC ID|licence path|width|height  (CC BY or CC0 only)
+xBamb|Bamboo spine: bony bridges at the arrows|Baig et al.|Cureus|2018|PMC5991933|licenses/by/3.0|720|516
+xHyd|Hydatid cyst with daughter cysts|Coluzzi et al.|BMC Infect Dis|2019|PMC6327474|licenses/by/4.0|582|720
+xKW|Kimmelstiel-Wilson nodules (short arrows), PAS stain|Manazir et al.|Cureus|2021|PMC8800391|licenses/by/3.0|720|323
+xOC|Osteochondroma of the lower femur (arrow)|Rao et al.|Case Rep Pediatr|2021|PMC8710169|licenses/by/4.0|355|573
+xAlt|Electrical alternans with sinus tachycardia|Sikander et al.|Pak J Med Sci|2025|PMC12505914|licenses/by/3.0|614|407
+xVT|Torsades de pointes after an early beat (arrow)|Tavoosi et al.|Indian Pacing Electrophysiol J|2010|PMC2847872|licenses/by/2.5|700|113
+xNeck|Displaced fracture of the left femoral neck (arrow)|Tomar et al.|Cureus|2020|PMC7735168|licenses/by/3.0|625|720
+xMega|Neutrophil with too many lobes (arrow)|Daiya et al.|Cureus|2024|PMC10882257|licenses/by/4.0|720|634
+xSpher|Spherocyte (arrow)|Ma et al.|Open Life Sci|2026|PMC12952209|licenses/by/4.0|649|448
+xScab|Sarcoptes scabiei under the microscope|Zhong et al.|Am J Trop Med Hyg|2024|PMC11448532|licenses/by/4.0|692|424
+xDbl|Double bubble of duodenal atresia|Elrouby et al.|European J Pediatr Surg Rep|2020|PMC7007303|licenses/by/4.0|720|607
+xDis|Flap of a type B aortic dissection (arrow)|Bedanie et al.|Cureus|2021|PMC8110295|licenses/by/3.0|720|715
+xSTE|ST elevation in II, III and aVF|Mously et al.|Case Rep Med|2018|PMC5932506|licenses/by/4.0|720|388
+xTarg|Target lesions of erythema multiforme|Schettini et al.|Biomedicines|2023|PMC10136346|licenses/by/4.0|630|720
+xSC|Supracondylar fracture, Gartland type III|Hong et al.|Front Pediatr|2022|PMC8790532|licenses/by/4.0|324|720
+xSmud|Smudge cells (arrows)|Shah et al.|Cureus|2023|PMC10773689|licenses/by/4.0|717|720
+xAppe|Faecolith at the base of the appendix (arrow)|Kim et al.|Cureus|2022|PMC9741922|licenses/by/3.0|720|506
+xHypo|Corneal ulcer with hypopyon|Niestrata et al.|Cureus|2024|PMC11251936|licenses/by/4.0|720|549
+xLD|Leishmania amastigotes in macrophages|Henke et al.|PLoS Negl Trop Dis|2021|PMC7808674|licenses/by/4.0|720|578
+xAuer|Blasts with bundles of Auer rods|Cochet et al.|Case Rep Hematol|2020|PMC7086430|licenses/by/4.0|708|551
+xScap|Scaphoid fracture|Tieu et al.|Bioengineering (Basel)|2024|PMC11047896|licenses/by/4.0|635|720
+xRS|Reed-Sternberg cells (arrows)|Laskar et al.|Cureus|2025|PMC12752721|licenses/by/4.0|720|588
+xPoly|Vocal fold polyp|Rihkanen et al.|Eur Arch Otorhinolaryngol|2019|PMC6394435|licenses/by/4.0|472|636
+xThyr|Diffuse uptake in Graves disease|Takedani et al.|BMC Endocr Disord|2023|PMC10266962|licenses/by/4.0|595|560
+xCHB|Complete heart block, P waves circled|Tashiro et al.|JACC Case Rep|2025|PMC12926214|licenses/by/4.0|714|666
+xRing|Ring forms of Plasmodium falciparum|Mawatari et al.|Trop Med Health|2018|PMC6219025|licenses/by/4.0|596|515
+xScl|Medlar bodies (box)|Oprea et al.|Cureus|2024|PMC10924668|licenses/by/4.0|720|547
+xBoch|Left congenital diaphragmatic hernia|Cullis et al.|BJS Open|2024|PMC11110943|licenses/by/4.0|666|705
+xIntu|Target sign of intussusception (circle)|Aref et al.|BMC Surg|2015|PMC4416349|licenses/by/4.0|472|472
+xSick|Sickle cell (arrow)|Tokuno et al.|Cureus|2025|PMC12263166|licenses/by/4.0|720|515
+xMuc|Broad hyphae of mucormycosis|Ahmadinejad et al.|Case Rep Dermatol Med|2013|PMC3749590|licenses/by/3.0|600|459
+xJNA|Juvenile nasopharyngeal angiofibroma (arrow)|Liaqat et al.|Cureus|2024|PMC11187787|licenses/by/4.0|720|712
+xLep|Acid-fast bacilli and globi in leprosy|Altamirano De La Cruz et al.|Cureus|2025|PMC12352862|licenses/by/4.0|720|400
+xNEC|Gas in the bowel wall (arrows)|Syed et al.|Cureus|2021|PMC8290905|licenses/by/3.0|720|617
+xWPW|Delta waves and short PR interval (arrows)|Ali et al.|Cureus|2018|PMC6050167|licenses/by/3.0|720|436
+xChol|Congenital cholesteatoma (arrow)|Boualam et al.|Cureus|2025|PMC12439742|licenses/by/4.0|720|430
+xBrug|Type 1 Brugada pattern, here in a man with empyema|Tan et al.|Cureus|2025|PMC12358182|licenses/by/4.0|720|480
+xMol|Henderson-Patterson bodies (arrows)|Chaurasia et al.|Cureus|2024|PMC10865165|licenses/by/4.0|720|405
+xPE|Pulmonary embolus on CT (arrow)|Iftikhar et al.|Cureus|2022|PMC9351716|licenses/by/3.0|720|622
+xAF|Atrial fibrillation|Khaldy et al.|Oxf Med Case Reports|2023|PMC10735666|licenses/by/4.0|633|301
+xPsam|Psammoma bodies in papillary thyroid carcinoma (arrows)|Lee Pak Hup et al.|Cureus|2024|PMC11062209|licenses/by/4.0|720|578
+xSAH|Subarachnoid blood in the basal cisterns (arrows)|Barkesa et al.|Cureus|2026|PMC13476372|licenses/by/4.0|720|376
+xCMV|Cytomegalovirus colitis, owl-eye inclusions|Pedicelli et al.|ACG Case Rep J|2025|PMC12047887|licenses/by/4.0|644|482
+xCand|Germ tubes of Candida|El-Dawy et al.|BMC Microbiol|2025|PMC12199496|licenses/by/4.0|638|477
+xRP|Bone-spicule pigment in retinitis pigmentosa|Hamel et al.|Orphanet J Rare Dis|2006|PMC1621055|licenses/by/2.0|600|399
+xCRVO|Central retinal vein occlusion|Nowrouzi et al.|J Med Case Rep|2021|PMC8164284|licenses/by/4.0|707|700
+xAsp|Aspergillus hyphae, silver stain|Safiia et al.|J Fungi (Basel)|2024|PMC11509022|licenses/by/4.0|710|559
+xDisc|Papilloedema in both eyes|Chang et al.|Front Oncol|2026|PMC13035506|licenses/by/4.0|720|360
+xHSV|Herpes simplex encephalitis, left temporal lobe (box)|Hassan et al.|Cureus|2025|PMC12560197|licenses/by/4.0|720|720
+xChia|Chiari type 1 malformation (arrow)|Hela et al.|Cureus|2025|PMC12835675|licenses/by/4.0|720|646
+xDend|Dendritic ulcer, plain and with fluorescein|Bagatin et al.|Diagnostics (Basel)|2024|PMC11506186|licenses/by/4.0|720|280
+xPneu|Right pneumothorax (arrowheads)|Paiva et al.|Cureus|2026|PMC12869819|licenses/by/4.0|720|591
+xMS|Dawson fingers (red arrows)|Dziadkowiec et al.|Cureus|2020|PMC7455465|licenses/by/3.0|720|680
+xEctp|Tubal ectopic pregnancy (arrow)|Benz et al.|Cureus|2022|PMC9495284|licenses/by/3.0|720|406
+xCodm|Ewing sarcoma of the left femur|Matcuk et al.|Skeletal Radiol|2026|PMC13369217|licenses/by/4.0|648|549
