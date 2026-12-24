@@ -21,7 +21,7 @@ function blend(a,b){
   for(const f of['xl','log','qlog','tot','best','duel'])for(const[k,v]of Object.entries(z[f]))o[f][k]=max(o[f][k],v);
   for(const k of['xp','spent','cred','goalDay'])o[k]=max(o[k],z[k]);
   for(const k of['own','bad','sold','lbc','noq'])if(o[k]||z[k])o[k]=[...new Set([...(o[k]||[]),...(z[k]||[])])];for(const[k,v]of Object.entries(z.got))o.got[k]=o.got[k]?Math.min(o.got[k],v):v;
-  for(const[k,v]of Object.entries(z.ev)){const t=max(o.ev[k]?.t,v.t);if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]={...v};if(t)o.ev[k].t=t}exBlend(o,z);return o;
+  for(const[k,v]of Object.entries(z.ev)){const t=max(o.ev[k]?.t,v.t);if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]={...v};if(t)o.ev[k].t=t}exBlend(o,z);if(!o.pm&&z.pm)o.pm=z.pm;if(z.fl)o.fl=[...new Set([...(o.fl||[]),...z.fl])];return o;
 }
 /* bring this phone and the ID into step. Returns true when they agree */
 async function sync(){
@@ -37,7 +37,7 @@ async function sync(){
     const n=r.data?parse(r.data):fresh();A.rev=r.rev;
     if(dirty)useS(blend(parse(d),n));else{useS(n);A.h=sum(packS());ok=true;break}
   }}catch(e){idMsg='Not saved yet. It will try again when you are online.'}
-  busyId=0;if(ok){A.at=Date.now();idMsg='';sendXp();if(!B_.pz||Date.now()-B_.pz>18e5){B_.pz=Date.now();prizes()}}if(A)keepA();idView();return ok;
+  busyId=0;if(ok){A.at=Date.now();idMsg='';sendXp();sendPic();if(!B_.pz||Date.now()-B_.pz>18e5){B_.pz=Date.now();prizes()}}if(A)keepA();idView();return ok;
 }
 const later=(t=5e3)=>{if(API&&A?.t){clearTimeout(idT);idT=setTimeout(sync,t)}};
 const IDERR={name:'The ID needs 3 to 14 letters or numbers, with no symbols.',pass:'The password is too short. Use at least 8 characters.',taken:'That ID is taken. Try another, or use Log in if it is yours.',wrong:'That ID and password do not match.',locked:'Too many wrong tries. Wait 15 minutes.',busy:'Too many new players right now. Try again in an hour.',net:"Can't reach the server. Check your internet.",blocked:"You are online, but the game's server can't be reached. Your network may be blocking it. Switch between Wi-Fi and mobile data, then try again."};
@@ -64,13 +64,13 @@ function idView(){const e=$('idb'),b=$('acB');if(!e)return;e.hidden=b.hidden=!AP
   e.innerHTML=`<h2>Account</h2>${idCard()}`;if($('idS')&&on)$('idS').innerHTML=idCard();
   b.textContent='Log in';{const m=document.querySelector('#chip .nm');if(m)m.textContent=pfNick()||'Add name'}b.setAttribute('aria-label','Log in or make an ID');
   $('where').textContent=on?'under your player ID':NAT?'on this phone':'in this browser'}
-function idOff(){A=null;keepA();useS({...fresh(),snd:S.snd,hap:S.hap,mus:S.mus,vol:S.vol,sfx:S.sfx,hs:S.hs,kt:S.kt,dr:S.dr,rs:S.rs,day:today()});$('sheet').close();idView()}
+function idOff(){phKeep(null);A=null;keepA();useS({...fresh(),snd:S.snd,hap:S.hap,mus:S.mus,vol:S.vol,sfx:S.sfx,hs:S.hs,kt:S.kt,dr:S.dr,rs:S.rs,day:today()});$('sheet').close();idView()}
 Object.assign(act,{idform:()=>idForm(0),idmake:()=>idForm(1),idtl:()=>idTab(0),idtj:()=>idTab(1),idgo:()=>idGo(IDF.j),account:()=>{if(!A?.t)return idForm(0);sheet(`<h2>Account</h2><div id="idS">${idCard()}</div><button class="soft" data-a="hide">Close</button>`)},async idsave(){toast(await sync()?'Progress saved':'Not saved yet. Check your internet')},ideye(){const p=$('idP'),h=p.type==='password';p.type=h?'text':'password';document.querySelector('[data-a=ideye]').textContent=h?'Hide password':'Show password'},idmix:()=>idPick(1),iduse:()=>idPick(0),
   idout:()=>sheet(`<h2>Log out of ${esc(A.n)}?</h2><p>Your progress is saved under your ID first, then cleared from this phone. Log in again to get it back. You need your password, and it can't be reset.</p><button class="r0" style="color:#fff;min-height:56px" data-a="idout2">Log out</button><button class="soft" data-a="hide">Stay logged in</button>`),
   async idout2(){sheet('<h2>Logging out</h2><p role="status">Saving your progress first.</p>');if(await sync()){call('wr_leave',{p_token:A.t});idOff();toast('Logged out')}else sheet(`<h2>Your progress is not saved</h2><p>If you log out now, anything since the last save is lost.</p><button class="r0" style="color:#fff;min-height:56px" data-a="idforce">Log out anyway</button><button class="soft" data-a="hide">Stay logged in</button>`)},
   idforce(){if(A)call('wr_leave',{p_token:A.t});idOff()},
   iddel:()=>sheet(`<h2>Delete ${esc(A.n)}?</h2><p>This deletes the ID and its saved progress from the server for good. The progress on this phone stays.</p><button class="r0" style="color:#fff;min-height:56px" data-a="idkill">Delete ID</button><button class="soft" data-a="hide">Keep it</button>`),
-  async idkill(){const r=await call('wr_delete',{p_token:A.t});if(r.error&&r.error!=='session'){toast(IDERR.net);return}A=null;keepA();$('sheet').close();idView();toast('ID deleted')}});
+  async idkill(){const r=await call('wr_delete',{p_token:A.t});if(r.error&&r.error!=='session'){toast(IDERR.net);return}A=null;keepA();if(S.pm){delete S.pm.id;delete S.pm.w}delete S.pd;save();$('sheet').close();idView();toast('ID deleted')}});
 document.addEventListener('submit',e=>{if(e.target.id==='idF')e.preventDefault()});
 if(API){onSave=()=>later();addEventListener('online',()=>later(500));document.addEventListener('visibilitychange',()=>{if(A?.t)document.hidden?sync():later(400)})}
 /* after the opening screen */

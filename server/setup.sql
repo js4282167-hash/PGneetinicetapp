@@ -118,6 +118,84 @@ do $$ begin
   if exists (select from pg_roles where rolname = 'authenticated') then revoke all on public.wr_scores from authenticated; end if;
 end $$;
 
+-- The profile picture shown beside a player on the boards. The name of one of the app's own drawings, or 'me' for the player's photo in wr_photos
+alter table public.wr_players add column if not exists pic text;
+create or replace function public.wr_pic(p_token text, p_pic text) returns json language plpgsql security definer set search_path = '' as $$
+declare i uuid := public.wr_who(p_token);
+begin
+  if i is null then return json_build_object('error', 'session'); end if;
+  if p_pic is null or p_pic !~ '^[A-Za-z0-9_-]{1,40}$' then return json_build_object('error', 'pic'); end if;
+  update public.wr_players set pic = p_pic where id = i and pic is distinct from p_pic;
+  return json_build_object('ok', true);
+end $$;
+
+-- Players' own photos and GIFs, shown on the boards. The app sends one small JPEG (a GIF becomes a strip of up to 24 frames), never the original file.
+-- A picture reported by two players is hidden from everyone but its owner. After three hidden pictures that player can't add more
+create table if not exists public.wr_photos (
+  player uuid primary key references public.wr_players on delete cascade, id uuid not null unique default gen_random_uuid(),
+  d text, n int not null default 1, ms int not null default 0, hidden boolean not null default false,
+  strikes int not null default 0, day date not null default current_date, sets int not null default 0, at timestamptz not null default now());
+create table if not exists public.wr_flags (
+  photo uuid not null references public.wr_photos (id) on update cascade on delete cascade, player uuid not null references public.wr_players on delete cascade,
+  at timestamptz not null default now(), primary key (photo, player));
+create index if not exists wr_flags_player on public.wr_flags (player);
+alter table public.wr_photos enable row level security;
+alter table public.wr_flags enable row level security;
+revoke all on public.wr_photos, public.wr_flags from public;
+do $$ begin
+  if exists (select from pg_roles where rolname = 'anon') then revoke all on public.wr_photos, public.wr_flags from anon; end if;
+  if exists (select from pg_roles where rolname = 'authenticated') then revoke all on public.wr_photos, public.wr_flags from authenticated; end if;
+end $$;
+
+create or replace function public.wr_photo_set(p_token text, p_d text, p_n int, p_ms int) returns json language plpgsql security definer set search_path = '' as $$
+declare i uuid := public.wr_who(p_token); o public.wr_photos; k uuid := gen_random_uuid();
+begin
+  if i is null then return json_build_object('error', 'session'); end if;
+  if p_d is null or length(p_d) > 90000 or p_d !~ '^/9j/[A-Za-z0-9+/]+=*$' or p_n is null or p_n not between 1 and 24 or p_ms is null or p_ms not between 0 and 5000 then
+    return json_build_object('error', 'photo'); end if;
+  insert into public.wr_photos (player) values (i) on conflict do nothing;
+  select * into o from public.wr_photos where player = i for update;
+  if o.strikes >= 3 then return json_build_object('error', 'blocked'); end if;
+  if o.day = current_date and o.sets >= 20 then return json_build_object('error', 'limit'); end if;
+  delete from public.wr_flags where photo = o.id;
+  update public.wr_photos set id = k, d = p_d, n = p_n, ms = p_ms, hidden = false, at = now(), day = current_date,
+    sets = case when day = current_date then sets + 1 else 1 end where player = i;
+  return json_build_object('id', k);
+end $$;
+
+-- the row stays without its picture, so that removing one does not wipe the count of reports
+create or replace function public.wr_photo_del(p_token text) returns json language plpgsql security definer set search_path = '' as $$
+declare i uuid := public.wr_who(p_token);
+begin
+  if i is null then return json_build_object('error', 'session'); end if;
+  update public.wr_photos set d = null where player = i;
+  return json_build_object('ok', true);
+end $$;
+
+create or replace function public.wr_photo_get(p_token text, p_ids uuid[]) returns json language plpgsql security definer set search_path = '' as $$
+declare i uuid := public.wr_who(p_token);
+begin
+  if i is null then return json_build_object('error', 'session'); end if;
+  if p_ids is null or cardinality(p_ids) > 12 then return json_build_object('error', 'photo'); end if;
+  return (select json_build_object('pics', coalesce(json_agg(json_build_object('id', id, 'd', d, 'n', n, 'ms', ms)), '[]'::json))
+    from public.wr_photos where id = any (p_ids) and d is not null and (player = i or not hidden));
+end $$;
+
+create or replace function public.wr_photo_flag(p_token text, p_id uuid) returns json language plpgsql security definer set search_path = '' as $$
+declare i uuid := public.wr_who(p_token); o public.wr_photos;
+begin
+  if i is null then return json_build_object('error', 'session'); end if;
+  select * into o from public.wr_photos where id = p_id for update;
+  if o.id is null or o.player = i then return json_build_object('ok', true); end if;
+  insert into public.wr_flags (photo, player) values (p_id, i) on conflict do nothing;
+  if not o.hidden and (select count(*) from public.wr_flags where photo = p_id) >= 2 then
+    update public.wr_photos set hidden = true, strikes = strikes + 1 where id = p_id; end if;
+  return json_build_object('ok', true);
+end $$;
+
+revoke all on function public.wr_photo_set(text, text, int, int), public.wr_photo_del(text), public.wr_photo_get(text, uuid[]), public.wr_photo_flag(text, uuid) from public, anon;
+grant execute on function public.wr_photo_set(text, text, int, int), public.wr_photo_del(text), public.wr_photo_get(text, uuid[]), public.wr_photo_flag(text, uuid) to anon;
+
 create or replace function public.wr_today() returns date language sql stable set search_path = '' as $$
   select (now() at time zone 'Asia/Kolkata')::date;
 $$;
@@ -158,7 +236,8 @@ begin
   return (with k as materialized (select * from public.wr_rank(a, z))
     select json_build_object('start', a, 'left', floor(extract(epoch from (z::timestamp at time zone 'Asia/Kolkata') - now())), 'players', (select count(*) from k),
       'rank', (select r from k where player = i), 'xp', coalesce((select xp from k where player = i), 0),
-      'top', coalesce((select json_agg(json_build_object('n', p.name, 'x', k.xp, 'me', k.player = i) order by k.r) from k join public.wr_players p on p.id = k.player where k.r <= 50), '[]'::json)));
+      'top', coalesce((select json_agg(json_build_object('n', p.name, 'p', p.pic, 'h', case when p.pic = 'me' then h.id end, 'x', k.xp, 'me', k.player = i) order by k.r) from k join public.wr_players p on p.id = k.player
+        left join public.wr_photos h on h.player = p.id and h.d is not null and not h.hidden where k.r <= 50), '[]'::json)));
 end $$;
 
 -- finished periods in which the caller came in the top 50 with enough XP. The app gives each reward once
@@ -175,10 +254,10 @@ begin
 end $$;
 
 revoke all on function public.wr_today(), public.wr_span(text, date), public.wr_rank(date, date), public.wr_score(text, date, int),
-  public.wr_board(text, text), public.wr_prizes(text) from public, anon;
+  public.wr_board(text, text), public.wr_prizes(text), public.wr_pic(text, text) from public, anon;
 do $$ begin
   if exists (select from pg_roles where rolname = 'authenticated') then
     revoke all on function public.wr_today(), public.wr_span(text, date), public.wr_rank(date, date) from authenticated;
   end if;
 end $$;
-grant execute on function public.wr_score(text, date, int), public.wr_board(text, text), public.wr_prizes(text) to anon;
+grant execute on function public.wr_score(text, date, int), public.wr_board(text, text), public.wr_prizes(text), public.wr_pic(text, text) to anon;

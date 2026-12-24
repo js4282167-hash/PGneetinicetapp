@@ -45,6 +45,9 @@ Clinical cases are written by Claude, which only the claude.ai page can reach (`
 ## Leaderboards
 `server/setup.sql` also creates the daily, weekly and monthly leaderboards. If you ran an older copy, paste the new file into the Supabase SQL editor and press Run again. Nothing already saved is lost. Boards reset at midnight in India by themselves.
 
+## Profile photos
+Players can use their own photo or GIF (`game/photo.js`). The phone redraws it as one small JPEG, so the original file and its location data are never sent. It is stored in `wr_photos` and shown to every player with an ID on the leaderboards. Two reports hide a picture, and three hidden pictures stop that player from adding more. To remove one yourself, open `wr_photos` in the Supabase Table Editor and set `hidden` to true. Photos are never sent through the 1v1 relays. Say in the store privacy forms that profile photos are collected.
+
 ## Imported Anki decks
 Decks are read and kept on the phone. They are never uploaded.
 
