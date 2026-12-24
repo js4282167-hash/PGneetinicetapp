@@ -102,7 +102,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(d.buy){const b=BOX[d.buy];if(bal()<b.price||b.ev&&!isLive(b.ev))return;sheet(`<h2>Buy a ${b.n}${b.ev?' crate':''}?</h2>${cslot(d.buy)}<p>It costs ${nf(b.price)} XP. You have ${nf(bal())} XP to spend. Your level stays the same.</p><button class="go" data-buyok="${d.buy}">Buy for ${nf(b.price)} XP</button><button class="soft" data-a="hide">Cancel</button>`);fill()}
   else if(d.buyok){const b=BOX[d.buyok];if(bal()<b.price||b.ev&&!isLive(b.ev))return;S.spent+=b.price;S.cr[d.buyok]=(S.cr[d.buyok]||0)+1;save();sfx('buy');buzz('lock');$('sheet').close();store();openBox(d.buyok)}
   else if(d.skin){const[c,i]=d.skin.split(':');skin(c,i)}
-  else if(d.eq){const[c,i]=d.eq.split(':');S.eq[c]=i;save();dress();if(c==='cat'){K.id=0;if(S.kt?.mn)kfold()}sfx('buy');buzz('lock');toast(`${i==='std'?STD[c]:IT.get(i).n} is on`);if($('box').open)$('box').close();else{$('sheet').close();store()}}
+  else if(d.eq){const[c,i]=d.eq.split(':');S.eq[c]=i;save();dress();if(c==='cat'){K.id=0;if(K.on&&!K.bed)idle()}sfx('buy');buzz('lock');toast(`${i==='std'?STD[c]:IT.get(i).n} is on`);if($('box').open)$('box').close();else{$('sheet').close();store()}}
   else if(d.try){const r=mid(t);burst(d.try,...r,1);sfx(d.try);buzz('s_'+d.try)}
   else if(d.hear){const on=demoK!==d.hear;listen(on?d.hear:null);t.textContent=on?'Stop':'Play a sample'}
   else if(d.tr)askTrade(d.tr);else if(d.trok)doTrade(d.trok);

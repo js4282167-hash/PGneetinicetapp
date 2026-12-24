@@ -295,7 +295,7 @@ function me(){
 }
 
 /* sheets and backup */
-const sheet=h=>{$('sheetB').innerHTML=h;$('sheet').style.transform='';if(!$('sheet').open)$('sheet').showModal()};
+const sheet=h=>{$('sheetB').innerHTML=h;$('sheet').style.transform='';if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0};
 let incoming=null;
 function parse(txt){
   const o=JSON.parse(txt),num=x=>Number.isFinite(x)&&x>=0,out=fresh();if(!o||typeof o.c!=='object'||!o.c)throw 0;

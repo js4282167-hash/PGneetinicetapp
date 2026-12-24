@@ -1,3 +1,11 @@
+/* the photo studio both kinds of medal stand in: black room, one wide soft light in front, a bright one overhead and a thin strip each side. r is where a surface looks */
+const G_STUDIO=`vec3 st(vec3 r){float a=atan(r.x,r.z+1e-4),w=abs(a),y=r.y;
+float fl=smoothstep(1.2,.72,w)*smoothstep(-.95,.05,y)*smoothstep(.95,.35,y);float k=fl*(.62+.3*smoothstep(.2,.8,w)+.2*y);
+float top=smoothstep(.4,.62,y)*smoothstep(.99,.8,y)*smoothstep(2.3,1.1,w)*1.5;
+float side=smoothstep(.1,.03,abs(w-1.62))*smoothstep(-.75,-.35,y)*smoothstep(.8,.5,y)*2.1;
+float low=smoothstep(-.55,-.8,y)*smoothstep(-1.,-.86,y)*.3;
+return vec3(.055,.055,.066)+vec3(.95,.975,1.04)*k+vec3(1.,.99,.97)*(top+side)+vec3(.9,.95,1.05)*low;}
+`;
 /* 3D: three ray-marched programs. medal, mythic (energy core, orbiting rings and shards) and crate */
 const G_ENV=`precision highp float;uniform vec2 R;uniform mat3 M;uniform sampler2D T;uniform vec4 Q;uniform vec3 A,B,C;uniform vec4 X;
 mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -7,11 +15,11 @@ vec3 env(vec3 r){float y=r.y*.5+.5;vec3 c=mix(vec3(.05,.04,.1),vec3(.5,.54,.7),s
 vec2 k=r.xy/max(.25,abs(r.z)+.35);float a=smoothstep(.34,.28,abs(k.x+.62))*smoothstep(.62,.5,abs(k.y-.45));float b=smoothstep(.1,.05,abs(k.x-.78))*smoothstep(1.,.8,abs(k.y-.1));float t=smoothstep(.16,.1,abs(k.y-1.05))*smoothstep(1.3,1.,abs(k.x));
 c+=vec3(2.1,2.,1.85)*a+vec3(1.1,1.2,1.7)*b+vec3(1.3)*t;c+=vec3(.85,.8,.76)*smoothstep(.2,1.,r.z)*(.75+.5*r.y);c+=vec3(1.,.45,.7)*.3*smoothstep(.4,1.,-r.y);c*=1.-.45*smoothstep(.1,-.25,r.y)*smoothstep(-.7,-.25,r.y);return c;}
 vec3 tm(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-float plas(vec2 p,float t){vec2 q=p*3.;for(int i=0;i<4;i++){float k=float(i)+1.;q+=vec2(sin(q.y*1.3+t*.9+k),cos(q.x*1.5-t*.7+k*2.))*.55;}return pow(.5+.5*sin(q.x+q.y),3.);}
+${G_STUDIO}float plas(vec2 p,float t){vec2 q=p*3.;for(int i=0;i<4;i++){float k=float(i)+1.;q+=vec2(sin(q.y*1.3+t*.9+k),cos(q.x*1.5-t*.7+k*2.))*.55;}return pow(.5+.5*sin(q.x+q.y),3.);}
 `;
 const G_SHAPE=`float d2(vec2 p){float a=atan(p.x,p.y),r=length(p);if(Q.x>0.){float k=6.28318/Q.x;return cos(mod(a+k*.5,k)-k*.5)*r-.96*cos(k*.5)*1.04;}return (r-(.96+Q.z*cos(Q.y*a)))*(1.-Q.z*1.6);}
 float tx(vec3 p){vec2 u=vec2(p.z>0.?p.x:-p.x,p.y)/1.5+.5;if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return 0.;return texture2D(T,vec2(u.x*.5+(p.z>0.?0.:.5),1.-u.y)).r;}
-float body(vec3 p){float d=d2(p.xy);float h=.13-.05*smoothstep(-.13,-.17,d)+.075*tx(p)*smoothstep(-.14,-.2,d);vec2 w=vec2(d+.05,abs(p.z)-h);return min(max(w.x,w.y),0.)+length(max(w,0.))-.05;}
+float body(vec3 p){float d=d2(p.xy);float h=.13-.05*smoothstep(-.13,-.17,d)+.075*tx(p)*mix(.25,1.,step(0.,p.z))*smoothstep(-.14,-.2,d);vec2 w=vec2(d+.05,abs(p.z)-h);return min(max(w.x,w.y),0.)+length(max(w,0.))-.05;}
 float stud(vec3 p){float N=Q.x>0.?Q.x:12.,k=6.28318/N,a=atan(p.x,p.y)+(Q.x>0.?k*.5:0.);a=mod(a+k*.5,k)-k*.5;float r=length(p.xy);return length(vec3(r*sin(a),r*cos(a)-(Q.x>0.?.86:.865),abs(p.z)-.17))-.052;}
 `;
 const G_MEDAL=G_ENV+G_SHAPE+`
@@ -22,15 +30,21 @@ void main(){K=Q.w>1.5?1.17:1.;vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=M*vec3(0,
 for(int i=0;i<72;i++){d=f(o+v*t);m=min(m,d/t);if(d<.0008||t>6.6)break;t+=d*.8;}
 float px=.49/R.y;float al=1.-smoothstep(0.,px*1.2,m);if(al<=0.){gl_FragColor=vec4(0);return;}
 vec3 p=o+v*t;vec2 e=vec2(.004,0);vec3 n=normalize(vec3(f(p+e.xyy)-f(p-e.xyy),f(p+e.yxy)-f(p-e.yxy),f(p+e.yyx)-f(p-e.yyx)));p*=K;
-vec3 N=n*M,V=vec3(0,0,1);vec3 r=reflect(-V,N);float nv=max(dot(N,V),0.),fr=pow(1.-nv,4.);vec3 E=env(r);
-float in_=smoothstep(-.17,-.19,d2(p.xy))*step(.4,abs(n.z))*(1.-smoothstep(.12,.4,tx(p)));
+vec3 N=n*M,V=vec3(0,0,1);float flat_=smoothstep(.8,.96,abs(n.z)),e2=d2(p.xy),ins=smoothstep(-.17,-.19,e2)*step(.4,abs(n.z)),bk=step(p.z,0.);
+if(ins*bk>.5){n=vec3(0,0,-1);flat_=1.;}vec3 Nd=normalize(n+vec3(p.xy*.36,0.)*flat_)*M;N=mix(N,Nd,flat_);
+float nv=max(dot(N,V),0.),fr=pow(1.-nv,4.);vec3 E=st(reflect(-V,N));float ic=tx(p),in_=ins*(1.-smoothstep(.12,.4,ic))*(1.-bk);
 vec3 rb=.55+.45*cos(6.283*(nv*1.1+p.x*.35+p.y*.3+vec3(0.,.33,.67)));vec3 mt=mix(A,rb*1.15,X.y*.45),en=mix(B,rb,X.y*.6);
-float ao=clamp(.25+f(p/K+n*.05)*9.+f(p/K+n*.12)*3.,0.,1.);float br=.94+.12*ns(vec2(atan(p.x,p.y)*60.,length(p.xy)*8.));vec3 c=mt*(E*1.05+.06)*br+fr*.45*E;float df=max(dot(N,normalize(vec3(-.4,.7,.7))),0.);float R0=length(p.xy),A0=atan(p.x,p.y);float gl=.5+.5*sin(R0*70.+2.6*sin(A0*12.));gl*=.5+.5*sin(R0*70.-2.6*sin(A0*12.));vec3 cc=env(normalize(reflect(-V,normalize(N+vec3(p.xy*.35,0.)*M))));
-float dp=smoothstep(.95,.2,R0);vec3 ec=en*(.22+.85*df)*(.62+.5*dp+.7*gl)+en*en*dp*.5+cc*(.10+fr*.7);c=mix(c,ec,in_);c*=mix(.35,1.,ao);
-if(Q.w>.5&&stud(p)<.012)c=(en*1.4+.1)*(.3+.6*df)+en*pow(1.-nv,2.)*1.6+E*.6+vec3(1.4)*pow(max(dot(N,normalize(vec3(-.35,.55,.75))),0.),40.);
-float sw=dot(p.xy,vec2(.8,.6))-mod(X.z*.9,6.)+1.8;c+=vec3(1.,.95,.8)*.75*exp(-sw*sw*60.);
+float ao=clamp(.2+f(p/K+n*.05)*10.+f(p/K+n*.12)*3.5,0.,1.);
+// satin metal: takes its light only from the studio
+vec3 c=mt*(E*1.42+.02)+fr*.4*E;
+// matte enamel: soft shading, darker along its walls, a faint sheen
+float df=max(dot(N,normalize(vec3(-.35,.6,.75))),0.),wall=smoothstep(-.17,-.27,e2);vec3 ec=(en*1.12+.03)*(.42+.72*df)*(.6+.4*wall)*(.74+.72*E.g)+E*.06+fr*E*.35;c=mix(c,ec,in_);
+// the back: dark satin plate with bright lettering
+vec3 pl=mix(vec3(.62,.64,.68),mt,.4)*(E*.86+.03);pl=mix(pl,mix(vec3(1.),mt,.25)*(E*1.6+.13),smoothstep(.35,.65,ic));c=mix(c,pl*(.75+.25*wall),ins*bk);
+c*=mix(.28,1.,mix(ao,1.,ins*bk));
+if(Q.w>.5&&stud(p)<.012)c=en*(.25+.75*df)*(.6+E.g)+E*.35*(.4+fr)+vec3(1.1)*pow(max(dot(N,normalize(vec3(-.3,.6,.74))),0.),60.);
 if(X.x>.5){float l=dot(c,vec3(.33));c=vec3(.2,.17,.27)*(.35+l*.9);}
-c=pow(tm(c*.92),vec3(.88));gl_FragColor=vec4(c*al,al);}`;
+c=pow(min(c/(1.+max(c-.75,0.)*.45),1.),vec3(.95));gl_FragColor=vec4(c*al,al);}`;
 const G_MYTH=G_ENV+G_SHAPE+`
 const float K=1.5;
 float blades(vec3 p){float a=atan(p.x,p.y),r=length(p.xy);float w=abs(cos(a*4.));return max((r-(.98+.46*w*w*w*w*w*w))*.42,abs(p.z)-.05*smoothstep(1.5,.8,r)-.006);}
@@ -45,7 +59,7 @@ if(al>0.){vec3 p=o+v*t;vec2 e=vec2(.004,0);vec3 n=normalize(vec3(f(p+e.xyy)-f(p-
 vec3 N=n*M,V=vec3(0,0,1);vec3 r=reflect(-V,N);float nv=max(dot(N,V),0.),fr=pow(1.-nv,3.);vec3 E=env(r);
 vec3 rb=.5+.5*cos(6.283*(nv*1.2+p.x*.4+p.y*.3+X.z*.08+vec3(0.,.2,.45)));float gt=tx(p);
 float in_=smoothstep(-.17,-.19,d2(p.xy))*step(.4,abs(n.z));float P=plas(p.xy,X.z);
-vec3 mt=mix(A,rb,.28);c=mt*(E*1.05+.1)+fr*C*.9;
+vec3 mt=mix(A,rb,.12);vec3 Es=st(reflect(-V,normalize(N+vec3(p.xy*.3,0.)*M*smoothstep(.8,.96,abs(n.z)))));c=mt*(Es*1.45+.03)+fr*C*.6;
 vec3 core=B*(.16+1.5*P)+C*pow(P,4.)*1.3+E*.16+fr*C;core*=pulse;vec3 gl=mix(vec3(1.,.96,.86),C,.25)*(.55+E*.8);
 c=mix(c,mix(core,gl,smoothstep(.12,.45,gt)),in_);
 if(body(p)>.02){if(shard(p)<.012)c=mix(B,C,.5+.5*n.y)*(.9+E*.7)+fr*1.2;else if(rings(p)<.012)c=mix(A,C,.45)*(E*.9+.25)+B*.35*pulse;else{float q=length(p.xy);c=mix(c,B*1.6*pulse+E*.3,smoothstep(.12,.0,abs(abs(cos(atan(p.x,p.y)*4.))-1.)*6.)*.55);}}
