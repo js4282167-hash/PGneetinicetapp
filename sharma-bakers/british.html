@@ -290,6 +290,12 @@ html[lang=hi] .plate{font-family:Mukta,sans-serif}
 .bar a{display:flex;align-items:center;justify-content:center;min-height:50px;background:var(--ox);color:#fff;font:700 16px/1.2 var(--form);text-decoration:none;border-radius:4px}
 .bar .full{display:none;grid-column:1/-1}.bar.has a:not(.full){display:none}.bar.has .full{display:flex;justify-content:space-between;padding:4px 18px;min-height:56px}.bar .full>span:first-child{font-weight:400;font-size:15px}.bar [data-bartext],.bar [data-total]{display:block}.bar small{display:none}.bar .full>[data-t]{text-decoration:underline;text-underline-offset:4px}}
 .niche [data-cake].real img{inset:0;width:100%;height:100%}
+@media(max-width:374px){.top{padding-inline:12px;gap:0}.top .name{font-size:15px}.top nav{gap:0}.top nav a{padding:0 3px;font-size:14px}.top .go{padding:0 10px;font-size:15px}.o-flavour{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:881px) and (max-width:1279px){.dishes{grid-template-columns:1fr}.dishes li{grid-template-columns:clamp(84px,11vw,130px) minmax(0,1fr) auto}}
+@media(max-width:640px){.menu .o-step output{min-width:30px}}
+@media(max-height:480px) and (orientation:landscape){.window{min-height:0;height:170px;flex:none}}
+@media(max-width:900px){[data-order=food] .o-two{grid-template-columns:1fr 1.7fr;gap:8px}[data-order=food] .o-two select{padding:11px 26px 11px 9px;font-size:16px;background-position:right 8px center}}
+@media(max-width:340px){[data-order=food] .o-two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -346,7 +352,7 @@ html[lang=hi] .plate{font-family:Mukta,sans-serif}
   <div class="pave" aria-hidden="true"><svg class="step" viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 0H400V26H0z" fill="#ddd4bf"/><path d="M-6.0 0L19.8 0L9.0 5L-18.3 5zM45.5 0L71.2 0L63.6 5L36.3 5zM97.0 0L122.8 0L118.1 5L90.8 5zM148.5 0L174.2 0L172.7 5L145.4 5zM200.0 0L225.8 0L227.3 5L200.0 5zM251.5 0L277.2 0L281.9 5L254.6 5zM303.0 0L328.8 0L336.4 5L309.2 5zM354.5 0L380.2 0L391.0 5L363.7 5zM9.0 5L36.3 5L21.5 13L-8.2 13zM63.6 5L90.8 5L81.0 13L51.2 13zM118.1 5L145.4 5L140.5 13L110.8 13zM172.7 5L200.0 5L200.0 13L170.2 13zM227.3 5L254.6 5L259.5 13L229.8 13zM281.9 5L309.2 5L319.0 13L289.2 13zM336.4 5L363.7 5L378.5 13L348.8 13zM391.0 5L418.3 5L438.0 13L408.2 13zM-38.0 13L-8.2 13L-36.2 26L-70.0 26zM21.5 13L51.2 13L31.2 26L-2.5 26zM81.0 13L110.8 13L98.8 26L65.0 26zM140.5 13L170.2 13L166.2 26L132.5 26zM200.0 13L229.8 13L233.8 26L200.0 26zM259.5 13L289.2 13L301.2 26L267.5 26zM319.0 13L348.8 13L368.8 26L335.0 26zM378.5 13L408.2 13L436.2 26L402.5 26z" fill="#1f2320"/><path d="M0 0H400V5H0z" fill="#06100c" opacity=".35"/></svg></div>
 </div>
 
-<section class="photos" id="photos" data-photos hidden aria-labelledby="h-photos"><div class="wrap">
+<section class="photos" id="photos" data-photos aria-labelledby="h-photos"><div class="wrap">
   <div class="head"><h2 id="h-photos" data-hi="हमारे बनाए केक">Cakes we’ve made</h2><p data-hi="ये हमारी दुकान की असली तस्वीरें हैं।">These are real photos from our shop.</p></div>
   <div class="sash"><div data-photolist tabindex="0" role="group" aria-labelledby="h-photos"></div></div>
 </div></section>

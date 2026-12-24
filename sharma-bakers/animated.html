@@ -298,6 +298,8 @@ footer{margin-top:52px;padding:18px 0 0;border-top:1px solid #ffffff59;display:f
 @media(min-width:700px){.bar{display:none}}
 .fly{position:fixed;z-index:40;left:0;top:0;pointer-events:none;will-change:transform}
 .fly img{width:100%;height:100%;will-change:transform,opacity}
+@media(max-width:374px){.flavours{margin-inline:-14px}.flavours button{font-size:12.5px;padding-inline:1px;letter-spacing:-.02em}.flavours img{width:46px;height:46px}}
+@media(max-width:900px){[data-order=food] .o-two{grid-template-columns:1fr 1.7fr;gap:8px}[data-order=food] .o-two select{padding:11px 26px 11px 9px;font-size:16px;background-position:right 8px center}}
 </style>
 </head>
 <body>
@@ -351,7 +353,7 @@ footer{margin-top:52px;padding:18px 0 0;border-top:1px solid #ffffff59;display:f
   </div>
 </section>
 
-<section data-photos hidden id="photos">
+<section data-photos id="photos">
   <div class="shots"><h2 data-hi="हमारे बनाए केक">Cakes we’ve made</h2><p data-hi="ये हमारी दुकान की असली तस्वीरें हैं। कोई पसंद आए तो वैसा ही केक माँगिए।">Real photos from our shop. If you like one, ask for the same idea.</p></div>
   <div data-photolist></div>
 </section>

@@ -325,6 +325,12 @@ a{color:inherit}img{display:block}
 .card address{font-variation-settings:'opsz' 28}
 :lang(hi) h3,:lang(hi) .tabs button,:lang(hi) .full>summary{font-family:var(--text);font-weight:700}
 :lang(hi) .pastry h3{font-family:var(--display);font-weight:400}
+@media(max-width:374px){.bar{gap:0;padding:0 12px 0 16px}.name{font-size:18px}.name .when{font-size:14px}.top .btn{padding:4px 10px;margin:0 2px}.lang button{padding:0 4px}.tray span,.tray button:first-child span{padding:6px 2px 6px 6px;gap:4px;font-size:14px}.tray span::before{width:12px;height:12px}}
+#w1{font-size:clamp(18px,1.7vw,30px)}
+@media(max-width:760px){#w1{font-size:clamp(18px,6vw,24px)}}
+@media(min-width:761px) and (max-width:1100px){.o-flavour{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1279px){[data-fullmenu]{columns:2}}
+@media(max-width:900px){[data-order=food] .o-two{grid-template-columns:1fr 1.7fr;gap:8px}[data-order=food] .o-two select{padding:11px 26px 11px 9px;font-size:16px;background-position:right 8px center}}
 </style>
 </head>
 <body>
@@ -351,7 +357,7 @@ a{color:inherit}img{display:block}
   </div>
 </section>
 
-<section class="photos" id="made" data-photos hidden>
+<section class="photos" id="made" data-photos>
   <div class="photos-head"><h2 data-hi="हमारे बनाए केक">Cakes we’ve made</h2><p data-hi="दुकान की तस्वीरें।">Photos from the shop.</p></div>
   <div data-photolist></div>
 </section>
