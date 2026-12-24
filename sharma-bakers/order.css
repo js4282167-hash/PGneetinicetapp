@@ -49,3 +49,5 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
 
 [data-cake] img{color:transparent}
+[data-cake].real img{object-fit:cover;object-position:50% 70%;border-radius:var(--o-r);inset:13% 11% 9%;width:78%;height:78%}
+.o-any{margin-top:-12px}

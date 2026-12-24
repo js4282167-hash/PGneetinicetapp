@@ -46,6 +46,7 @@ const Shop = (() => {
     eFlavour: ['Choose a flavour.', 'फ़्लेवर चुनें।'], eKilo: ['Tell us how many kg.', 'कितने किलो चाहिए, लिखें।'], eGone: ['That time has passed. Choose a later one.', 'यह समय निकल चुका है। आगे का समय चुनें।'],
     eSize: ['Choose a size.', 'साइज़ चुनें।'], eEgg: ['Choose eggless or with egg.', 'अंडे वाला या बिना अंडे का, एक चुनें।'], eDay: ['Choose a pickup day.', 'दिन चुनें।'], ePast: ['That day has passed. Choose today or later.', 'यह दिन निकल चुका है। आज या आगे का दिन चुनें।'], eFar: ['Choose a day within the next year.', 'अगले एक साल के अंदर का दिन चुनें।'], eTime: ['Choose a time.', 'समय चुनें।'], eYou: ['Tell us your name.', 'अपना नाम लिखें।'], eItems: ['Add at least one dish.', 'कम से कम एक डिश जोड़ें।'],
     openNow: ['Kitchen open now, until 11 pm', 'अभी खुला है, रात 11 बजे तक'], opens: ['Kitchen opens at 2 pm today', 'आज दोपहर 2 बजे खुलेगा'], opensTom: ['Kitchen opens at 2 pm tomorrow', 'कल दोपहर 2 बजे खुलेगा'],
+    chosen: ['Your chosen design, from our shop’s photo.', 'आपका चुना डिज़ाइन, हमारी दुकान की फ़ोटो से।'], anyFlavour: ['Not sure? Leave it and we’ll suggest one.', 'पक्का नहीं? छोड़ दें, हम बता देंगे।'],
     preview: ['Preview of your cake', 'आपके केक की झलक'], illus: ['Illustration. The finished cake will vary.', 'यह सिर्फ़ नमूना है। असली केक थोड़ा अलग होगा।'],
   };
   const $$ = (s, r = document) => [...r.querySelectorAll(s)], $ = (s, r = document) => r.querySelector(s);
@@ -74,7 +75,7 @@ const Shop = (() => {
   function check(who) {
     const e = {}, n = now();
     if (who === 'bakery') {
-      if (S.want !== 'pastry') { if (S.flavour < 0) e.flavour = 'eFlavour'; if (S.size < 0) e.size = 'eSize'; else if (S.size === 3 && !one(S.kilo)) e.kilo = 'eKilo'; if (!S.egg) e.egg = 'eEgg' }
+      if (S.want !== 'pastry') { if (S.flavour < 0 && S.theme < 0) e.flavour = 'eFlavour'; if (S.size < 0) e.size = 'eSize'; else if (S.size === 3 && !one(S.kilo)) e.kilo = 'eKilo'; if (!S.egg) e.egg = 'eEgg' }
       if (!/^\d{4}-\d\d-\d\d$/.test(S.day)) e.day = 'eDay'; else if (S.day < n.iso) e.day = 'ePast'; else if (S.day > plus(n.iso, 366)) e.day = 'eFar';
       if (!S.time) e.time = 'eTime'; else if (gone(S.day, S.time, n)) e.time = 'eGone';
     } else { if (!count()) e.items = 'eItems'; if (!S.ftime || (S.ftime === 'asap' ? S.fday !== '0' || !isOpen(n) : !slots(S.fday, n).includes(+S.ftime))) e.ftime = 'eTime' }
@@ -89,7 +90,7 @@ const Shop = (() => {
     if (who === 'bakery') {
       m.push(`*${W('Order for', 'ऑर्डर:')} ${SHOP.bakery.name}*`);
       if (S.want !== 'pastry') {
-        const f = FLAVOURS[S.flavour], z = SIZES[S.size]; m.push(`${W('Cake', 'केक')}: ${f ? two(f[1], f[2]) : q}, ${!z ? q : S.size === 3 ? one(S.kilo) + ' kg' : z[hi]}`);
+        const f = FLAVOURS[S.flavour], z = SIZES[S.size]; m.push(`${W('Cake', 'केक')}: ${f ? two(f[1], f[2]) : S.theme >= 0 ? W('flavour as you suggest', 'फ़्लेवर आप बताएँ') : q}, ${!z ? q : S.size === 3 ? one(S.kilo) + ' kg' : z[hi]}`);
         if (S.theme >= 0) m.push(`${W('Design: like your photo', 'डिज़ाइन: आपकी फ़ोटो जैसा')}: ${two(PHOTOS[S.theme][1], PHOTOS[S.theme][2])}`);
         m.push(`${W('Egg', 'अंडा')}: ${S.egg === 'no' ? W('Eggless', 'बिना अंडे का (Eggless)') : S.egg === 'yes' ? W('With egg', 'अंडे वाला (With egg)') : q}`, `${W('Write on cake', 'केक पर लिखें')}: ${one(S.writing) || W('Nothing', 'कुछ नहीं')}`);
       }
@@ -97,7 +98,7 @@ const Shop = (() => {
       m.push(`${W('Pickup', 'कब लेंगे')}: ${S.day ? dt(S.day) : q}, ${S.time ? T3(S.time) : q}`);
     } else {
       m.push(`*${W('Order for', 'ऑर्डर:')} ${SHOP.food.name}*`, ...ITEMS.filter(d => S.qty[d[0]]).map(d => `${S.qty[d[0]]} x ${two(d[1], d[2])}${d[3] ? ` = ${money(S.qty[d[0]] * d[3])}` : W(' (price?)', ' (दाम?)')}`));
-      if (total()) m.push(`${W('Menu total', 'मेन्यू का कुल')}: ${money(total())}${unpriced() ? W(' + items marked (price?)', ' + जिन पर (दाम?) लिखा है') : ''}`);
+      if (total()) m.push(`${W('Menu total', 'मेन्यू के हिसाब से कुल')}: ${money(total())}${unpriced() ? W(' + items marked (price?)', ' (जिनके आगे “दाम?” लिखा है, उनका दाम अलग)') : ''}`);
       m.push(`${W('Pickup', 'कब लेंगे')}: ${dt(plus(now().iso, +S.fday))}, ${S.ftime === 'asap' ? T3('asap').toLowerCase() : S.ftime ? clock(+S.ftime) : q}`);
     }
     m.push(`${W('Name', 'नाम')}: ${one(S.you) || q}`); if (who === 'bakery' && one(S.budget)) m.push(`${W('Budget', 'बजट')}: ${one(S.budget)}`); const x = one(who === 'bakery' ? S.note : S.fnote); if (x) m.push(`${W('Note', 'और बात')}: ${x}`);
@@ -145,7 +146,7 @@ const Shop = (() => {
     return pickers('want', 'want', [['cake', t('cake')], ['both', t('both')], ['pastry', t('pastry')]], S.want) +
       (cake && S.theme >= 0 ? `<div class="o-field o-design"><img src="${PHOTOS[S.theme][0].replace('.webp', '-s.webp')}" alt="" width="72" height="72"><span><small>${t('design')}</small><b>${PHOTOS[S.theme][1 + L()]}</b></span><button type="button" data-theme="-1">${t('undo')}</button></div>` : '') +
       (cake ? field('writing', 'writing', `<input id="o-writing" value="${esc(S.writing)}" placeholder="${t('writingEg')}" autocomplete="off" enterkeyhint="done" aria-describedby="h-writing">`, `<p class="o-hint" id="h-writing">${t('nowrite')}</p>`) +
-        pickers('flavour', 'flavour', FLAVOURS.map((f, i) => [i, f[1 + L()], `<img src="img/cake-${f[0]}-s.webp" alt="" width="64" height="64" loading="lazy">`]), S.flavour) +
+        pickers('flavour', 'flavour', FLAVOURS.map((f, i) => [i, f[1 + L()], `<img src="img/cake-${f[0]}-s.webp" alt="" width="64" height="64" loading="lazy">`]), S.flavour) + (S.theme >= 0 ? `<p class="o-hint o-any">${t('anyFlavour')}</p>` : '') +
         pickers('size', 'size', SIZES.map((s, i) => [i, s[L()]]), S.size) + (S.size === 3 ? field('kilo', 'kilo', `<input id="o-kilo" value="${esc(S.kilo)}" inputmode="decimal" maxlength="8" autocomplete="off" aria-describedby="e-kilo">`) : '') + pickers('egg', 'egg', [['no', t('eggless')], ['yes', t('withegg')]], S.egg) : '') +
       (S.want !== 'cake' ? `<div class="o-field o-row"><span>${t('count')}</span>${stepper('pastry', S.pastry, t('pastry'))}</div>` : '') +
       dayPick(n) + pickers('time', 'time', ['morning', 'afternoon', 'evening'].map(k => [k, t(k)]), S.time) +
@@ -174,8 +175,11 @@ const Shop = (() => {
     const f = flav();
     $$('[data-cake]').forEach(b => { let i = $('img', b), c = $('canvas', b); const w = b.dataset.cake, id = w && w !== 'live' ? w : f[0], F = FLAVOURS.find(x => x[0] === id) || f;
       if (!i) { b.innerHTML = '<img alt="" width="1000" height="1000"><canvas width="1000" height="1000" aria-hidden="true"></canvas>'; i = $('img', b); c = $('canvas', b); if (b.dataset.eager !== undefined) i.fetchPriority = 'high' }
+      const real = S.theme >= 0 && w === 'live' && b.closest('#order'); b.classList.toggle('real', !!real);
+      if (real) { i.src = PHOTOS[S.theme][0]; i.alt = PHOTOS[S.theme][1 + L()]; pipe(c, '', F[3]); return }   // a chosen photo takes the place of the drawn cake
       const src = `img/cake-${id}.webp`; if (i.getAttribute('src') !== src) i.src = src; const txt = S.writing || b.dataset.sample || ''; i.alt = `${F[1 + L()]} ${t('cake')}${txt ? ': ' + txt : ''}`; pipe(c, txt, F[3]) });
   }
+  function caption() { $$('#order [data-t="illus"]').forEach(e => e.textContent = t(S.theme >= 0 && !e.closest('[data-panel="food"]') ? 'chosen' : 'illus')) }
   function counts() {
     const n = count(); $$('[data-count]').forEach(e => { e.textContent = n || ''; e.hidden = !n }); $$('[data-bar]').forEach(e => e.classList.toggle('has', n > 0)); $$('[data-bartext]').forEach(e => e.textContent = n ? (L() ? `ऑर्डर में ${n}` : `${n} in your order`) : '');
     $$('[data-step]').forEach(e => { const d = ITEMS.find(x => x[0] === e.dataset.step), q = S.qty[d[0]] || 0; e.innerHTML = q ? stepper(d[0], q, d[1 + L()]) : `<button type="button" class="o-add" data-q="${d[0]}" data-d="1" aria-label="${t('add')}: ${esc(d[1 + L()])}">${t('add')}</button>` });
@@ -190,7 +194,7 @@ const Shop = (() => {
     $$('[data-hi-label]').forEach(e => { if (e.dataset.enLabel === undefined) e.dataset.enLabel = e.getAttribute('aria-label') || ''; e.setAttribute('aria-label', L() ? e.dataset.hiLabel : e.dataset.enLabel) });
     $$('[data-hi-alt]').forEach(e => { if (e.dataset.enAlt === undefined) e.dataset.enAlt = e.alt; e.alt = L() ? e.dataset.hiAlt : e.dataset.enAlt }); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   }
-  function all() { words(); forms(); gallery(); menus(); $$('[data-writing]').forEach(i => i.value = S.writing); counts(); cakes(); days(); live(); errors(); links(); save(); subs.forEach(f => f(S)) }
+  function all() { words(); forms(); gallery(); menus(); $$('[data-writing]').forEach(i => i.value = S.writing); counts(); cakes(); caption(); days(); live(); errors(); links(); save(); subs.forEach(f => f(S)) }
   function soft() { days(); counts(); live(); errors(); links(); save(); subs.forEach(f => f(S)) }
   function redraw(who, focus) { const b = $(`[data-order="${who}"]`); if (!b) return; b.innerHTML = who === 'bakery' ? bakeryForm() : foodForm(); live(); days(); errors(); counts(); links(); if (focus) $(focus)?.focus({ preventScroll: true }) }
 
@@ -225,7 +229,7 @@ const Shop = (() => {
       const b = e.target.closest('button,a'); if (!b) return; const d = b.dataset;
       if (d.q) { const box = b.closest('[data-step],li,.o-row'); setQty(d.q, +d.d, box) } else if (d.lang) { S.lang = d.lang; all(); if (!b.offsetParent) $$('[data-lang]').find(x => x.offsetParent)?.focus({ preventScroll: true }) } else if (d.tab) tab(d.tab); else if (d.copy) copy(d.copy, b);
       else if (d.flavour) { const i = FLAVOURS.findIndex(f => f[0] === d.flavour); if (i >= 0) { S.flavour = i; if (S.want === 'pastry') S.want = 'cake'; redraw('bakery'); cakes(); soft() } }
-      else if (d.theme) { S.theme = +d.theme; if (S.want === 'pastry') S.want = 'cake'; redraw('bakery', S.theme < 0 ? '#o-writing' : ''); soft() }
+      else if (d.theme) { S.theme = +d.theme; if (S.want === 'pastry') S.want = 'cake'; redraw('bakery', S.theme < 0 ? '#o-writing' : ''); cakes(); caption(); soft() }
       else if (d.want) { S.want = d.want; redraw('bakery'); soft() }
       else if (d.go) { tries[d.go] = true; const er = check(d.go), k = Object.keys(er)[0]; if (d.go === 'food' && k) redraw('food'); errors(); links();
         if (k) { e.preventDefault(); const f = $(`[data-order="${d.go}"] [data-f="${k === 'you' && d.go === 'food' ? 'you2' : k}"]`), i = f?.matches('.o-err') ? f : f && $('input,select', f); i?.focus({ preventScroll: true }); f?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }) }

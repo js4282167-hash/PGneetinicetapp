@@ -381,7 +381,7 @@ def burger(z=.07, spread=0, parts=None):
     def leaf(u, v):
         t = u*TAU; r = .35+.88*v; k = max(0, v-.45)/.55; c1 = Vector((cos(t)*3.2, sin(t)*3.2, 0)); a1 = noise.noise(c1); a2 = noise.noise(c1*2.3+Vector((9, 0, 0))); a3 = noise.noise(c1*4.6+Vector((0, 7, 0))); w = k**1.2*(.2*a1+.22*a2+.16*a3); q = r+k*(.1*a2-.1+.12*noise.noise(c1*1.3)); return (cos(t)*q, sin(t)*q, w-.12*k*k)
     o = grid(leaf, 420, 24, m=lm); o.modifiers.new('t', 'SOLIDIFY').thickness = .012; L.append((o, .33))
-    pt = mat('#3b1a0c', .55, .1, (1, .3, .1), .04, coat=.45, coatr=.25, vary=('#5f2c14', 7, .22), bump=[(16, 1, 8), (45, .7, 4)])
+    pt = mat('#c07a22', .8, .1, (1, .5, .15), .04, vary=('#e6ab4c', 16, .3), bump=[(22, 1, 8), (70, 1, 5)])   # crumbed veg patty
     o = lathe(rounded(1.0, .27, .11, 10), pt, 200, wob=.045, freq=6); L.append((o, .37))
     ch = mat('#f7a414', .28, .4, (1, .55, .1), .08, coat=.2)
     def cheese(u, v):
