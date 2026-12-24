@@ -36,6 +36,12 @@ The iPhone and Android apps meet through two free public MQTT relays, EMQX and H
 ## Changing the game
 The source is in `game/`. Edit it there, run `sh game/build.sh`, then `npx cap sync`. The build writes `www/index.html`, so do not edit that file by hand.
 
+## Releasing an update
+Raise `VER` in `game/update.js`, then `versionName` and `versionCode` (Android) and `MARKETING_VERSION` (iPhone) to match, and run `sh game/build.sh`. Pushing to `main` puts the web app online. Older copies compare themselves with `www/version.json` and show an Update button.
+
+## User quizzes
+Clinical cases are written by Claude, which only the claude.ai page can reach (`sample`). The web and phone apps offer quick questions from the cards instead.
+
 ## Leaderboards
 `server/setup.sql` also creates the daily, weekly and monthly leaderboards. If you ran an older copy, paste the new file into the Supabase SQL editor and press Run again. Nothing already saved is lost. Boards reset at midnight in India by themselves.
 

@@ -5,7 +5,7 @@ const clampR=r=>({s:Math.max(5,Math.min(60,Math.round(+r?.s)||15)),h:Math.max(40
 let D=null,room=null,roomSt='wait',dc=0;
 // Live questions. Your own imported decks stay out, as a rival does not have them. The bank questions (q.k) are used only when the rival sends the same bank fingerprint: an older copy would not know their ids
 let BKF='';const bankF=()=>{if(!BKF){let h=5381;for(const q of QS)if(q.k)for(const c of q.id+q.q+q.o.join('|'))h=h*33+c.codePointAt(0)|0;BKF=(h>>>0).toString(36)}return BKF};
-const liveBank=p=>{const k=p?.presence.b===bankF(),f=q=>!q.u&&q.o.length===4&&(k||!q.k),b=bank().filter(f);return b.length?b:QS.filter(f)};
+const liveBank=p=>{const k=p?.presence.b===bankF(),f=q=>!q.u&&q.o.length===4&&(k||!q.k),b=QS.filter(q=>inT(q,S.topic)&&f(q));return b.length?b:QS.filter(f)};
 const esc=s=>String(s??'').replace(/[\u0000-\u001f]/g,'').slice(0,14).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const others=()=>room?room.peers().filter(p=>!p.sameTab&&p.kind==='viewer'):[],mine=()=>room?.peers().find(p=>p.sameTab);
 const pub=o=>room?.presence(o).catch(()=>{});
@@ -88,7 +88,7 @@ const ttl=t=>`<em class="ttl" style="--rc:${RCOL[IT.get(t).r]}">${IT.get(t).n}</
 const side=(who,n,hp,l,lost)=>`<div class="fgt ${who}" ${who==='rv'?'id="rv"':''}><div><b>${n}</b><span>${hp}</span></div><div class="hp ${hp<=D.hp*.3?'low':''}"><u style="width:${hp/D.hp*100}%"></u></div>${lost?`<em>-${lost}</em>`:''}${who==='rv'?rch():''}</div>`;
 const dhud=()=>`<div class="fhud"><button data-a="quit" aria-label="Leave the match">${ico(I.x)}</button>${side('mee',esc(S.nick),D.hm,0,D.phase==='r'&&D.lm)}<div class="tm" id="tm">${D.phase==='q'&&D.sec<99?D.sec:D.phase==='r'?'':D.qt/1e3}</div>${side('rv',D.rn,D.ho,0,D.phase==='r'&&D.lo)}</div>`;
 function dview(){
-  const el=$('ses'),p=D.phase;el.hidden=false;for(const v of['play','cards','store','me'])$(v).hidden=true;$('tabs').hidden=true;el.classList.add('dark');el.classList.remove('sup');
+  const el=$('ses'),p=D.phase;el.hidden=false;for(const v of['play','cards','store','me','setup'])$(v).hidden=true;$('tabs').hidden=true;el.classList.add('dark');el.classList.remove('sup');
   calm_();  $('veil').style.background='var(--arena)';
   el.classList.remove('boss');$('red').classList.remove('on');music();
   if(p==='lobby'){const d=S.duel;el.innerHTML=`<div class="hud" style="background:none"><button class="glass" data-a="close" aria-label="Close">${ico(I.x)}</button></div><div class="glass end"><h2 class="vsT">1v1 duel</h2><p>Same question, same clock. A right answer hits your rival, and faster hits harder. A wrong answer hurts you.</p><div class="line" style="justify-content:center;flex-wrap:wrap"><span class="pill">${d.w} won</span><span class="pill">${d.l} lost</span>${d.run>1?`<span class="pill">${d.run} in a row</span>`:''}</div><p class="mut">${arenaTxt()}</p><label style="text-align:start">Your name in the match<input id="nick" maxlength="14" autocomplete="off" value="${esc(S.nick)}" style="margin-top:6px"></label><button class="go" data-a="find" ${roomSt==='on'?'':'disabled'}>Find a live rival</button><p class="mut" id="crowd" role="status"></p>${OWN?'<p class="mut">Your match name and answers go through a public server, so use a nickname.</p>':''}<button class="soft" data-a="bot">Fight the computer</button><button class="soft line" data-a="rules"><span>Match settings</span><span class="mut" id="rsum">${rsum()}</span></button></div>`;crowd()}

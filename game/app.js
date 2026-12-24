@@ -83,7 +83,7 @@ const RANK=['Intern','Junior resident','Senior resident','Assistant professor','
 const rank=l=>RANK[Math.min(RANK.length-1,Math.floor((l-1)/3))];
 const GOAL=20,did=d=>(S.log[d]||0)+(S.qlog[d]||0);
 function streak(){let k=did(today())?today():today()-1,n=0;while(did(k)>0){n++;k--}return n}
-const BADGE=[['1','First round','Finish a round',()=>S.tot.rounds>=1],['5x','On a roll','5 right in a row',()=>S.best.combo>=5],['10x','Unstoppable','10 right in a row',()=>S.best.combo>=10],['5/5','Clean sweep','All 5 right in a round',()=>S.tot.sweep>=1],['3d','Warmed up','3-day streak',()=>streak()>=3],['7d','Full week','7-day streak',()=>streak()>=7],['50','Half century','Answer 50 questions',()=>S.tot.ans>=50],['90s','Fast hands','10 right in a sprint',()=>S.best.sprint>=10],['107','Bookmarked','Try all 107 bookmark questions',()=>QS.every(q=>!q.bm||S.q[q.id])],['19','All-rounder','Answer in all 19 subjects',()=>new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size===names.length],['200','Double ton','200 right answers',()=>S.tot.ok>=200],['All','Whole bank','Try every question',()=>QS.every(q=>S.q[q.id])],['W1','First win','Win a 1v1 duel',()=>S.duel.w>=1],['W10','Champion','Win 10 duels',()=>S.duel.w>=10],['2x','Code Red','Get 4 of 5 in a Code Red round',()=>S.tot.red>=1],['Live','Giant slayer','Beat a real person live',()=>S.duel.live>=1],['red5','Flatline','Get 5 of 5 in a Code Red',()=>S.tot.red5>=1],['red10','Code breaker','Clear 10 Code Reds',()=>S.tot.red>=10],['30d','Thirty nights','Keep a 30-day streak',()=>streak()>=30],['W25','Warlord','Win 25 duels',()=>S.duel.w>=25]];
+const BADGE=[['1','First round','Finish a round',()=>S.tot.rounds>=1],['5x','On a roll','5 right in a row',()=>S.best.combo>=5],['10x','Unstoppable','10 right in a row',()=>S.best.combo>=10],['5/5','Clean sweep','Every answer right in a round',()=>S.tot.sweep>=1],['3d','Warmed up','3-day streak',()=>streak()>=3],['7d','Full week','7-day streak',()=>streak()>=7],['50','Half century','Answer 50 questions',()=>S.tot.ans>=50],['90s','Fast hands','10 right in a sprint',()=>S.best.sprint>=10],['107','Bookmarked','Try all 107 bookmark questions',()=>QS.every(q=>!q.bm||S.q[q.id])],['19','All-rounder','Answer in all 19 subjects',()=>new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size===names.length],['200','Double ton','200 right answers',()=>S.tot.ok>=200],['All','Whole bank','Try every question',()=>QS.every(q=>S.q[q.id])],['W1','First win','Win a 1v1 duel',()=>S.duel.w>=1],['W10','Champion','Win 10 duels',()=>S.duel.w>=10],['2x','Code Red','Get 4 of 5 in a Code Red round',()=>S.tot.red>=1],['Live','Giant slayer','Beat a real person live',()=>S.duel.live>=1],['red5','Flatline','Get 5 of 5 in a Code Red',()=>S.tot.red5>=1],['red10','Code breaker','Clear 10 Code Reds',()=>S.tot.red>=10],['30d','Thirty nights','Keep a 30-day streak',()=>streak()>=30],['W25','Warlord','Win 25 duels',()=>S.duel.w>=25]];
 let toasts=[],tt=0;
 function toast(t){toasts.push(t);if(!tt)nextToast()}
 function nextToast(){const t=toasts.shift();if(!t){tt=0;return}$('toast').textContent=t;$('toast').classList.add('on');tt=setTimeout(()=>{$('toast').classList.remove('on');tt=setTimeout(nextToast,450)},2100)}
@@ -97,13 +97,13 @@ function confetti(){if(still.matches)return;for(let i=0;i<46;i++){const e=docume
 function fly(t){const e=document.createElement('div');e.className='fly big';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),900)}
 
 /* card schedule, unchanged */
-const PYQ='Previous-year questions',inT=(x,t)=>t===PYQ?!!x.y:t==='All'||(t==='My bookmarks'?x.bm:t==='My decks'?x.u:x.s===t),first=L=>{if(S.mine===0)return L;const m=L.filter(x=>x.u);return m.length?m:L}; // your own decks come before everything else
-const pool=(s=S.sub)=>CARDS.filter(c=>inT(c,s)),isDue=c=>S.c[c.id]&&S.c[c.id].due<=today();
+const PYQ='Previous-year questions',inT=(x,t)=>t===PYQ?!!x.y:t==='All'||(t==='My bookmarks'?x.bm:t==='My decks'?x.u:x.s===t),first=L=>L; // which decks are used is chosen before a review and in Settings, see srcF
+const pool=s=>s===undefined?srcF(CARDS.filter(c=>inT(c,S.sub))):CARDS.filter(c=>inT(c,s)),isDue=c=>S.c[c.id]&&S.c[c.id].due<=today();
 let again=[];
 function pick(){
-  const p=pool(),due=p.filter(c=>isDue(c)&&!again.includes(c.id));
+  const p=G?.set?G.set.ids.map(i=>CM.get(i)).filter(Boolean):pool(),due=p.filter(c=>isDue(c)&&!again.includes(c.id));
   if(due.length)return first(due).sort((a,b)=>S.c[a.id].due-S.c[b.id].due)[0].id;
-  if(S.newDone<S.lim){const n=first(p.filter(c=>!S.c[c.id]));if(n.length)return n[Math.floor(Math.random()*Math.min(n.length,40))].id}
+  if(G?.set){const n=p.find(c=>!S.c[c.id]);if(n)return n.id}else if(S.newDone<S.lim){const n=halfNew(p.filter(c=>!S.c[c.id]));if(n.length)return n[Math.floor(Math.random()*Math.min(n.length,40))].id}
   return again.shift()||null;
 }
 function ivl(id,g){
@@ -119,9 +119,10 @@ const lbl=d=>d===0?'today':d<30?d+'d':d<365?Math.round(d/30)+'mo':(d/365).toFixe
 /* sessions: G.steps holds [kind,id]; c = card, b = break, q = question */
 let G=null,clock=0,hid=0;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const bank=()=>QS.filter(q=>inT(q,S.topic)),missed=()=>bank().filter(q=>S.q[q.id]&&!S.q[q.id].box);
+const bank=()=>srcF(QS.filter(q=>inT(q,S.topic))),missed=()=>bank().filter(q=>S.q[q.id]&&!S.q[q.id].box);
 function choose(n){ // your own decks first, then the built-in questions if there are not enough
-  const b=bank(),m=first(b),a=chooseIn(m,n);return shuf(a.length<n&&m.length<b.length?[...a,...chooseIn(b.filter(q=>!q.u),n-a.length)]:a);
+  const b=bank(),mi=b.filter(q=>q.u),ap=b.filter(q=>!q.u);if(mi.length&&ap.length){const x=chooseIn(ap,Math.max(Math.floor(n/2),n-mi.length));return shuf([...chooseIn(mi,n-x.length),...x])} // mixed: half and half
+  const m=first(b),a=chooseIn(m,n);return shuf(a.length<n&&m.length<b.length?[...a,...chooseIn(b.filter(q=>!q.u),n-a.length)]:a);
 }
 function chooseIn(B,n){ // missed first, then due, then never seen, then the rest
   const t=today(),r=q=>{const x=S.q[q.id];return!x?2:!x.box?0:x.due<=t?1:3};
@@ -129,15 +130,15 @@ function chooseIn(B,n){ // missed first, then due, then never seen, then the res
   return[...miss,...rest].slice(0,n).map(q=>q.id);
 }
 function play(mode){
-  roll();
-  const ids=mode==='mix'?choose(5):mode==='quiz'?choose(10):mode==='fix'?(m=>{const a=shuf(first(m));return[...a,...(a.length<m.length?shuf(m.filter(q=>!q.u)):[])]})(missed()).slice(0,10).map(q=>q.id):mode==='sprint'?choose(999):[];
+  roll();const set=nextSet||(G?.done&&G.mode===mode&&G.set)||null;nextSet=null;
+  const ids=mode==='mix'?choose(RS().c):mode==='quiz'?set?shuf([...set.ids]):choose(RS().q):mode==='fix'?(m=>{const a=shuf(first(m));return[...a,...(a.length<m.length?shuf(m.filter(q=>!q.u)):[])]})(missed()).slice(0,RS().q).map(q=>q.id):mode==='sprint'?choose(999):[];
   if(mode==='fix'&&!ids.length){toast('No mistakes to fix');return}
-  G={mode,i:0,xp:0,combo:0,top:0,res:{},rated:{},steps:mode==='mix'?[...ids.map(x=>['c',x]),['b'],...shuf([...ids]).map(x=>['q',x])]:ids.map(x=>['q',x])};
-  if(mode==='mix'||mode==='quiz'){ // Code Red breaks into some rounds, somewhere after the first question
+  G={mode,set,i:0,xp:0,combo:0,top:0,res:{},rated:{},steps:mode==='mix'?[...ids.map(x=>['c',x]),['b'],...shuf([...ids]).map(x=>['q',x])]:ids.map(x=>['q',x])};
+  if((mode==='mix'||mode==='quiz')&&ids.length>4){ // Code Red breaks into some rounds, somewhere after the first question
     if(S.calm&&(Math.random()<.4||S.calm>3)){S.calm=0;const f=G.steps.findIndex(x=>x[0]==='q'),n=G.steps.length-f;G.steps.splice(f+1+Math.floor(Math.random()*(n-1)),0,['r'])}else S.calm++;save();
   }
   played();save();
-  if(mode==='cards'){again=[];G.steps=[['c',pick()]]}
+  if(mode==='cards'){again=[];G.cap=RS().s>100?0:RS().s;G.cnt=0;G.steps=[['c',pick()]]}
   if(mode==='sprint')G.end=Date.now()+9e4;
   step();
 }
@@ -165,11 +166,11 @@ function step(){
   if(at()[0]==='e'&&!G.done)finish();
   draw();
 }
-const next=()=>{if(!G)return;FXC.ps=[];if(G.mode==='cards'){roll();G.steps=[['c',pick()]]}else G.i++;step()};
+const next=()=>{if(!G)return;FXC.ps=[];if(G.mode==='cards'){roll();const f=G.cap&&G.cnt>=G.cap;if(f&&!G.capd){G.capd=1;sessionBonus()}G.steps=[['c',f?null:pick()]]}else G.i++;step()};
 function finish(){
   G.done=true;const[ok,n]=tally(false);
-  if(n){S.tot.rounds++;if(G.mode==='mix'&&ok===5&&n===5)S.tot.sweep=(S.tot.sweep||0)+1;if(G.mode==='sprint')S.best.sprint=Math.max(S.best.sprint,ok);
-    gain(n>=5&&ok===n?20:0);save();if(ok/n>=.6){confetti();sound('win')}catEnd(ok,n);setTimeout(ceremony,1100)}
+  if(n){S.tot.rounds++;if(G.mode==='mix'&&ok===n&&n>=5)S.tot.sweep=(S.tot.sweep||0)+1;if(G.mode==='sprint')S.best.sprint=Math.max(S.best.sprint,ok);
+    endBonus(ok,n);save();if(ok/n>=.6){confetti();sound('win')}catEnd(ok,n);setTimeout(ceremony,1100)}
 }
 function close(){if(D)leave();G=null;clearInterval(clock);clearInterval(sclk);$('ses').hidden=true;$('red').classList.remove('on');$('veil').style.background='';show();music();ceremony()}
 function hud(){
@@ -183,7 +184,7 @@ function hud(){
 const LET='ABCD';
 function draw(){
   if(!G)return;clearInterval(clock);calm_();
-  const el=$('ses'),[k,id]=at();el.hidden=false;el.classList.remove('sup');for(const v of['play','cards','store','me'])$(v).hidden=true;$('tabs').hidden=true;
+  const el=$('ses'),[k,id]=at();el.hidden=false;el.classList.remove('sup');for(const v of['play','cards','store','me','setup'])$(v).hidden=true;$('tabs').hidden=true;
   const arena=k!=='c';el.classList.toggle('dark',arena);const rd=red();el.classList.toggle('boss',rd);$('red').classList.toggle('on',rd);
   $('veil').style.background=arena?'linear-gradient(rgba(16,6,34,.25),rgba(16,6,34,.62))':'light-dark(rgba(255,255,255,.3),rgba(10,6,20,.55))';
   if(G.mode==='super'){scene(artOf('All',wkNo()));el.classList.add('dark','sup');$('veil').style.background='rgba(12,8,24,.8)';sview();music();return}
@@ -191,7 +192,7 @@ function draw(){
   if(k==='c')el.innerHTML=hud()+cardView(id);
   if(k==='r')el.innerHTML=hud()+`<div class="glass end offer"><svg class="ecg" viewBox="0 0 300 60" aria-hidden="true"><path pathLength="1" d="M0 34h70l8-8 8 8h14l6 8 10-40 11 54 7-22h22l10-12 12 12h122"/></svg><h2 class="res">Code Red</h2><p>5 very hard questions have come in. 60 seconds each. <b>Double XP.</b> Get 4 right to win a crate with a chance of a Mythic skin.</p><p class="mut">Your round waits for you.</p><button class="go" data-a="red">Take Code Red</button><button class="soft" data-a="calm">Continue my round</button></div>`;
   else if(k==='x'){const[a,n]=tally(true);el.innerHTML=hud()+`<div class="glass end"><h2>${a>=3?'Code Red cleared':'Code Red won this time'}</h2><div><div class="big">${a}/${n}</div>right answers</div><div><span class="pill">+${G.xp-G.xp0} XP, doubled</span></div>${a>=4?`<p>You won a <b>${BOX[G.won1||'r'].n}</b>. Open it when your round ends.</p>`:'<p class="mut">4 right wins a Code Red crate.</p>'}<button class="go" data-a="back">Back to my round</button></div>`}
-  else if(k==='b')el.innerHTML=hud()+`<div class="glass end"><h2 style="font-size:38px">Quiz time</h2><p>The same 5 facts, now as questions in a new order. Every answer in a row builds your combo.</p><button class="go" data-a="next">Bring it on</button></div>`;
+  else if(k==='b')el.innerHTML=hud()+`<div class="glass end"><h2 style="font-size:38px">Quiz time</h2><p>The same ${G.steps.filter(s=>s[0]==='c').length} facts, now as questions in a new order. Every answer in a row builds your combo.</p><button class="go" data-a="next">Bring it on</button></div>`;
   if(k==='q')el.innerHTML=hud()+quizView(QM.get(id));
   if(k==='e')el.innerHTML=endView();
   if(G.mode==='sprint'&&k==='q'){tickClock();clock=setInterval(tickClock,200)}
@@ -201,6 +202,7 @@ function draw(){
 function bossClock(){if(document.hidden)return;const s=Math.max(0,Math.ceil((G.end-Date.now())/1e3)),e=$('tm');if(s===G.sec)return;G.sec=s;if(e){e.textContent=s;e.classList.toggle('hot',s<=10)}if(s<=10&&s>0){sound('heart');buzz('beat')}if(!s)answer(-1)}
 function tickClock(){const l=G.end-Date.now(),e=$('left');if(e)e.style.width=Math.max(0,l/900)+'%';if(l<=0&&!document.hidden){clearInterval(clock);G.i=G.steps.length;step()}}
 function cardView(id){
+  if(!id&&G.capd)return`<div class="glass end"><h2>Session done</h2><div><div class="big">${G.cnt}</div>cards reviewed</div><div><span class="pill">+${G.xp} XP</span></div><button class="go" data-a="more">Keep going</button><button class="soft" data-a="close">Finish</button></div>`;
   if(!id)return`<div class="glass end"><h2>Done for today</h2><p>Nothing is due in ${deckName(S.sub)}. Play a round, or try another deck.</p><button class="go" data-a="close">Choose another deck</button></div>`;
   const c=CM.get(id);
   return`<div class="fcard" id="fc" ${G.shown?'':'role="button" tabindex="0" aria-label="Show answer"'}><div class="pic" style='background-image:${pic(sceneOf(id))}'><span>${c.s}</span></div><div class="face">${G.shown?`<div><p class="was">${c.f}</p><div class="a">${c.b}</div></div>`:`<div class="q">${c.f}</div>`}</div><div class="hint">${G.shown?'Swipe left for Again, right for Good':'Say it in your head, then tap to flip'}</div><div class="stamp l">Again</div><div class="stamp r">Good</div></div>`
@@ -215,7 +217,7 @@ function rate(g){
   const id=at()[1];if(!G||at()[0]!=='c'||!id||!G.shown)return;
   roll();const prev=S.c[id]?{...S.c[id]}:null,wasNew=!prev,r=ivl(id,g),d=today();
   S.c[id]={iv:r.iv,ef:r.ef,due:d+r.d};if(wasNew)S.newDone++;S.log[d]=(S.log[d]||0)+1;
-  if(G.mode==='cards'){if(g===0&&!again.includes(id))again.push(id)}else G.rated[id]=g;
+  if(G.mode==='cards'){G.cnt=(G.cnt||0)+1;if(g===0&&!again.includes(id))again.push(id)}else G.rated[id]=g;
   S.hist.push({id,prev,wasNew,d});if(S.hist.length>30)S.hist.shift();
   buzz('tap');gain(2);save();next();
 }
@@ -224,7 +226,7 @@ function undo(){
   if(h.prev)S.c[h.id]=h.prev;else delete S.c[h.id];
   if(h.wasNew&&(h.d===undefined||h.d===today()))S.newDone=Math.max(0,S.newDone-1);
   if(h.d&&S.log[h.d]){S.log[h.d]--;S.xp=Math.max(0,S.xp-2)}
-  again=again.filter(x=>x!==h.id);save();G.steps=[['c',CM.has(h.id)?h.id:pick()]];step();
+  again=again.filter(x=>x!==h.id);if(G.cnt)G.cnt--;save();G.steps=[['c',CM.has(h.id)?h.id:pick()]];step();
 }
 // SRC: question id -> see src.js
 function source(id){const r=SRC[id];return r?`<a class="src" href="https://pubmed.ncbi.nlm.nih.gov/${r[0]}/" target="_blank" rel="noopener">Read more: ${r[1]}<small>${r[3]||'StatPearls'}, ${r[2]}. PMID ${r[0]}</small></a>`:''}
@@ -241,7 +243,7 @@ function mark(id,ok){
 }
 function answer(o){
   const id=at()[1];if(!G||at()[0]!=='q'||G.pick!==null)return;
-  roll();G.pick=o;const ok=o===0;G.res[id]=ok;const rep=mark(id,ok);
+  roll();G.pick=o;const ok=o===0;G.res[id]=ok;const rep=mark(id,ok);if(!rep&&!isH(id))G.fr=(G.fr||0)+1;
   G.combo=ok?G.combo+1:0;G.top=Math.max(G.top,G.combo);S.best.combo=Math.max(S.best.combo,G.combo);
   const rd=red(),pts=ok?rep?2:(G.mode==='sprint'?8:10+Math.min(G.combo-1,5)*2)*(rd?2:1):0;
   gain(pts);save();draw();const skinned=ok&&okFx(document.querySelector('.opt.ok'),G.combo);if(!skinned){buzz(ok?'ok':rd?'crash':'no');sound(ok?rd?'grave':'ok':rd?'crash':'no',G.combo-1)}if(ok)fly('+'+pts);else jolt();
@@ -255,12 +257,12 @@ function endView(){
 /* tabs */
 let view='play';
 function show(){calm_();
-  const h={study:'play',subjects:'cards',progress:'me'}[location.hash.slice(1)]||location.hash.slice(1),v=['play','cards','store','me'].includes(h)?h:'play',moved=v!==view||$(v).hidden;view=v;
+  const h={study:'play',subjects:'cards',progress:'me'}[location.hash.slice(1)]||location.hash.slice(1),v=['play','cards','store','me','setup'].includes(h)?h:'play',moved=v!==view||$(v).hidden;view=v;
   if(G||D)return;
-  for(const x of['play','cards','store','me'])$(x).hidden=x!==v;$('tabs').hidden=false;
+  for(const x of['play','cards','store','me','setup'])$(x).hidden=x!==v;$('tabs').hidden=false;
   if(moved){$(v).classList.remove('in');void $(v).offsetWidth;$(v).classList.add('in')}
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  ({play:home,cards:decks,store,me})[v]();
+  ({play:home,cards:decks,store,me,setup:setv})[v]();
 }
 function home(){
   const l=level(),t=today(),n=did(t),m=missed().length,v=topicArt(),seen=bank().filter(q=>S.q[q.id]).length;scene(v);
@@ -310,7 +312,7 @@ function parse(txt){
   for(const k of EB.keys()){const x=o.ev?.[k];if(x&&num(x.p)&&num(x.n)&&num(x.d))out.ev[k]={p:x.p,n:x.n,d:x.d}}
   out.bad=[...MEDAL.map(m=>m.k),...BADGE.map(b=>b[0]),...[...EB.keys()].map(k=>'ev:'+k)].filter(k=>Array.isArray(o.bad)&&o.bad.includes(k));for(const k of out.bad)if(num(o.got?.[k]))out.got[k]=o.got[k];for(const k of['w','l','d','run','live'])if(num(o.duel?.[k]))out.duel[k]=o.duel[k];out.nick=typeof o.nick==='string'?o.nick.slice(0,14):'';for(const k of['spent','cred','ap','ad','an','rd'])if(num(o[k]))out[k]=Math.min(1e7,o[k]);for(const k in BOX){out.cr[k]=num(o.cr?.[k])?Math.min(999,Math.floor(o.cr[k])):0;if(num(o.pity?.[k]))out.pity[k]=Math.floor(o.pity[k])}
   const list=x=>Array.isArray(x)?x:[];out.own=ITEMS.map(i=>i.id).filter(i=>list(o.own).includes(i));out.sold=out.bad.filter(k=>list(o.sold).includes(k)&&worth(k));out.wear=out.bad.includes(o.wear)?o.wear:'';for(const c in CAT)if(out.own.includes(o.eq?.[c]))out.eq[c]=o.eq[c];
-  exParse(o,out);out.snd=S.snd;out.hap=S.hap;out.mus=S.mus;out.vol=S.vol;out.sfx=S.sfx;out.hs=S.hs;out.dr=S.dr;out.kt=S.kt;return out;
+  exParse(o,out);out.snd=S.snd;out.hap=S.hap;out.mus=S.mus;out.vol=S.vol;out.sfx=S.sfx;out.hs=S.hs;out.dr=S.dr;out.rs=S.rs;out.kt=S.kt;for(const k of['lr','sb'])if(num(o[k]))out[k]=o[k];return out;
 }
 const act={calm(){if(moving)return;G.steps.splice(G.i,1);step()},red:takeRed,back(){go(0,next)},close,next,undo,flip,
   hide:()=>$('sheet').close(),
@@ -318,7 +320,7 @@ const act={calm(){if(moving)return;G.steps.splice(G.i,1);step()},red:takeRed,bac
   restore(){try{incoming=parse($('code').value)}catch(e){$('msg').textContent='That code could not be read. Copy the whole code and paste it again.';return}
     sheet(`<h2>Replace progress here?</h2><p>The code holds ${Object.keys(incoming.c).length} learned cards and ${incoming.xp} XP. It replaces what is on this device.</p><button class="go" data-a="put">Replace</button><button class="soft" data-a="hide">Cancel</button>`)},
   put(){S=incoming;roll();won=[];award();won=[];save();dress();$('sheet').close();show();toast('Progress restored')},
-  wipe(){S={...fresh(),lim:S.lim,snd:S.snd,hap:S.hap,mus:S.mus,vol:S.vol,sfx:S.sfx,hs:S.hs,kt:S.kt,dr:S.dr,day:today()};save();dress();$('sheet').close();show();toast('Progress erased')}};
+  wipe(){S={...fresh(),lim:S.lim,snd:S.snd,hap:S.hap,mus:S.mus,vol:S.vol,sfx:S.sfx,hs:S.hs,kt:S.kt,dr:S.dr,rs:S.rs,day:today()};save();dress();$('sheet').close();show();toast('Progress erased')}};
 document.addEventListener('click',e=>{
   if(e.target===$('sheet')){$('sheet').close();return}
   const t=e.target.closest('button,#tabs a,#fc');if(!t)return;
@@ -330,10 +332,11 @@ document.addEventListener('click',e=>{
   else if(t.dataset.f)zoom(t.dataset.f);
   else if(t.dataset.b)inspect(t.dataset.b);
   else if(t.dataset.g)rate(+t.dataset.g);
+  else if(t.dataset.play==='quiz'&&!G)quizSheet();
   else if(t.dataset.play)play(t.dataset.play);
   else if(t.dataset.t){S.topic=t.dataset.t;save();$('sheet').close();home()}
   else if(t.id==='topic')sheet('<h2>Choose a topic</h2><div class="tiles">'+topics.map(s=>{const b=QS.filter(q=>inT(q,s));return`<button data-t="${s}" aria-pressed="${s===S.topic}" style='background-image:${pic(artOf(s))}'><span>${deckName(s)}<small>${b.filter(q=>S.q[q.id]).length} of ${b.length} tried</small></span></button>`}).join('')+'</div>')
-  else if(t.dataset.s){S.sub=t.dataset.s;save();play('cards')}
+  else if(t.dataset.s)reviewSheet(t.dataset.s)
   else if(t.id==='backup')sheet('<h2>Back up progress</h2><p>Copy your code and keep it in Notes. Paste it here on any device to pick up where you left off.</p><button class="go" data-a="copy">Copy backup code</button><textarea id="code" rows="3" placeholder="Paste a backup code" aria-label="Backup code"></textarea><button class="soft" data-a="restore">Restore from code</button><p id="msg" class="mut" role="status"></p>');
   else if(t.id==='reset')sheet('<h2>Erase all progress?</h2><p>This removes your cards, XP, streak, duel record, medals, crates and skins from this device. It cannot be undone.</p><button class="r0" style="color:#fff;min-height:56px" data-a="wipe">Erase progress</button><button class="soft" data-a="hide">Cancel</button>');
 });
@@ -370,7 +373,7 @@ document.addEventListener('pointermove',e=>{
 });
 const drop=e=>{
   const o=drag.on,d=drag.d;drag.on=0;
-  if(o===1&&$('fc')){if(e.type==='pointerup'&&Math.abs(d)>90)rate(d<0?0:2);else{$('fc').style.transform='';document.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}}
+  if(o===1&&$('fc')){if(e.type==='pointerup'&&Math.abs(d)>90)rate(d<0?0:2);else{springBack($('fc'),d);document.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}}
   if(o===2){if(d>90)$('sheet').close();$('sheet').style.transform=''}
 };
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
