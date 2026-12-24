@@ -42,7 +42,7 @@ function kdraw(p,i,t,g){const a=AN[i],P={...POSE},u=still.matches?.5:Math.min(1,
 function kprops(p,i){const h=(AN[i][3]&&PR[AN[i][3]]||'');p.fr.innerHTML=h;p.q={};p.fr.querySelectorAll('[data-q]').forEach(e=>p.q[e.dataset.q]=e)}
 /* a small player that any part of the app can use */
 function puppet(el,id,cls){el.innerHTML=catSvg(id,cls);const p=parts(el.firstElementChild),o={p,i:-1,t0:0,raf:0,end:null,play(i,end){o.i=i;o.t0=performance.now();o.end=end;kprops(p,i);kdraw(p,i,0);cancelAnimationFrame(o.raf);if(still.matches){clearTimeout(o.st);o.st=setTimeout(()=>o.end?.(),AN[i][2]*1e3);return}let l=0;const f=n=>{if(!el.isConnected||o.dead)return;const t=(n-o.t0)/1e3;if(n-l>31){l=n;kdraw(p,o.i,Math.max(0,Math.min(t,AN[o.i][2])),o)}if(t>=AN[o.i][2]){o.end?.();return}o.raf=requestAnimationFrame(f)};o.raf=requestAnimationFrame(f)},stop(){o.dead=1;cancelAnimationFrame(o.raf);clearTimeout(o.st)}};return o}
-function kplace(){const e=$('kitty'),k=S.kt||{},w=innerWidth,h=innerHeight,mn=k.mn,sz=mn?52:116,top=70,maxY=h-sz-(G||D?16:96),x=Math.max(6,Math.min(w-sz-6,(k.x??1)*(w-sz-12)+6)),y=Math.max(top,Math.min(maxY,top+(k.y??0)*(maxY-top)));
+function kplace(){const e=$('kitty'),k=S.kt||{},w=innerWidth,h=innerHeight,mn=k.mn,sz=mn?52:116,top=70,maxY=h-sz-(G||D?16:100),x=Math.max(6,Math.min(w-sz-6,(k.x??1)*(w-sz-12)+6)),y=Math.max(top,Math.min(maxY,top+(k.y??0)*(maxY-top)));
   e.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;e.classList.toggle('lft',x+sz/2<w/2);e.classList.toggle('mn',!!mn)}
 function kface(){const b=$('kfab');b.innerHTML=catSvg(bid(),'face').replace('viewBox="-92 -152 184 166"','viewBox="-58 -152 116 116"');pose(parts(b.firstElementChild),{})}
 function kwake(id=bid()){if(K.p&&K.id===id)return;K.p?.stop();K.id=id;K.p=puppet($('kbox'),id)}
@@ -80,7 +80,7 @@ setInterval(()=>{const open=document.querySelector('dialog[open]');
  const trick=()=>{if(!K.p)return;clearTimeout(K.off);const m=Math.random()<.5?'i':'p',i=nextAn(m,K.p.i);K.p.play(i,again_);meow(bid(),m==='p'?'p':'i');buzz('purr');const b=$('kbub');b.className='glass i';b.textContent=AN[i][0];b.hidden=false;K.off=setTimeout(()=>khide(),5e3)};
  e.addEventListener('pointerdown',v=>{if(v.target.closest('#kmin'))return;const r=e.getBoundingClientRect();d={x:v.clientX-r.left,y:v.clientY-r.top,sx:v.clientX,sy:v.clientY,m:0};e.setPointerCapture(v.pointerId);clearTimeout(K.off)});
  e.addEventListener('pointermove',v=>{if(!d)return;if(!d.m&&Math.hypot(v.clientX-d.sx,v.clientY-d.sy)<7)return;if(!d.m){d.m=1;e.classList.add('held');$('kbub').hidden=true;buzz('lock')}
-  const sz=S.kt?.mn?52:116,w=innerWidth-sz-12,top=70,mh=innerHeight-sz-(G||D?16:96)-top;S.kt={m:1,mn:0,...S.kt,x:Math.max(0,Math.min(1,(v.clientX-d.x-6)/w)),y:Math.max(0,Math.min(1,(v.clientY-d.y-top)/mh))};kplace()});
+  const sz=S.kt?.mn?52:116,w=innerWidth-sz-12,top=70,mh=innerHeight-sz-(G||D?16:100)-top;S.kt={m:1,mn:0,...S.kt,x:Math.max(0,Math.min(1,(v.clientX-d.x-6)/w)),y:Math.max(0,Math.min(1,(v.clientY-d.y-top)/mh))};kplace()});
  const up=v=>{if(!d)return;const m=d.m;d=null;e.classList.remove('held');if(m){kset({});if(!S.kt.mn){meow(bid(),'i');K.off=setTimeout(()=>khide(),4e3)}buzz('tap')}else if(v.type==='pointerup'){if(S.kt?.mn){kset({mn:0});K.last=0;meet('p','i')}else trick()}};
  e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
  e.addEventListener('keydown',v=>{if(v.key!=='Enter'&&v.key!==' '||v.target.id==='kmin')return;v.preventDefault();v.stopPropagation();if(S.kt?.mn){kset({mn:0});meet('p','i')}else trick()});

@@ -43,10 +43,12 @@ let stripK='';const strip=()=>{const k=topics.join('|');if(k===stripK)return;str
 $('mq').addEventListener('pointerdown',()=>{$('mq').classList.add('hold');setTimeout(()=>$('mq').classList.remove('hold'),2500)});
 const home0=home;home=function(){home0();strip();$('mq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.topic));homeBits();beam($('next'));beam($('today'))};
 const show0=show;show=function(){const v=view,h=$(v).hidden;show0();if(!G&&!D&&(view!==v||h)){if(view==='me')$('figs').querySelectorAll('b').forEach(countUp);if(view==='store')countUp($('bal'))}};
-/* the 3D medal */
-$('gl3').innerHTML=LOGO;const medal3=()=>{const s=document.createElement('script');s.src=OWN?'three.min.js':'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>mint();document.head.append(s)};
-function mint(){try{
-  const T=THREE,box=$('gl3'),r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;
+/* the 3D medal. Drag it any way you like, throw it, tap it to flip it, or pinch it with two fingers */
+let M3=null;const GP=90,lib3=new Promise(r=>{if(window.THREE)return r(1);let s=$('threeS');if(!s){s=document.createElement('script');s.src=OWN?'three.min.js':'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';document.head.append(s)}s.addEventListener('load',()=>r(1));s.addEventListener('error',()=>r(0))});
+const plain3=()=>{if(!$('gl3').querySelector('canvas'))$('gl3').innerHTML=LOGO};
+/* host is the opening screen or the Play tab. The canvas is taller than its place so the medal can be pulled over the edges */
+function mint(host){try{
+  const T=THREE,box=$('gl3'),r=new T.WebGLRenderer({antialias:true,alpha:true}),cv=r.domElement;r.setPixelRatio(Math.min(2,devicePixelRatio));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;
   const s=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.z=7.3;const env=new T.Scene();env.background=new T.Color(0x3a1c48);
   [[0,6,2,6,1,4,0xffffff,9],[-6,1,3,1,5,4,0xff9ac0,6],[6,-1,3,1,5,4,0xbfa0ff,5],[0,2,8,5,1.2,1,0xffffff,5],[0,-6,2,6,1,4,0xffa040,3]].forEach(a=>{const m=new T.Mesh(new T.BoxGeometry(a[3],a[4],a[5]),new T.MeshBasicMaterial({color:new T.Color(a[6]).multiplyScalar(a[7])}));m.position.set(a[0],a[1],a[2]);env.add(m)});
   s.environment=new T.PMREMGenerator(r).fromScene(env,.03).texture;const mat=(c,m,ro)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro}),gold=mat(0xffb52e,1,.24),face=mat(0x8c1c50,.55,.38),wh=mat(0xfff1d8,.35,.25),M=new T.Group();s.add(M);
@@ -55,10 +57,35 @@ function mint(){try{
     const p=[[24,58],[32,58],[44,88],[57,52],[70,88],[99,20]].map(v=>P(...v));p.forEach((v,i)=>{const o=new T.Mesh(new T.SphereGeometry(.105,14,10),wh);o.position.copy(v);g.add(o);if(i){const w=v.clone().sub(p[i-1]),c=new T.Mesh(new T.CylinderGeometry(.105,.105,w.length(),14),wh);c.position.copy(p[i-1]).addScaledVector(w,.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),w.normalize());g.add(c)}});g.scale.setScalar(.95);return g};
   const f=em(),k=em();f.position.z=.17;k.position.z=-.17;k.rotation.y=Math.PI;M.add(f,k);
   const at3=[[-3,1.1,-1],[3.1,1.2,-1.5],[-2.6,-1.3,.3],[2.7,-1.1,.2]],pills=at3.map((v,i)=>{const g=new T.Group();[[0xff5c98,1],[0xfff4f8,-1]].forEach(([c,j])=>{const m=mat(c,.05,.22),y=new T.Mesh(new T.CylinderGeometry(.2,.2,.36,20),m),e=new T.Mesh(new T.SphereGeometry(.2,20,14),m);y.position.y=j*.18;e.position.y=j*.36;g.add(y,e)});g.position.set(...v);g.rotation.set(i,i*2,i*1.3);s.add(g);return g});
-  let vx=.012,drag3=null,lt3=0;const ren=()=>r.render(s,cam),fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();ren()};
-  box.replaceChildren(r.domElement);r.domElement.animate?.([{opacity:0},{opacity:1}],{duration:350});M.rotation.set(.12,-.45,0);fit();const ro3=new ResizeObserver(fit);ro3.observe(box);
-  box.onpointerdown=e=>{drag3=e.clientX;box.setPointerCapture(e.pointerId);buzz('tap')};box.onpointermove=e=>{if(drag3===null)return;vx=(e.clientX-drag3)*.011;drag3=e.clientX;M.rotation.y+=vx;if(!loop())ren()};box.onpointerup=box.onpointercancel=()=>drag3=null;
-  const loop=()=>!still.matches&&bgm;r.setAnimationLoop(t=>{if(!loop()&&drag3===null||$('play').hidden||document.querySelector('dialog[open]')||$('play').scrollTop>420)return;const dt3=Math.min(3,(t-(lt3||t))/16.7);lt3=t;if(drag3===null){vx+=(.009-vx)*.025*dt3;M.rotation.y+=vx*dt3}M.position.y=Math.sin(t/900)*.06;pills.forEach((g,i)=>{g.rotation.x+=.004*dt3;g.rotation.z+=.003*dt3;g.position.y=at3[i][1]+Math.sin(t/1000+i)*.1});ren()});
-  r.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();r.setAnimationLoop(null);ro3.disconnect();box.onpointerdown=box.onpointermove=box.onpointerup=box.onpointercancel=null;box.innerHTML=LOGO;const again=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',again);clearTimeout(tm);mint()}},tm=setTimeout(again,1500);document.addEventListener('visibilitychange',again)}); // phones drop 3D in the background, so make it again
-}catch(e){console.warn(e);$('gl3').innerHTML=LOGO}}
-setTimeout(medal3,$('boot')?1200:300);
+  /* o: where the medal is, how fast it moves and turns, and how big it is */
+  const o={x:0,y:0,vx:0,vy:0,wx:0,wy:.012,wz:0,z:1,vz:0,tx:0,ty:0,tz:1},pv=pills.map(()=>({x:0,y:0,vx:0,vy:0})),q=new T.Quaternion(),ax=new T.Vector3(),n=new T.Vector3(),eu=new T.Euler(0,0,0,'YXZ'),fp=new Map();
+  let u=.0184,lx=2.2,lt3=0,held=0,turned=0;
+  const ren=()=>r.render(s,cam),size=()=>{const g=box.clientWidth&&box.clientHeight?box:null,w=g?g.clientWidth:Math.min(innerWidth,640),h=g?g.clientHeight:Math.min(innerHeight*.31,250);return[w,h]};
+  const fit=()=>{const[w,h]=size(),H=h+GP*2;r.setSize(w,H);cv.style.margin=`${-H/2}px 0 0 ${-w/2}px`;cam.fov=2*Math.atan(2.302*H/h/7.3)*180/Math.PI;cam.aspect=w/H;u=4.604/h;lx=Math.max(1.2,w*u/2-1);cam.updateProjectionMatrix();ren()};
+  const turn=(x,y,z)=>{const a=Math.hypot(x,y,z);if(a<1e-5)return;M.quaternion.premultiply(q.setFromAxisAngle(ax.set(x/a,y/a,z/a),a)).normalize();turned+=a;if(held&&turned>1.05){turned=0;buzz('detent')}};
+  const rub=(v,l)=>v/(1+Math.abs(v)/l),busy=()=>held||Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.vx)+Math.abs(o.vy)>.004||Math.hypot(o.wx,o.wy,o.wz)>.02||Math.abs(o.z-1)+Math.abs(o.vz)>.004;
+  M.quaternion.setFromEuler(eu.set(.12,-.45,0));
+  const step3=(dt,t)=>{const c=still.matches;
+    if(held){const e=1-.55**dt,px=o.x,py=o.y;o.x+=(rub(o.tx,lx*1.6)-o.x)*e;o.y+=(rub(o.ty,2.3)-o.y)*e;o.z+=(o.tz-o.z)*e;o.vx=(o.x-px)/dt;o.vy=(o.y-py)/dt;o.wx*=.8**dt;o.wy*=.8**dt;o.wz*=.8**dt}
+    else{o.vx+=-o.x*.016*dt;o.vy+=-o.y*.016*dt;o.vx*=.93**dt;o.vy*=.93**dt;o.vz=(o.vz+(1-o.z)*.05*dt)*.84**dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;
+      for(const[p,v,l]of[['x','vx',lx],['y','vy',1.75]])if(Math.abs(o[p])>l&&o[p]*o[v]>0){if(Math.abs(o[v])>.05){buzz('tap');o.wz+=o[v]*.3}o[v]*=-.55;o[p]=Math.sign(o[p])*l}
+      turn(o.wx*dt,o.wy*dt,o.wz*dt);const k=.978**dt;o.wx*=k;o.wy*=k;o.wz*=k;const w=Math.hypot(o.wx,o.wy,o.wz);
+      if(!M3?.boot){n.set(0,0,1).applyQuaternion(M.quaternion);const a=Math.atan2(n.x,n.z)+(c?0:.009*dt*Math.max(0,1-w/.05));M.quaternion.slerp(q.setFromEuler(eu.set(.12,a,0)),Math.min(1,.07*dt*Math.max(0,1-w/.09)))}}
+    M.position.set(o.x,o.y+(c?0:Math.sin(t/900)*.06),0);M.scale.setScalar(Math.max(.01,o.z));
+    pills.forEach((g,i)=>{const v=pv[i],gx=at3[i][0]+v.x,gy=at3[i][1]+v.y,dx=gx-o.x,dy=gy-o.y,D=Math.hypot(dx,dy)||1,R=2.25*o.z;if(!M3?.boot&&D<R){v.vx+=dx/D*(R-D)*.09*dt;v.vy+=dy/D*(R-D)*.09*dt;g.rotation.z+=.05*dt}v.vx=(v.vx-v.x*.02*dt)*.93**dt;v.vy=(v.vy-v.y*.02*dt)*.93**dt;v.x+=v.vx*dt;v.y+=v.vy*dt;if(!c){g.rotation.x+=(.004+Math.abs(v.vx)*.3)*dt;g.rotation.z+=.003*dt}g.position.x=gx*(M3?.pp??1);g.position.y=(gy+(c?0:Math.sin(t/1000+i)*.1))*(M3?.pp??1);g.scale.setScalar(Math.max(.01,M3?.pp??1))})};
+  const spark=(x,y,m)=>burst('medal',x,y,0,m);
+  box.innerHTML='<div id="gl3h"></div>';host.append(cv);const hd=$('gl3h');cv.animate?.([{opacity:0},{opacity:1}],{duration:300});fit();const ro3=new ResizeObserver(fit);ro3.observe(box);
+  let t0=0,mv=0,base=null;const ctr=()=>{const a=[...fp.values()];return[a.reduce((s,p)=>s+p.x,0)/a.length,a.reduce((s,p)=>s+p.y,0)/a.length,a[1]?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0,a[1]?Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x):0]},grab3=()=>{const[x,y,l,g]=ctr();base={x,y,l,g,ox:o.tx,oy:o.ty,oz:o.tz}};
+  hd.onpointerdown=e=>{hd.setPointerCapture(e.pointerId);if(!fp.size){t0=performance.now();mv=0;o.tx=o.x;o.ty=o.y;o.tz=1.07;turned=0}fp.set(e.pointerId,{x:e.clientX,y:e.clientY});held=fp.size;grab3();hd.classList.add('on');buzz('tap')};
+  hd.onpointermove=e=>{const p=fp.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);const[x,y,l,g]=ctr();o.tx=base.ox+(x-base.x)*u;o.ty=base.oy-(y-base.y)*u;
+    if(base.l){o.tz=Math.max(.6,Math.min(1.7,base.oz*l/base.l));let a=g-base.g;a=Math.atan2(Math.sin(a),Math.cos(a));base.g=g;turn(0,0,-a)}
+    else{o.wx=o.wx*.4+dy*.0066;o.wy=o.wy*.4+dx*.0066;turn(dy*.011,dx*.011,0)}};
+  hd.onpointerup=hd.onpointercancel=e=>{if(!fp.delete(e.pointerId))return;held=fp.size;if(held){grab3();return}hd.classList.remove('on');
+    if(e.type==='pointerup'&&mv<8&&performance.now()-t0<300){const b=hd.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5;o.wy=(x<0?-1:1)*.3;o.wx=.1;o.vy=.13;o.vz=.05;buzz('beat');sound('flip');spark(e.clientX,e.clientY,16);return}
+    const v=Math.hypot(o.wx,o.wy);if(v>.34){o.wx*=.34/v;o.wy*=.34/v}if(v>.13){spark(e.clientX,e.clientY,10);buzz('lock')}};
+  r.setAnimationLoop(t=>{const dt3=Math.min(3,(t-(lt3||t))/16.7)||1;lt3=t;if(!M3)return;if(!M3.boot&&(!busy()&&(still.matches||!bgm)||$('play').hidden||document.querySelector('dialog[open]')||$('play').scrollTop>420))return;if(M3.boot)M3.boot(dt3);step3(dt3,t);ren()});
+  const me={o,M,cv,turn,size,boot:null,pp:1,home(){box.append(cv);cv.style.transform='';fit()}};M3=me;
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();r.setAnimationLoop(null);ro3.disconnect();M3=null;cv.remove();box.innerHTML=LOGO;const again=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',again);clearTimeout(tm);mint(box)}},tm=setTimeout(again,1500);document.addEventListener('visibilitychange',again)}); // phones drop 3D in the background, so make it again
+  return me}catch(e){console.warn(e);M3=null;plain3()}}
+KIND.medal=(x,y,m)=>{fan(m,x,y,90,380,i=>({t:i%3?'glow':'spark',s:i%3?R_(3,9):2.5,c:['#ffe9a3','#ffc84a','#ff5c98'][i%3],life:R_(.35,.8),k:.05}));emit({t:'ring',x,y,s:20,e:120,w:4,c:'#ffc84a',life:.5})};
+KIND.boot=(x,y)=>{const c=['#ffe9a3','#ffc84a','#ff5c98','#fff'];emit({t:'glow',x,y,s:300,c:'#ffd9e6',life:.45});fan(46,x,y,220,1150,i=>i%3?{t:'glow',s:R_(4,12),c:c[i%4],life:R_(.7,1.5),k:.05,g:160}:{t:'spark',s:3,c:c[i%4],life:R_(.4,.9),k:.08})};

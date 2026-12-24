@@ -63,7 +63,7 @@ const KIND={ // each gets (x, y, m): m is the size, larger with a longer combo
 function burst(k,x,y,big,m=1){
   if(still.matches||!KIND[k])return;let c=FXC.c;if(!c){c=FXC.c=document.createElement('canvas');c.id='fxc';c.setAttribute('aria-hidden','true');c.setAttribute('popover','manual');document.body.append(c);FXC.x=c.getContext('2d')}
   try{if(c.matches(':popover-open'))c.hidePopover();c.showPopover()}catch(e){c.style.display='block'}
-  const d=Math.min(1.5,devicePixelRatio);if(c.width!==Math.round(innerWidth*d)||c.height!==Math.round(innerHeight*d)){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}
+  const d=Math.min(1.5,devicePixelRatio);if(c.width!==Math.round(innerWidth*d)||c.height!==Math.round(innerHeight*d)){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d);c.style.height=innerHeight+'px'}
   if(FXC.ps.length>500)FXC.ps.splice(0,200);KIND[k](x,y,m,big);if(!FXC.raf){FXC.t=performance.now();FXC.raf=requestAnimationFrame(fxLoop)}
 }
 /* what each answer skin sounds and feels like */
