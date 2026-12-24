@@ -1,6 +1,6 @@
 /* App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='2.1.1',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='2.1.2',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const x=String(a).split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
