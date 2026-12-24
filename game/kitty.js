@@ -118,7 +118,7 @@ const seen_=new IntersectionObserver(L=>{for(const e of L){const h=herd.get(e.ta
 function graze(n){hr=0;let any=0;for(const[s,h]of herd){if(!s.isConnected){herd.delete(s);seen_.unobserve(s);continue}if(h.v&&!document.hidden&&!s.closest('[hidden]'))any=1}
   if(any&&n-hl>48){hl=n;for(const[s,h]of herd)if(h.v){let t=(n-h.t0)/1e3;if(h.i<0||t>dur(h.p,h.i)){h.i=nextAn(Math.random()<.5?'c':'i',h.i,h.p.id);h.t0=n;t=0;kprops(h.p,h.i)}kdraw(h.p,h.i,t)}}
   if(any)hr=requestAnimationFrame(graze)}
-function catFill(){document.querySelectorAll('.sw_.kt>svg:not([data-ok])').forEach(s=>{s.dataset.ok=1;const p=parts(s);p.id=s.dataset.breed;pose(p,{});herd.set(s,{p,i:-1,t0:0,v:0});seen_.observe(s)});
+function catFill(){pfFill();document.querySelectorAll('.sw_.kt>svg:not([data-ok])').forEach(s=>{s.dataset.ok=1;const p=parts(s);p.id=s.dataset.breed;pose(p,{});herd.set(s,{p,i:-1,t0:0,v:0});seen_.observe(s)});
   for(const[s,R]of rooms)if(!s.isConnected){R.o.stop();rooms.delete(s)}
   document.querySelectorAll('[data-room]').forEach(s=>{if(!rooms.has(s))openRoom(s)})}
 let cq=0;new MutationObserver(()=>{if(!cq){cq=1;queueMicrotask(()=>{cq=0;catFill()})}}).observe(document.body,{childList:true,subtree:true});

@@ -39,36 +39,45 @@ function face(m,got){ // left half: front relief. right half: engraving on the b
   const blur=(s,d,st,r)=>{for(let i=0;i<s.length;i++){let v=0;for(let k=-r;k<=r;k++)v+=s[Math.max(0,Math.min(s.length-1,i+k*st))];d[i]=v/(2*r+1)}};
   for(let k=0;k<2;k++){blur(a,b,1,3);blur(b,a,1024,3)}for(let i=0;i<a.length;i++)im.data[i*4]=a[i];x.putImageData(im,0,0);return c;
 }
-function load(m,lock=!holds(m.k)){if(!useP(m.my?'myth':'medal'))return false;const{g,U}=GL;texUp(face(m,!S.bad.includes(m.k)?undefined:S.got[m.k]||0));g.uniform4f(U.Q,m.s,m.w,m.a,m.g||0);g.uniform3fv(U.A,m.m);g.uniform3fv(U.B,m.e);g.uniform3fv(U.C,m.c||[1,1,1]);GL.x=[lock?1:0,m.iri||0,1.5,0];g.uniform4f(U.X,...GL.x);return true}
+function load(m,lock=!holds(m.k)){if(!useP(m.my?'myth':'medal'))return false;const{g,U}=GL;texUp(face(m,!S.bad.includes(m.k)?undefined:S.got[m.k]||0));g.uniform4f(U.Q,m.s,m.w,m.a,m.g||0);g.uniform3fv(U.A,m.m);g.uniform3fv(U.B,m.e);g.uniform3fv(U.C,m.c||[1,1,1]);GL.x=[lock?1:0,m.iri||0,1.5,GL.one?0:1];g.uniform4f(U.X,...GL.x);return true}
 const shots={};
 const sid=(k,f)=>k+(f||holds(k));
 function thumb(k,f){
   if($('med').open||($('box').open&&!OB.done)||!initGL())return'';
-  if(k.startsWith('box')){if(!loadBox(k.slice(3)))return'';return shots[k]=still_(300,-.5,.34)}
-  const id=sid(k,f);if(shots[id])return shots[id];if(!load(medal(k),!f&&!holds(k)))return'';return shots[id]=still_(240,-.38,.18)}
+  if(k.startsWith('box')){if(!loadBox(k.slice(3)))return'';return shots[k]=still_(400,-.5,.34)}
+  const id=sid(k,f);if(shots[id])return shots[id];if(!load(medal(k),!f&&!holds(k)))return'';return shots[id]=still_(340,-.38,.18)}
 const slot=(k,f)=>{const u=shots[sid(k,f)];return`<img class="mdl" data-k="${k}" ${f?'data-f1="1"':''} alt="" ${u?`src="${u}"`:''}>`};
 let filling=0;
-function fill(){if(filling)return;const e=document.querySelector('.mdl:not([src]):not(.flat)');if(!e||$('med').open||($('box').open&&!OB.done))return;filling=requestAnimationFrame(()=>{filling=0;const u=thumb(e.dataset.k,e.dataset.f1);if(u)e.src=u;else e.classList.add('flat');fill()})}
+function fill(){if(filling)return;if($('boot')){clearTimeout(fill.t);fill.t=setTimeout(fill,250);return}const e=document.querySelector('.mdl:not([src]):not(.flat)');if(!e||$('med').open||($('box').open&&!OB.done))return;filling=requestAnimationFrame(()=>{filling=0;const u=thumb(e.dataset.k,e.dataset.f1);if(u)e.src=u;else e.classList.add('flat');GL?.one?setTimeout(fill,90):fill()})}
 /* the viewer: drag to spin, tap to flick, haptic clicks as it turns */
 const V={on:0};
 function inspect(k,fresh){
   const m=medal(k),got=S.bad.includes(k),own=holds(k),x=$('med');
   $('medT').innerHTML=`${m.my?`<p class="rar" style="--rc:rgb(${m.e.map(v=>Math.round(110+v*145))})">Mythic medal</p>`:fresh?'<p class="pill">New medal</p>':''}<h2>${m.n}</h2><p>${m.d}</p>${own?`<p class="mut">${S.got[k]?'Earned '+dstr(S.got[k]):'Earned'}${m.xp?`, ${m.xp.toLocaleString('en-IN')} XP`:''}</p>`:got?'<p class="mut">Traded away. You can buy it back in the Store.</p>':k.startsWith('ev:')?`<p class="mut">${EB.get(k.slice(3)).ids.filter(i=>S.own.includes(i)).length} of 6 skins collected</p>`:m.xp?`<div class="trk"><u style="width:${Math.min(100,S.xp/m.xp*100)}%"></u></div><p class="mut">${(m.xp-S.xp).toLocaleString('en-IN')} XP to go</p>`:'<p class="mut">Not earned yet</p>'}${own?`<button class="soft" data-wear="${k}">${S.wear===k?'Take it off':'Wear this medal'}</button>`:''}<button class="go" data-a="medal">${fresh?won.length?'Next medal':'Collect':'Done'}</button>`;
   x.classList.toggle('new',!!fresh);x.classList.toggle('my',!!m.my);x.style.setProperty('--gl',m.my?`rgba(${m.e.map(v=>Math.round(v*170))},.75)`:'#4a2a86');if(!x.open)x.showModal();x.querySelector('.go').focus({preventScroll:true});
-  if(initGL()){$('stage').replaceChildren(GL.c);load(m)}else $('stage').innerHTML='<i class="flat"></i>';
+  if(initGL()){if(!V.g){V.g=document.createElement('canvas');V.g.className='fl2';V.gx=V.g.getContext('2d')}$('stage').replaceChildren(GL.c,V.g);load(m)}else $('stage').innerHTML='<i class="flat"></i>';
   Object.assign(V,{on:1,m,y:fresh?-14:-2.6,p:.15,vy:0,vp:0,to:0,hold:false,t:performance.now(),det:0,born:performance.now(),fresh});$('stage').setAttribute('aria-label',`${m.n} badge in 3D. Drag or use arrow keys to turn it.`);
   if(still.matches)V.y=0;
   if(fresh&&m.my){sfx('open4');buzz('myth');setTimeout(()=>$('med').open&&burst('gen',...mid($('stage')),1),200)}else if(fresh){sound('badge');buzz('badge');confetti()}else sound('flip');
   cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(turn);
 }
+/* glints: small stars of light that run along the polished rim as it turns, worked out from the real angle between the rim, two lamps and your eye */
+let starC=null;function starArt(){if(starC)return starC;const c=starC=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.translate(128,128);const g=x.createRadialGradient(0,0,0,0,0,60);g.addColorStop(0,'#ffffffe6');g.addColorStop(.18,'#ffffff66');g.addColorStop(1,'#ffffff00');x.fillStyle=g;x.fillRect(-128,-128,256,256);
+  for(const[a,L,w]of[[.12,124,5],[.12+Math.PI/2,96,4.4],[.12+Math.PI/4,44,3],[.12-Math.PI/4,44,3]]){x.save();x.rotate(a);const l=x.createLinearGradient(-L,0,L,0);l.addColorStop(0,'#ffffff00');l.addColorStop(.5,'#fff');l.addColorStop(1,'#ffffff00');x.fillStyle=l;x.beginPath();x.moveTo(-L,0);x.quadraticCurveTo(0,-w*.35,0,-w);x.quadraticCurveTo(0,-w*.35,L,0);x.quadraticCurveTo(0,w*.35,0,w);x.quadraticCurveTo(0,w*.35,-L,0);x.fill();x.restore()}return c}
+const LAMP=[[-.42,.62,.66],[.78,.3,.55]].map(([a,b,c])=>{const h=[a,b,c+1],l=Math.hypot(...h);return h.map(v=>v/l)});
+function glints(px,yaw,pitch,t){const c=V.g,x=V.gx,m=V.m;if(!c||!m)return;const n=Math.round(px*.6);if(c.width!==n)c.width=c.height=n;else x.clearRect(0,0,n,n);if(GL.x[0]||still.matches)return;const K=m.my?1.5:m.g===2?1.17:1,ca=Math.cos(yaw),sb=Math.sin(yaw),cd=Math.cos(pitch),se=Math.sin(pitch),H=n/2,L=[],k=m.s?TAU/m.s:0;
+  const V3=(X,Y,Z)=>[ca*X+sb*Z,se*sb*X+cd*Y-se*ca*Z,-cd*sb*X+se*Y+cd*ca*Z];
+  for(const z of[1,-1])for(let i=0;i<72;i++){const a=i/72*TAU,q=((a+k/2)%k)-k/2,r=(k?.96*Math.cos(k/2)*1.04/Math.cos(q):.96+(m.a||0)*Math.cos(m.w*a))-.03,s=Math.sin(a),o=Math.cos(a),u=k?Math.round(a/k)*k:a,N=V3(Math.sin(u)*.68,Math.cos(u)*.68,z*.73);if(N[2]<.12)continue;let v=0;for(const l of LAMP)v=Math.max(v,N[0]*l[0]+N[1]*l[1]+N[2]*l[2]);if(v<.955)continue;const p=V3(s*r/K,o*r/K,z*.115/K),f=1/(5.2-p[2])/.245;L.push([((v-.955)/.045)**2.2*(.75+.25*Math.sin(t/90+i*1.7)),H+p[0]*f*H,H-p[1]*f*H])}
+  L.sort((a,b)=>b[0]-a[0]);const O=[];for(const g of L){if(O.length>2)break;if(O.some(o=>Math.hypot(o[1]-g[1],o[2]-g[2])<n*.13))continue;O.push(g)}
+  const new_=V.fresh?1.35:1,C=starArt();x.globalCompositeOperation='lighter';for(const[v,X,Y]of O){const s=n*(.1+.2*v)*new_;x.globalAlpha=Math.min(1,.25+v);x.drawImage(C,X-s/2,Y-s/2,s,s)}x.globalAlpha=1}
 function turn(t){
-  if(!$('med').open)return;const dt=Math.min(.05,(t-V.t)/1e3);V.t=t;
+  if(!$('med').open)return;const raw_=(t-V.t)/1e3,dt=Math.min(.05,raw_);V.t=t;
   if(!V.hold){V.y+=V.vy*dt;V.p+=V.vp*dt;const f=Math.exp(-1.7*dt);V.vy*=f;V.vp*=f;
     if(Math.abs(V.vy)<2.2){const home=Math.round(V.y/Math.PI)*Math.PI,s=1-Math.exp(-3.2*dt);if(V.fresh||V.to===1){V.y+=(0-V.y)*s;if(Math.abs(V.y)<.05)V.fresh=V.to=0}else V.y+=(home-V.y)*s}
     V.p+=(.12-V.p)*(1-Math.exp(-3*dt))}
   V.p=Math.max(-1.1,Math.min(1.1,V.p));
-  const q=Math.floor(V.y/(Math.PI/6)+.5);if(q!==V.det){V.det=q;if((V.hold||Math.abs(V.vy)>1)&&t-(V.last||0)>55){V.last=t;buzz('detent');sound('detent')}}
-  if(GL){const sw=still.matches||V.hold?0:Math.sin(t/900)*.22,px=Math.round(Math.min(innerWidth*.86,340)*Math.min(devicePixelRatio,V.slow?1:2));GL.g.uniform4f(GL.U.X,GL.x[0],GL.x[1],t/1e3%600,0);if(!still.matches&&!GL.x[0]&&Math.random()<(V.m.my?.3:(V.m.g||0)*.06))amb({c:V.m.my?V.m.e:V.m.m,w:V.m.c,p:V.m.p,yr:V.m.my?1:0},$('stage'));const z=performance.now();paint(px,V.y+sw,V.p+(still.matches?0:Math.sin(t/1300)*.06));V.ms=(V.ms||8)*.9+(performance.now()-z)*.1;if(dt>=.045&&++V.lag>12)V.slow=1}
+  const q=Math.floor(V.y/(Math.PI/6)+.5);if(q!==V.det){V.det=q;const w=Math.min(1,Math.abs(V.vy)/14);if((V.hold||Math.abs(V.vy)>.9)&&t-(V.last||0)>40){V.last=t;feel(.16+w*.4);ratchet(.2+w*.6)}V.spun=Math.abs(V.vy)>2||V.spun}if(V.spun&&!V.hold&&Math.abs(V.vy)<.7&&Math.abs(V.y-Math.round(V.y/Math.PI)*Math.PI)<.12){V.spun=0;feel(.62);ratchet(.9)}
+  if(GL){const sw=still.matches||V.hold?0:Math.sin(t/900)*.22,px=Math.round(Math.min(innerWidth*.86,340)*Math.min(devicePixelRatio,3)*quality(raw_));GL.g.uniform4f(GL.U.X,GL.x[0],GL.x[1],t/1e3%600,QL.s===1&&QL.m<11?1:0);if(!still.matches&&!GL.x[0]&&Math.random()<(V.m.my?.3:(V.m.g||0)*.06))amb({c:V.m.my?V.m.e:V.m.m,w:V.m.c,p:V.m.p,yr:V.m.my?1:0},$('stage'));const z=performance.now();paint(px,V.y+sw,V.p+(still.matches?0:Math.sin(t/1300)*.06));glints(px,V.y+sw,V.p+(still.matches?0:Math.sin(t/1300)*.06),t)}
   V.raf=requestAnimationFrame(turn);
 }
 function ceremony(){if(!won.length||$('med').open||$('sheet').open||$('box').open||(G&&!G.done)||(D&&D.phase!=='end'))return;inspect(won.shift(),1)}

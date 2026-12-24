@@ -47,7 +47,7 @@ const has=i=>i.id==='std'||S.own.includes(i.id);
 const tile_=i=>`<button class="skin ${has(i)?'':'lk'}" data-skin="${i.cat}:${i.id}" style="--rc:${RCOL[i.r]||'#ffffff66'}" ${eq(i.cat)===i.id?'aria-current="true"':''}>${look(i)}<b>${i.n}</b><small>${eq(i.cat)===i.id?'In use':i.r<0?'Standard':RAR[i.r]+(i.y?' '+i.y:'')}</small></button>`;
 const demo=i=>i.cat==='cat'?catDemo(i):i.cat==='hit'?`<div data-hit="${i.id}" class="dark demo"><button class="opt" data-try="${i.id}"><i>A</i><span>Tap me</span></button></div>`:i.cat==='card'?`<div class="demo" data-card="${i.id}"><div class="fcard big_"><div class="face"><p class="was">Which nerve is injured in a mid-shaft humerus fracture?</p><div class="a"><b>Radial nerve</b>, causing wrist drop</div></div><div class="hint">Your flashcards look like this</div></div></div>`:i.cat==='track'?`<button class="soft" data-hear="${i.id}">Play a sample</button>`:i.cat==='arena'?`<div class="demo arD" data-arena="${i.id}">${i.id==='std'?'':`<button class="soft" data-try="${i.f}">Land a hit</button>`}<i>VS</i></div>`:`<p class="big" style="color:${RCOL[i.r]||'inherit'}">${i.id==='std'?'No title':i.n}</p>`;
 function skin(c,id){const i=id==='std'?{id,cat:c,n:STD[c],r:-1,d:c==='cat'?BREED.std.d_+' Temper: Sassy.':c==='track'?'Each subject plays its own music.':'The look you started with.'}:IT.get(id),on=eq(c)===id,from=id==='std'?'':Object.keys(BOX).filter(b=>BOX[b].odds[i.r]&&pool_(b,i.r).includes(i)).map(b=>BOX[b].n).join(' or ');
-  sheet(`<div class="line"><h2>${i.n}</h2>${i.r<0?'':tag(i.r)}</div><p>${i.d}</p>${demo(i)}${has(i)?`<button class="go" data-eq="${c}:${id}" ${on?'disabled':''}>${on?'In use':'Use this'}</button>`:`<p class="mut">Found in: ${from}${i.ev?` crate${isLive(i.ev)?'':', when the event is on'}`:''}</p>`}<button class="soft" data-a="hide">Close</button>`)}
+  sheet(`<div class="line"><h2>${i.n}</h2>${i.r<0?'':tag(i.r)}</div><p>${i.d}</p>${demo(i)}${still.matches&&c!=='track'&&c!=='title'?'<p class="mut sm">Reduce Motion is on in your phone settings, so effects stay still. Turn it off to see them move.</p>':''}${has(i)?`<button class="go" data-eq="${c}:${id}" ${on?'disabled':''}>${on?'In use':'Use this'}</button>`:`<p class="mut">Found in: ${from}${i.ev?` crate${isLive(i.ev)?'':', when the event is on'}`:''}</p>`}<button class="soft" data-a="hide">Close</button>`)}
 function odds(k){const b=BOX[k],t=best_(k);sheet(`<h2>${b.n}${b.ev?' crate':''}</h2><p>One skin in every crate. You never get one you already own until you have all of that rarity. After that you get XP instead.</p>${b.odds.map((o,r)=>o?`<div class="odd"><div class="line">${tag(r)}<b>${o}%</b></div><p>${pool_(k,r).map(i=>`${S.own.includes(i.id)?'✓ ':''}${i.n}`).join(', ')}</p></div>`:'').join('')}<p class="mut">A ${RAR[t]} skin is guaranteed within ${b.cap} crates. You have opened ${S.pity[k]||0} since the last one.</p><button class="soft" data-a="hide">Close</button>`)}
 /* trading medals. Mythics stay yours */
 const worth=k=>{const m=medal(k);return!m||m.my?0:m.xp?{x1:40,x2:80,x3:140,x4:220,x5:350,x6:500,x7:750,x8:1000,x9:1500}[k]:[100,200,400][m.g||0]};
@@ -56,33 +56,6 @@ function tradeSheet(){const L=[...MEDAL.map(m=>m.k),...BADGE.map(b=>b[0])].filte
 function askTrade(k){const m=medal(k),s=S.sold.includes(k),v=worth(k)*(s?2:1);if(s&&bal()<v){toast('Not enough XP');return}
   sheet(`<h2>${s?`Buy back ${m.n}?`:`Trade ${m.n}?`}</h2>${slot(k)}<p>${s?`This costs ${nf(v)} XP.`:`You get ${nf(v)} XP to spend. The medal leaves your collection.`}</p><button class="go" data-trok="${k}">${s?'Buy back':'Trade it'}</button><button class="soft" data-a="trade">Cancel</button>`);fill()}
 function doTrade(k){const s=S.sold.includes(k),v=worth(k);if(!S.bad.includes(k)||!v)return;if(s){if(bal()<v*2)return;S.spent+=v*2;S.sold=S.sold.filter(x=>x!==k)}else{S.cred+=v;S.sold.push(k);if(S.wear===k)S.wear=''}save();sfx('buy');buzz('lock');toast(s?`${medal(k).n} is yours again`:`+${nf(v)} XP to spend`);tradeSheet();store()}
-/* opening a crate */
-const OB={on:0};
-function openBox(k){
-  if(!(S.cr[k]>0)||moving)return;if($('sheet').open)$('sheet').close();const x=$('box'),b=BOX[k];Object.assign(OB,{k,hit:0,ch:b.ch||.1,o:0,to:0,y:-3.6,sh:0,t:performance.now(),col:[...b.c],tc:null,done:0,res:null,z:.2});
-  $('boxT').innerHTML=`<h2>${b.n}</h2><p class="mut" id="boxH">Tap the crate three times</p><button class="go" data-a="crack">Hit it</button><button class="soft" data-a="shut">Not now</button>`;
-  x.className='dark b_'+(b.ev?'ev':k);x.style.setProperty('--rc',`rgb(${b.c.map(v=>Math.round(v*255))})`);if(!x.open)x.showModal();x.querySelector('.go').focus({preventScroll:true});
-  if(initGL()&&loadBox(k)){$('bstage').replaceChildren(GL.c)}else $('bstage').innerHTML='<i class="flat"></i>';sound('slam');buzz('slam');cancelAnimationFrame(OB.raf);OB.raf=requestAnimationFrame(boxLoop);
-}
-function loadBox(k){const b=BOX[k];if(!useP('crate'))return false;const{g,U}=GL,c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,512);x.strokeStyle=x.fillStyle='#fff';x.lineCap=x.lineJoin='round';x.translate(256,b.yr?216:256);x.scale(b.yr?14:17,b.yr?14:17);x.translate(-12,-12);x.lineWidth=2.6;const p=new Path2D(P[b.p]);b.line?x.stroke(p):x.fill(p,'evenodd');if(b.yr){x.setTransform(1,0,0,1,0,0);x.font='900 92px ui-rounded,system-ui,sans-serif';x.textAlign='center';x.fillText(b.yr,256,474)}texUp(c);
-  g.uniform3fv(U.A,b.m);g.uniform3fv(U.B,b.b);g.uniform3fv(U.C,b.c);g.uniform3fv(U.W,b.w||b.c);g.uniform4f(U.Q,0,b.ch||.1,b.st,b.sp||0);g.uniform4f(U.X,b.tx||0,b.sn||0,1,0);return true}
-function boxLoop(t){
-  if(!$('box').open)return;const dt=Math.min(.05,(t-OB.t)/1e3);OB.t=t;const e=(a,b,s)=>a+(b-a)*(1-Math.exp(-s*dt)),b=BOX[OB.k];
-  OB.y=e(OB.y,-.45,3.4);OB.z=e(OB.z,1,5);OB.sh*=Math.exp(-5*dt);OB.o=e(OB.o,OB.to,6);OB.ch=e(OB.ch,Math.min(1,(b.ch||.1)+OB.hit*.3),7);if(OB.tc)OB.col=OB.col.map((v,i)=>e(v,OB.tc[i],5));
-  if(GL&&!OB.done){const{g,U}=GL,q=Math.sin(t/42)*OB.sh;g.uniform4f(U.Q,OB.o,OB.ch,b.st,b.sp||0);g.uniform3fv(U.C,OB.col);g.uniform4f(U.X,b.tx||0,b.sn||0,t/1e3%600,0);if(!still.matches&&Math.random()<.10+OB.hit*.12)amb(b,$('bstage'));paint(Math.round(Math.min(innerWidth*1.1,innerHeight*.8,560)*Math.min(devicePixelRatio,V.slow?.8:1.5)),OB.y+q*.22+(still.matches?0:Math.sin(t/1500)*.14),.32+q*.08+(still.matches?0:Math.sin(t/1100)*.04));GL.c.style.transform=`translate(${q*9}px,${Math.abs(q)*-7}px) scale(${OB.z+OB.hit*.03})`;if(dt>=.045&&++V.lag>12)V.slow=1}
-  OB.raf=requestAnimationFrame(boxLoop);
-}
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
-function crack(){
-  if(OB.res||OB.hit>2||!$('box').open)return;OB.hit++;OB.sh=.5+OB.hit*.35;const[x,y]=mid($('bstage'));
-  const spark=(c,n)=>{if(still.matches)return;KIND._c=(X,Y)=>{fan(n,X,Y,180,720,{t:'spark',s:4,c,life:.7,k:.06});emit({t:'glow',x:X,y:Y,s:150,c,life:.4})};burst('_c',x,y,1)};
-  if(OB.hit<3){sfx(OB.hit>1?'crack2':'crack');buzz(OB.hit>1?'crack2':'crack');spark(`rgb(${BOX[OB.k].c.map(v=>Math.round(v*255))})`,OB.hit*16);$('boxH').textContent=OB.hit>1?'One more':'It is moving. Again';return}
-  // decided and saved here, so closing the app cannot lose it
-  S.cr[OB.k]--;OB.res=draw_(OB.k);save();award();const{it,dup}=OB.res,c=RCOL[it.r],my=it.r===4;$('boxT').innerHTML='<p class="mut" role="status">Opening</p>';$('box').style.setProperty('--rc',c);
-  const pop=()=>{if(!$('box').open||!OB.res)return;OB.to=1;OB.tc=rgb(c);spark(c,60);$('box').classList.add('lit')};
-  sfx('open'+it.r);buzz(my?'myth':it.r>1?'burst':'crack2');if(my){$('box').classList.add('omen');OB.tc=[.2,0,.02];setTimeout(pop,still.matches?0:900)}else pop();
-  setTimeout(()=>showItem(it,dup),still.matches?60:my?2100:1150);
-}
 function showItem(it,dup){
   if(!$('box').open||!OB.res)return;OB.done=1;const x=$('box'),n=S.cr[OB.k]||0;x.classList.remove('omen');x.classList.add('got','r'+it.r);
   $('bstage').innerHTML=`<div class="prize">${tag(it.r)}${it.cat==='track'?look(it):demo(it)}</div>`;
@@ -90,8 +63,7 @@ function showItem(it,dup){
   if(it.r>1)confetti();const f=it.cat==='hit'?it.id:it.cat==='arena'?it.f:null;if(f)setTimeout(()=>{if(x.open&&OB.done)burst(f,...mid($('bstage')),1)},350);if(it.cat==='track')listen(it.id);
   setTimeout(()=>x.querySelector('.go,.soft')?.focus({preventScroll:true}),50);
 }
-$('box').addEventListener('close',()=>{cancelAnimationFrame(OB.raf);OB.res=null;OB.done=0;listen(null);if(G||D){document.querySelectorAll('[data-o3]').forEach(b=>{if(!(S.cr[b.dataset.o3]>0))b.remove()})}else show();setTimeout(ceremony,300)});
-$('bstage').addEventListener('click',e=>{if(!e.target.closest('button')){if(!OB.done)crack()}});
+$('box').addEventListener('close',()=>{cancelAnimationFrame(OB.raf);OB.res=null;OB.done=0;PY.b=[];listen(null);if(G||D){document.querySelectorAll('[data-o3]').forEach(b=>{if(!(S.cr[b.dataset.o3]>0))b.remove()})}else show();setTimeout(ceremony,300)});
 $('bstage').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!OB.done&&e.target===$('bstage')){e.preventDefault();crack()}});
 /* music samples */
 let demoK=null;function listen(k){if(demoK===k)return;demoK=k;music()}
@@ -108,4 +80,4 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if(d.tr)askTrade(d.tr);else if(d.trok)doTrade(d.trok);
   else if(d.wear!==undefined){S.wear=S.wear===d.wear?'':d.wear;save();buzz('lock');sfx('buy');t.textContent=S.wear?'Take it off':'Wear this medal'}
 });
-Object.assign(act,{crack,shut:()=>$('box').close(),trade:tradeSheet});
+Object.assign(act,{crack:()=>crack(),shut:()=>$('box').close(),trade:tradeSheet});

@@ -21,7 +21,7 @@ function blend(a,b){
   for(const f of['xl','log','qlog','tot','best','duel'])for(const[k,v]of Object.entries(z[f]))o[f][k]=max(o[f][k],v);
   for(const k of['xp','spent','cred','goalDay'])o[k]=max(o[k],z[k]);
   for(const k of['own','bad','sold','lbc','noq'])if(o[k]||z[k])o[k]=[...new Set([...(o[k]||[]),...(z[k]||[])])];for(const[k,v]of Object.entries(z.got))o.got[k]=o.got[k]?Math.min(o.got[k],v):v;
-  for(const[k,v]of Object.entries(z.ev))if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]=v;exBlend(o,z);return o;
+  for(const[k,v]of Object.entries(z.ev)){const t=max(o.ev[k]?.t,v.t);if(!o.ev[k]||v.d>o.ev[k].d)o.ev[k]={...v};if(t)o.ev[k].t=t}exBlend(o,z);return o;
 }
 /* bring this phone and the ID into step. Returns true when they agree */
 async function sync(){
@@ -58,11 +58,11 @@ async function idGo(join){
 }
 const idPick=mix=>{const o=parse(A.pend);delete A.pend;useS(mix?blend(parse(packS()),o):o);A.h=mix?'':sum(packS());keepA();$('sheet').close();toast(`Logged in as ${A.n}`);sync()};
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.floor(m/60)} h ago`:`${Math.floor(m/1440)} days ago`};
-const idCard=()=>A?.t?`<div class="acc"><b class="av">${esc(A.n[0].toUpperCase())}</b><span><b>${esc(A.n)}</b><small role="status">${idMsg||(A.at?`Progress saved ${ago(A.at)}`:'Saving progress')}</small></span></div><div class="line"><button class="soft" style="flex:1" data-a="idsave">Save now</button><button class="soft" style="flex:1" data-a="idout">Log out</button></div><button class="eye" data-a="iddel">Delete this ID</button>`
+const idCard=()=>A?.t?`<div class="acc"><button class="avB" data-a="pfp" aria-label="Change profile picture">${pfC(pfMine())}</button><span><b>${esc(A.n)}</b><small role="status">${idMsg||(A.at?`Progress saved ${ago(A.at)}`:'Saving progress')}</small></span></div><div class="line"><button class="soft" style="flex:1" data-a="idsave">Save now</button><button class="soft" style="flex:1" data-a="idout">Log out</button></div><button class="eye" data-a="iddel">Delete this ID</button>`
   :`<p class="mut">${idMsg||'You are not logged in. Log in to save your progress, join the leaderboards and play on any phone.'}</p><div class="line"><button class="go" style="flex:1" data-a="idform">Log in</button><button class="soft" style="flex:1" data-a="idmake">Make an ID</button></div>`;
-function idView(){const e=$('idb'),b=$('acB');if(!e)return;e.hidden=b.hidden=!API;if(!API)return;const on=!!A?.t;
+function idView(){const e=$('idb'),b=$('acB');if(!e)return;e.hidden=b.hidden=!API;if(!API)return;const on=!!A?.t;b.hidden=on;
   e.innerHTML=`<h2>Account</h2>${idCard()}`;if($('idS')&&on)$('idS').innerHTML=idCard();
-  b.innerHTML=on?`<b class="av">${esc(A.n[0].toUpperCase())}</b>`:'Log in';b.classList.toggle('in',on);b.setAttribute('aria-label',on?`Account: ${A.n}`:'Log in or make an ID');
+  b.textContent='Log in';{const m=document.querySelector('#chip .nm');if(m)m.textContent=pfNick()||'Add name'}b.setAttribute('aria-label','Log in or make an ID');
   $('where').textContent=on?'under your player ID':NAT?'on this phone':'in this browser'}
 function idOff(){A=null;keepA();useS({...fresh(),snd:S.snd,hap:S.hap,mus:S.mus,vol:S.vol,sfx:S.sfx,hs:S.hs,kt:S.kt,dr:S.dr,rs:S.rs,day:today()});$('sheet').close();idView()}
 Object.assign(act,{idform:()=>idForm(0),idmake:()=>idForm(1),idtl:()=>idTab(0),idtj:()=>idTab(1),idgo:()=>idGo(IDF.j),account:()=>{if(!A?.t)return idForm(0);sheet(`<h2>Account</h2><div id="idS">${idCard()}</div><button class="soft" data-a="hide">Close</button>`)},async idsave(){toast(await sync()?'Progress saved':'Not saved yet. Check your internet')},ideye(){const p=$('idP'),h=p.type==='password';p.type=h?'text':'password';document.querySelector('[data-a=ideye]').textContent=h?'Hide password':'Show password'},idmix:()=>idPick(1),iduse:()=>idPick(0),

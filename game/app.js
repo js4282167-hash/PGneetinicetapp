@@ -3,7 +3,7 @@ const OWN=!!(NAT||window.WR); // the app, or the web app on its own site: live p
 let onSave=null;
 const KEY='jai-neetpg-flash-v1'; // same key and shape as earlier versions, so saved progress still loads
 const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
-const fresh=()=>({c:{},lim:25,day:0,newDone:0,sub:'All',hist:[],log:{},q:{},qlog:{},xp:0,tot:{ans:0,ok:0,rounds:0},best:{combo:0,sprint:0},bad:[],goalDay:0,topic:'All',snd:true,hap:true,got:{},duel:{w:0,l:0,d:0,run:0,live:0},mus:true,vol:.5,sfx:.65,hs:2,kt:{m:1,x:1,y:0,mn:0},dr:{n:10,s:15,h:100},calm:0,nick:'',spent:0,cred:0,cr:{w:1},own:[],xl:{},lbc:[],eq:{},pity:{},sold:[],wear:'',ap:0,ad:0,an:0,rd:0,ev:{}});
+const fresh=()=>({c:{},lim:25,day:0,newDone:0,sub:'All',hist:[],log:{},q:{},qlog:{},xp:0,tot:{ans:0,ok:0,rounds:0},best:{combo:0,sprint:0},bad:[],goalDay:0,topic:'All',snd:true,hap:true,got:{},duel:{w:0,l:0,d:0,run:0,live:0},mus:true,vol:.5,sfx:.65,hs:2,kt:{m:1,x:1,y:0,mn:0},dr:{n:10,s:15,h:100},calm:0,nick:'',spent:0,cred:0,cr:{w:1},own:[],xl:{},lbc:[],eq:{},pity:{},sold:[],wear:'',ap:0,ad:0,an:0,rd:0,ev:{},pf:'heart'});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 // The app also keeps a copy in the phone's own storage, because the system may clear a web view's
@@ -73,6 +73,17 @@ function buzz(k){
   const[m,g]=TICKS[k],n=Math.max(1,Math.round(m*[0,.5,1,1.5][S.hs]));for(let i=0;i<n;i++)i?setTimeout(()=>$('tick').click(),i*g):$('tick').click();
 }
 
+/* One touch of a chosen strength, 0 to 1. Used for things with weight: the logo, medals and crates. An iPhone web app only has one strength of tick, so there a heavy touch is a quick double */
+let feelT=0;
+function feel(v){if(!S.hap||!(v>0))return;const n=performance.now(),k=Math.min(1,v)*[0,.6,1,1.35][S.hs];
+  if(NAT==='ios'){if(n-feelT<26)return;feelT=n;nat('Haptics','impact',{style:k<.34?'LIGHT':k<.72?'MEDIUM':'HEAVY'});return}
+  if(navigator.vibrate){if(n-feelT<24)return;feelT=n;try{navigator.vibrate(k>.8?[Math.round(16+k*20),18,Math.round(k*9)]:Math.max(4,Math.round(3+k*26)))}catch(e){}return}
+  if(n-feelT<38)return;feelT=n;$('tick').click();if(k>.72)setTimeout(()=>$('tick').click(),46)}
+const audio=f=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();f()}catch(e){}};
+/* a watch-crown click: a dry knock with a little steel in it, brighter when it turns fast */
+const ratchet=(v=.4)=>audio(()=>{const p=R_(.97,1.03);thump(520*p+v*260,0,.022,.05+v*.06,'triangle');tone(3150*p+v*900,0,.016,.007+v*.011,'square');tone(5400*p,0,.03,.004+v*.006)});
+/* a coin or a gem landing */
+const clink=(v=.4)=>audio(()=>{const f=pick1([2093,2349,2637,2793,3136])*R_(.985,1.015);tone(f,0,.16+v*.14,.008+v*.018);tone(f*2.76,0,.07,.004+v*.007);thump(300,0,.03,.03*v)});
 const seg=(a,cur,at,lab)=>`<div class="seg" role="group" aria-label="${lab}">${a.map(([v,t])=>`<button ${at(v)} aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
 const hseg=()=>seg([[0,'Off'],[1,'Light'],[2,'Medium'],[3,'Strong']],S.hap?S.hs:0,v=>`data-h="${v}"`,'Haptic strength');
 
@@ -184,7 +195,7 @@ function hud(){
 const LET='ABCD';
 function draw(){
   if(!G)return;clearInterval(clock);calm_();
-  const el=$('ses'),[k,id]=at();el.hidden=false;el.classList.remove('sup');for(const v of['play','cards','store','me','setup'])$(v).hidden=true;$('tabs').hidden=true;
+  const el=$('ses'),[k,id]=at();el.hidden=false;el.classList.remove('sup');for(const v of['play','cards','news','store','me','setup'])$(v).hidden=true;$('tabs').hidden=true;
   const arena=k!=='c';el.classList.toggle('dark',arena);const rd=red();el.classList.toggle('boss',rd);$('red').classList.toggle('on',rd);
   $('veil').style.background=arena?'linear-gradient(rgba(16,6,34,.25),rgba(16,6,34,.62))':'light-dark(rgba(255,255,255,.3),rgba(10,6,20,.55))';
   if(G.mode==='super'){scene(artOf('All',wkNo()));el.classList.add('dark','sup');$('veil').style.background='rgba(12,8,24,.8)';sview();music();return}
@@ -257,16 +268,16 @@ function endView(){
 /* tabs */
 let view='play';
 function show(){calm_();
-  const h={study:'play',subjects:'cards',progress:'me'}[location.hash.slice(1)]||location.hash.slice(1),v=['play','cards','store','me','setup'].includes(h)?h:'play',moved=v!==view||$(v).hidden;view=v;
+  const h={study:'play',subjects:'cards',progress:'me'}[location.hash.slice(1)]||location.hash.slice(1),v=['play','cards','news','store','me','setup'].includes(h)?h:'play',moved=v!==view||$(v).hidden;view=v;
   if(G||D)return;
-  for(const x of['play','cards','store','me','setup'])$(x).hidden=x!==v;$('tabs').hidden=false;
+  for(const x of['play','cards','news','store','me','setup'])$(x).hidden=x!==v;$('tabs').hidden=false;
   if(moved){$(v).classList.remove('in');void $(v).offsetWidth;$(v).classList.add('in')}
   document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  ({play:home,cards:decks,store,me,setup:setv})[v]();
+  ({play:home,cards:decks,news:newsTab,store,me,setup:setv})[v]();
 }
 function home(){
   const l=level(),t=today(),n=did(t),m=missed().length,v=topicArt(),seen=bank().filter(q=>S.q[q.id]).length;scene(v);
-  $('chip').innerHTML=`${holds(S.wear)?`${slot(S.wear)}Level ${l.l}`:`Level ${l.l}, ${rank(l.l)}`}`;const L=Object.keys(BOX).filter(k=>S.cr[k]>0).flatMap(k=>Array(S.cr[k]).fill(k));$('loot').hidden=!L.length;$('loot').innerHTML=lootBtn(L);$('evs').innerHTML=live().map(banner).join('');$('hero').style.backgroundImage=pic(v);
+  $('chip').innerHTML=`${pfC(pfMine()).replace('<canvas','<canvas data-me="1"')}${holds(S.wear)?slot(S.wear):''}<span class="nm">${esc(pfNick()||'Add name')}</span>`;$('chip').setAttribute('aria-label',`${esc(pfNick()||'No name yet')}. Level ${l.l}, ${rank(l.l)}. Profile and pictures`);const L=Object.keys(BOX).filter(k=>S.cr[k]>0).flatMap(k=>Array(S.cr[k]).fill(k));$('loot').hidden=!L.length;$('loot').innerHTML=lootBtn(L);$('evs').innerHTML=live().map(banner).join('');$('hero').style.backgroundImage=pic(v);
   $('heroT').textContent=`${seen} of ${bank().length} questions tried`;
   $('topic').innerHTML=`<span>${deckName(S.topic)}</span><span class="mut">Change</span>`;
   $('modes').innerHTML=[['quiz',I.list,'Quiz','10 questions'],['sprint',I.clock,'Sprint',S.best.sprint?'Best: '+S.best.sprint+' right':'90 seconds'],['fix',I.fix,'Mistakes',m?m+' to fix':'None yet']].map(([k,i,a,b])=>`<button class="glass" data-play="${k}">${ico(i)}<span>${a}<small>${b}</small></span></button>`).join('');
@@ -309,9 +320,9 @@ function parse(txt){
   for(const k of['day','newDone','goalDay'])if(num(o[k]))out[k]=o[k];
   for(const[k,v]of Object.entries(o.xl||{}))if(/^\d{5}$/.test(k)&&num(v))out.xl[k]=Math.min(1e5,v);if(Array.isArray(o.lbc))out.lbc=o.lbc.filter(x=>/^[dwm]\d{4}-\d\d-\d\d$/.test(x)).slice(-60);
   if(num(o.xp))out.xp=Math.min(1e7,o.xp);if(num(o.lim))out.lim=Math.min(200,o.lim);
-  for(const k of EB.keys()){const x=o.ev?.[k];if(x&&num(x.p)&&num(x.n)&&num(x.d))out.ev[k]={p:x.p,n:x.n,d:x.d}}
+  for(const k of EB.keys()){const x=o.ev?.[k];if(x&&num(x.p)&&num(x.n)&&num(x.d))out.ev[k]={p:x.p,n:x.n,d:x.d,...(num(x.t)?{t:x.t}:{})}}
   out.bad=[...MEDAL.map(m=>m.k),...BADGE.map(b=>b[0]),...[...EB.keys()].map(k=>'ev:'+k)].filter(k=>Array.isArray(o.bad)&&o.bad.includes(k));for(const k of out.bad)if(num(o.got?.[k]))out.got[k]=o.got[k];for(const k of['w','l','d','run','live'])if(num(o.duel?.[k]))out.duel[k]=o.duel[k];out.nick=typeof o.nick==='string'?o.nick.slice(0,14):'';for(const k of['spent','cred','ap','ad','an','rd'])if(num(o[k]))out[k]=Math.min(1e7,o[k]);for(const k in BOX){out.cr[k]=num(o.cr?.[k])?Math.min(999,Math.floor(o.cr[k])):0;if(num(o.pity?.[k]))out.pity[k]=Math.floor(o.pity[k])}
-  const list=x=>Array.isArray(x)?x:[];out.own=ITEMS.map(i=>i.id).filter(i=>list(o.own).includes(i));out.sold=out.bad.filter(k=>list(o.sold).includes(k)&&worth(k));out.wear=out.bad.includes(o.wear)?o.wear:'';for(const c in CAT)if(out.own.includes(o.eq?.[c]))out.eq[c]=o.eq[c];
+  if(pfSpec(o.pf))out.pf=o.pf;if(num(o.nw))out.nw=o.nw;const list=x=>Array.isArray(x)?x:[];out.own=ITEMS.map(i=>i.id).filter(i=>list(o.own).includes(i));out.sold=out.bad.filter(k=>list(o.sold).includes(k)&&worth(k));out.wear=out.bad.includes(o.wear)?o.wear:'';for(const c in CAT)if(out.own.includes(o.eq?.[c]))out.eq[c]=o.eq[c];
   exParse(o,out);out.snd=S.snd;out.hap=S.hap;out.mus=S.mus;out.vol=S.vol;out.sfx=S.sfx;out.hs=S.hs;out.dr=S.dr;out.rs=S.rs;out.kt=S.kt;for(const k of['lr','sb'])if(num(o[k]))out[k]=o[k];return out;
 }
 const act={calm(){if(moving)return;G.steps.splice(G.i,1);step()},red:takeRed,back(){go(0,next)},close,next,undo,flip,

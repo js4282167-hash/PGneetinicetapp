@@ -17,7 +17,8 @@ for(const f of fs.readdirSync(D).filter(f=>/^(img-)?\d{4}-\d\d-\w+\.txt$/.test(f
     if(ids.has(id))no('same ID twice');ids.add(id);if(!gone.has(id))q.push([id,s,t,o,w,img&&SRC[pic]?src[SRC[pic][0]]:S,...(img?[pics[pic]]:[])]);
   })}
 for(const g of gone)if(!ids.has(g))bad.push('retired.txt: no question '+g);
+const news=[];fs.readFileSync(D+'news.txt','utf8').split('\n').forEach((l,n)=>{if(!l.trim()||l[0]==='#')return;const p=l.split('|').map(x=>x.trim()),no=m=>bad.push(`news.txt:${n+1} ${m}`);if(p.length!==8)return no('needs 8 fields, has '+p.length);if(!/^\d{4}-\d\d-\d\d$/.test(p[0])||p[0]>new Date(Date.now()+864e5).toISOString().slice(0,10))no('bad date');if(!SUBJ.includes(p[1]))no('unknown subject '+p[1]);if([2,4,5,6].some(i=>p[i].length<3))no('empty field');if(!/^https:\/\/[\w.-]+\/\S+$/.test(p[7]))no('needs an https link');news.push([n+1,...p])});
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
-const log=rd('updates.txt').map(([d,t])=>[d,t]).slice(-8),out=JSON.stringify({v:q.length+'-'+(log.at(-1)?.[0]||''),log,q});
+const log=rd('updates.txt').map(([d,t])=>[d,t]).slice(-8),out=JSON.stringify({v:q.length+'-'+(log.at(-1)?.[0]||'')+'-n'+String(news.length).padStart(4,'0'),log,news,q});
 fs.writeFileSync(D+'../../www/super.json',out);fs.writeFileSync(D+'../super-data.js','const SUPER0='+out.replace(/</g,'\\u003c')+';\n');
 const n={};q.forEach(x=>{n[x[1]]=(n[x[1]]||0)+1});console.log('super test:',q.length,'questions,',q.filter(x=>x[6]).length,'with pictures',process.argv[2]?JSON.stringify(n):'');

@@ -23,3 +23,6 @@ Never delete or reorder lines in a question file, because the ID is the line num
 6. Pictures come only from open-access articles under CC BY or CC0. Look at each one: the answer must not be written on it, and no patient may be recognisable, and no name, birth date or hospital number may be visible. Skip pictures that the caption says were taken from elsewhere by permission.
 7. Read every new question again as an examiner and fix or drop the doubtful ones.
 8. Add a line to `updates.txt`, run `sh ../build.sh`, commit and push to `main`.
+
+## Updates tab
+`news.txt` holds the cards of the Updates tab: `date|subject|headline|before|now|exam point|source|link`. Look for new guidelines and treatments every week and add a line for each one that matters for NEET PG or INI-CET, at the end of the file. Only write what the source says, link the official page or the PubMed record, and never change the order of lines. When a change makes a card wrong, correct that card.
