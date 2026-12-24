@@ -54,3 +54,16 @@ xPneu|Right pneumothorax (arrowheads)|Paiva et al.|Cureus|2026|PMC12869819|licen
 xMS|Dawson fingers (red arrows)|Dziadkowiec et al.|Cureus|2020|PMC7455465|licenses/by/3.0|720|680
 xEctp|Tubal ectopic pregnancy (arrow)|Benz et al.|Cureus|2022|PMC9495284|licenses/by/3.0|720|406
 xCodm|Ewing sarcoma of the left femur|Matcuk et al.|Skeletal Radiol|2026|PMC13369217|licenses/by/4.0|648|549
+yHair|Lymphocyte with hair-like projections, variant form|Otieno et al.|Cureus|2022|PMC9188828|licenses/by/3.0|720|540
+yPcp|Cysts of Pneumocystis jirovecii, silver stain|Henry et al.|Emerg Infect Dis|2017|PMC5547813|licenses/by/4.0|600|406
+yTarg|Target cells (arrows)|Zhu et al.|Front Genet|2026|PMC13132501|licenses/by/4.0|617|464
+yHowJ|Howell-Jolly bodies (circles)|Burns et al.|Case Rep Hematol|2019|PMC6390241|licenses/by/4.0|675|496
+yPeri|Widespread ST elevation with PR depression in a child|Lubocka et al.|Front Pediatr|2021|PMC8259459|licenses/by/4.0|708|437
+yNF|Neurofibromas and a café-au-lait patch (arrow)|Guo et al.|Oncol Lett|2014|PMC4186601|licenses/by/3.0|646|646
+yHorse|Isthmus of a horseshoe kidney (arrow)|Melmer et al.|Cureus|2020|PMC7158593|licenses/by/3.0|720|498
+yPKD|Polycystic kidneys on MRI|Agnello et al.|Insights Imaging|2020|PMC6942066|licenses/by/4.0|597|597
+yMyel|Punched-out skull lesions (arrows)|Khan et al.|Cureus|2020|PMC7478686|licenses/by/3.0|646|720
+yPagt|Cotton-wool skull in Paget disease|Goksoy Solak et al.|JCEM Case Rep|2026|PMC13213082|licenses/by/4.0|720|720
+yPter|Pterygium reaching the cornea|Yang et al.|BMC Ophthalmol|2023|PMC10463940|licenses/by/4.0|594|446
+yLis|Posterior dislocation: light-bulb humeral head|Koide et al.|Case Rep Orthop|2024|PMC11221983|licenses/by/4.0|718|377
+yStag|Staghorn calculus in the left kidney (A)|Huang et al.|Respirol Case Rep|2018|PMC6196130|licenses/by/4.0|535|720

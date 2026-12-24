@@ -1,3 +1,4 @@
 # date|what changed, one line, shown in the app
 2026-12-23|First paper bank: 258 new clinical cases and 39 picture questions. NEET PG paper set to the 2026 pattern of 180 questions.
 2026-12-23|About 1,800 more questions for the papers: 304 new cases, 55 new picture questions and the best of the main bank. Papers now use unseen questions first.
+2026-12-24|196 new cases and 13 new picture questions, with the 2025 and 2026 guideline changes for stroke, sepsis, multiple sclerosis and IgA nephropathy.

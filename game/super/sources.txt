@@ -322,3 +322,202 @@
 32644733|Leprosy|StatPearls|2026
 32809459|Candidiasis|StatPearls|2026
 32809768|Supracondylar Humerus Fractures|StatPearls|2023
+41582814|2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke|Stroke|2026
+43202381|2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage|Stroke|2026
+41869847|Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026|Crit Care Med|2026
+40975101|Diagnosis of multiple sclerosis: 2024 revisions of the McDonald criteria|Lancet Neurol|2025
+40975525|Executive summary of the KDIGO 2025 Clinical Practice Guideline for IgA Nephropathy and IgA Vasculitis|Kidney Int|2025
+30986010|Calcium Pyrophosphate Deposition Disease|StatPearls|2026
+30571026|Systemic Lupus Erythematosus|StatPearls|2026
+28613703|Sjogren Disease|StatPearls|2025
+29083819|Autoimmune Hepatitis|StatPearls|2026
+32644367|Budd-Chiari Syndrome|StatPearls|2025
+29939520|VIPoma|StatPearls|2025
+37042078|All you need to know about gastrinoma today|J Neuroendocrinol|2023
+28846309|Carcinoid Syndrome|StatPearls|2025
+30137784|Glucagonoma|StatPearls|2025
+28722966|Whipple Disease|StatPearls|2023
+32965840|Hepatopulmonary Syndrome|StatPearls|2025
+36283646|Eosinophilic granulomatosis with polyangiitis: A review|Autoimmun Rev|2023
+30725959|Polymyalgia Rheumatica|StatPearls|2025
+32644639|Arteriovenous Fistula (Archived)|StatPearls|2022
+28613496|Peripheral Arterial Disease|StatPearls|2026
+28613734|Pericarditis|StatPearls|2026
+28613549|Takotsubo Cardiomyopathy|StatPearls|2026
+33760543|Paroxysmal Supraventricular Tachycardia (Nursing)|StatPearls|2026
+30521278|Ventricular Septal Rupture (Archived)|StatPearls|2022
+32491660|Niacin Deficiency|StatPearls|2023
+41938663|Maribavir for cytomegalovirus retinitis: A case series and review of the literature|AJO Int|2026
+29763093|Hypersensitivity Pneumonitis|StatPearls|2026
+31194469|Allergic Bronchopulmonary Aspergillosis|StatPearls|2026
+32491758|Gastric Outlet Obstruction|StatPearls|2025
+29261889|Dumping Syndrome|StatPearls|2026
+28613722|Acute Mesenteric Ischemia|StatPearls|2026
+28613584|Gallstone Ileus|StatPearls|2022
+29494098|Mirizzi Syndrome|StatPearls|2023
+32491694|Choledochal Cyst|StatPearls|2026
+30252319|Anal Fissures|StatPearls|2025
+32491449|Fistula-in-Ano (Archived)|StatPearls|2023
+32491702|Pilonidal Cyst and Sinus|StatPearls|2023
+28722921|Anal Carcinoma|StatPearls|2025
+30855924|Parotid Cancer (Archived)|StatPearls|2023
+31751035|Sialolithiasis|StatPearls|2024
+29494074|Branchial Cleft Cysts (Archived)|StatPearls|2025
+30085599|Thyroglossal Duct Cyst|StatPearls|2025
+29083765|Medullary Thyroid Cancer|StatPearls|2024
+36708338|Paget's disease of the breast: diagnosis and management|Br J Hosp Med (Lond)|2023
+30137824|Intraductal Papilloma|StatPearls|2022
+29083702|Breast Abscess|StatPearls|2026
+28846257|Acute Compartment Syndrome (Archived)|StatPearls|2023
+29261992|Renal Cell Cancer (Archived)|StatPearls|2024
+32809463|Peyronie Disease|StatPearls|2024
+29083645|Paraphimosis|StatPearls|2023
+31747228|Fournier Gangrene|StatPearls|2025
+25006718|Letrozole versus clomiphene for infertility in the polycystic ovary syndrome|N Engl J Med|2014
+29493960|Placental Abruption|StatPearls|2025
+37590981|Vasa Previa|Obstet Gynecol|2023
+32644533|Amniotic Fluid Embolism|StatPearls|2026
+31985918|Endometritis|StatPearls|2023
+31855347|Pregnancy Intrahepatic Cholestasis|StatPearls|2026
+38707944|Septic Abortion Complicated by Disseminated Intravascular Coagulation|J Educ Teach Emerg Med|2024
+29083593|Hydatidiform Mole|StatPearls|2024
+29261918|Gestational Trophoblastic Disease|StatPearls|2024
+39581234|Biomarkers in high grade serous ovarian cancer|Biochim Biophys Acta Rev Cancer|2024
+36959710|Ovarian dysgerminoma: clues to the radiological diagnosis|Diagn Interv Radiol|2023
+32644748|Meigs Syndrome|StatPearls|2024
+32819397|Mayer-Rokitansky-Küster-Hauser (MRKH) syndrome: a comprehensive update|Orphanet J Rare Dis|2020
+32809411|Imperforate Hymen|StatPearls|2023
+30855834|Lichen Sclerosus|StatPearls|2026
+30969591|Stress Urinary Incontinence|StatPearls|2024
+36439605|Ureterovaginal Fistula Post Vaginal Hysterectomy|Cureus|2022
+28846227|Breech Presentation|StatPearls|2026
+33085285|Cancer Screening|StatPearls|2024
+32491462|Type I and Type II Errors and Statistical Power|StatPearls|2023
+20335814|Negative controls: a tool for detecting confounding and bias in observational studies|Epidemiology|2010
+32147926|Intention to treat and per protocol analysis in clinical trials|Nephrology (Carlton)|2020
+32491423|Diagnostic Testing Accuracy: Sensitivity, Specificity, Predictive Values and Likelihood Ratios|StatPearls|2023
+26634076|T test as a parametric statistic|Korean J Anesthesiol|2015
+38024184|Receiver operating characteristic curve analysis in diagnostic accuracy studies|Turk J Emerg Med|2023
+30521273|HIV Prophylaxis (Archived)|StatPearls|2023
+36006217|Microcalorimetric Investigations of Reversible Staphylococcal Enterotoxin Unfolding|Toxins (Basel)|2022
+30137833|Byssinosis|StatPearls|2024
+31499324|Stress-related over-enhancement of the hypothalamic-pituitary-adrenal axis causes experimental neurolathyrism|Environ Toxicol Pharmacol|2019
+29603306|Assessing the risk of epidemic dropsy from black salve use|J Appl Toxicol|2018
+33620821|Vitamin A Deficiency|StatPearls|2026
+29261990|Amyloidosis|StatPearls|2026
+28613635|Langerhans Cell Histiocytosis|StatPearls|2024
+36680511|Primary myelofibrosis: 2023 update on diagnosis, risk-stratification, and management|Am J Hematol|2023
+29763020|Hairy Cell Leukemia|StatPearls|2023
+40517545|Diagnosis and Management of Waldenstrom's Macroglobulinemia|Hematol Oncol|2025
+30137856|Mycosis Fungoides|StatPearls|2023
+26266131|Mature Mediastinal Teratoma|J Clin Diagn Res|2015
+33760485|Acute Respiratory Distress Syndrome (Nursing)|StatPearls|2024
+30969597|Follicular Thyroid Cancer|StatPearls|2026
+29261934|Neurofibromatosis Type 2|StatPearls|2026
+32644380|Glioblastoma Multiforme|StatPearls|2024
+32809373|Meningioma|StatPearls|2026
+28613723|Medulloblastoma|StatPearls|2026
+31628882|Interaction potential between clarithromycin and individual statins: A systematic review|Basic Clin Pharmacol Toxicol|2020
+32310419|Prazosin|StatPearls|2023
+31971740|Eplerenone|StatPearls|2023
+36106208|Fournier's Gangrene: A Coexistence or Consanguinity of SGLT-2 Inhibitor Therapy|Cureus|2022
+30969615|Linezolid|StatPearls|2024
+29261926|Daptomycin|StatPearls|2024
+31335038|Tacrolimus|StatPearls|2026
+30725602|Paclitaxel|StatPearls|2023
+30725807|Vincristine|StatPearls|2026
+31869126|Leuprolide|StatPearls|2026
+30969550|Metronidazole|StatPearls|2023
+30969703|Lidocaine|StatPearls|2026
+32644538|Valproic Acid|StatPearls|2024
+28846307|Roseola Infantum|StatPearls|2026
+29489222|Parvovirus B19 Infection|StatPearls|2026
+33760464|Bronchiolitis(Archived) (Nursing)|StatPearls|2026
+30725790|Neonatal Hypoglycemia|StatPearls|2026
+29262234|Cephalohematoma|StatPearls|2024
+29763143|Adrenal Crisis|StatPearls|2025
+20301489|Glycogen Storage Disease Type I|GeneReviews|1993
+29262159|Glycogen Storage Disease Type II|StatPearls|2025
+33525536|Current and Future Treatments for Classic Galactosemia|J Pers Med|2021
+29763042|Absence Seizure|StatPearls|2024
+30725794|Juvenile Myoclonic Epilepsy|StatPearls|2026
+28722865|Acrodermatitis Enteropathica (Archived)|StatPearls|2026
+29630239|Vitamin C Deficiency|StatPearls|2023
+30335288|Sporotrichosis|StatPearls|2025
+28613714|Cryptococcus (Archived)|StatPearls|2023
+30571068|Naegleria Infection and Primary Amebic Meningoencephalitis|StatPearls|2026
+30020611|Giardiasis|StatPearls|2025
+28846353|Cryptosporidiosis|StatPearls|2026
+32310472|Filariasis|StatPearls|2025
+28960560|Angiogenesis in Schistosoma haematobium-associated urinary bladder cancer|APMIS|2017
+29939666|Scarlet Fever|StatPearls|2026
+29083727|Toxic Shock Syndrome|StatPearls|2023
+28613558|Legionnaires' Disease|StatPearls|2026
+32310555|Q Fever|StatPearls|2022
+32491561|Pasteurella Multocida (Archived)|StatPearls|2023
+28846302|Anatomy, Shoulder and Upper Limb, Median Nerve|StatPearls|2025
+29763067|Anatomy, Shoulder and Upper Limb, Ulnar Nerve|StatPearls|2023
+30726038|Anatomy, Thorax, Bronchial|StatPearls|2023
+30860742|Anatomy, Head and Neck: Jugular Foramen|StatPearls|2023
+31082184|Anatomy, Abdomen and Pelvis: Femoral Triangle|StatPearls|2023
+29239841|Totally intra-corporeal Pringle maneuver during laparoscopic liver resection|HPB (Oxford)|2018
+31194427|Neuroanatomy, Optic Chiasm|StatPearls|2023
+29142848|Injury of the external branch of the superior laryngeal nerve in thyroid surgery|Gland Surg|2017
+30844199|Physiology, Baroreceptors|StatPearls|2026
+31536261|Physiology, Gastric Intrinsic Factor|StatPearls|2023
+32809658|Cholecystokinin Test|StatPearls|2023
+30969729|Physiology, Pulmonary Ventilation and Perfusion|StatPearls|2023
+30844170|Physiology, Action Potential|StatPearls|2023
+30252325|Physiology, Vasopressin|StatPearls|2023
+33649316|Molecular correlates of muscle spindle and Golgi tendon organ afferents|Nat Commun|2021
+32310539|Lesch-Nyhan Syndrome|StatPearls|2026
+32491705|Maple Syrup Urine Disease|StatPearls|2024
+27059523|Homocystinuria: Therapeutic approach|Clin Chim Acta|2016
+32809406|Alkaptonuria|StatPearls|2023
+29262245|Cystinuria|StatPearls|2023
+31613445|Acute Intermittent Porphyria|StatPearls|2026
+33085356|Porphyria Cutanea Tarda|StatPearls|2026
+32310469|Familial Hypercholesterolemia|StatPearls|2022
+32809664|Mucopolysaccharidosis Type II|StatPearls|2026
+30521219|Anticholinergic Toxicity|StatPearls|2023
+29083795|Strychnine Toxicity|StatPearls|2026
+32491497|Snake Toxicity|StatPearls|2022
+29939573|Cyanide Toxicity|StatPearls|2025
+30310653|Delayed death following paraquat poisoning: three case reports and a literature review|Toxicol Res (Camb)|2018
+33760524|Cataract (Nursing)|StatPearls|2024
+31424860|Retinoblastoma|StatPearls|2025
+34662067|Primary Congenital Glaucoma|StatPearls|2024
+29763064|Chalazion|StatPearls|2023
+32644333|Pterygium|StatPearls|2026
+33760514|Mononucleosis (Nursing)|StatPearls|2026
+32310515|Otitis Externa|StatPearls|2023
+32310598|Necrotizing (Malignant) Otitis Externa|StatPearls|2023
+32491341|Ramsay Hunt Syndrome|StatPearls|2023
+28613768|Epistaxis: Evaluation and Management|StatPearls|2026
+29083647|Nasal Foreign Body|StatPearls|2023
+31912876|Guideline Adherence and Hearing Outcomes of Sudden Sensorineural Hearing Loss in the Military Health System|Mil Med|2020
+31971712|Colles Fracture|StatPearls|2023
+34636160|Management of Locked Posterior Shoulder Dislocation with Reverse Hill-Sachs Lesions|Orthop Surg|2021
+32119302|Lachman Test|StatPearls|2023
+30725692|Avascular Necrosis|StatPearls|2023
+38186331|Cauda equina syndrome|Br J Hosp Med (Lond)|2023
+28846344|Psoriasis|StatPearls|2026
+29262210|Malignant Melanoma|StatPearls|2024
+32491333|Actinic Keratosis|StatPearls|2023
+30521288|Hidradenitis Suppurativa|StatPearls|2024
+32491506|Rosacea|StatPearls|2023
+31082096|Persistent Depressive Disorder|StatPearls|2024
+30969677|Delusional Disorder|StatPearls|2023
+32965849|Bulimia Nervosa|StatPearls|2023
+33760455|Generalized Anxiety Disorder (Nursing)|StatPearls|2022
+28846278|Tardive Dyskinesia|StatPearls|2026
+30726002|Methemoglobinemia|StatPearls|2025
+30725984|Spinal Anesthesia|StatPearls|2022
+29489155|Capnography|StatPearls|2026
+29261859|Difficult Airway|StatPearls|2026
+28613724|Croup (Archived)|StatPearls|2025
+42284126|Imaging of pneumoperitoneum|Rozhl Chir|2026
+32491543|Pulmonary Edema|StatPearls|2026
+30422565|Subdural Hematoma|StatPearls|2026
+30844198|Asplenia|StatPearls|2025
+28613757|Horseshoe Kidney|StatPearls|2025
