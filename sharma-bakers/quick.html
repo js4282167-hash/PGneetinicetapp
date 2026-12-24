@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sharma Bakers, Kangra: order a cake or fast food</title>
+<meta name="claude:search" content="Order page for Sharma Bakers and Sharma Fast Food at Tehsil Chowk, Kangra. Pick a birthday cake and see the name written on it, or choose from the full fast food menu with prices, then send the order on WhatsApp. Also shows real cakes the bakery has made, both phone numbers, directions and kitchen hours.">
+<meta name="description" content="Birthday cakes with the name written on them, and fast food with menu prices, at Tehsil Chowk, Kangra. Choose here and send your order on WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,300..800&family=Anek+Devanagari:wght@400;700&family=Kalam:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,300..800&family=Anek+Devanagari:wght@400;700&family=Kalam:wght@700&display=swap"></noscript>
+<link rel="stylesheet" href="order.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Bakery","name":"Sharma Bakers","foundingDate":"1948","telephone":"+919816450604","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"},"sameAs":["https://www.instagram.com/sharmabakers_kangra/","https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/"]},
+{"@type":"FastFoodRestaurant","name":"Sharma Fast Food","telephone":"+919816077752","openingHours":"Mo-Su 14:00-23:00","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"}}]}
+</script>
+<style>
+/* Cherry, warm white, one deep neutral, mustard as a small accent. Green appears once: the final WhatsApp button. */
+:root{
+  --ink:#231311;--grey:#6a5a54;--warm:#f6efe5;--line:#23131326;--cherry:#8c1129;--mustard:#e8a624;
+  --s:14px;--b:17px;--m:22px;--l:32px;--xl:clamp(43px,12.6vw,60px);
+  --pad:18px;--bar:60px;--lift:1px;
+  --o-ink:var(--ink);--o-line:#23131340;--o-pick:var(--ink);--o-go:#25d366;--o-goink:#07301a;--o-r:10px;--o-err:#b3121d;
+}
+*{box-sizing:border-box}
+html{color-scheme:only light;background:#fff;scroll-padding-top:calc(var(--bar) + env(safe-area-inset-top));-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 var(--b)/1.45 "Anek Latin",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,h3{font-weight:700;line-height:1.04;letter-spacing:-.018em}
+a{color:inherit}img{display:block}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+/* One type family in two files: the large Hindi file is fetched only when the page is in Hindi. */
+html[lang=hi]{--lift:2px}
+html[lang=hi] body{font-family:"Anek Latin","Anek Devanagari",system-ui,sans-serif}
+html[lang=hi] :is(h1,h2,h3){line-height:1.28;letter-spacing:0}
+
+.top{position:sticky;top:0;z-index:20;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(var(--pad) + env(safe-area-inset-right)) 0 calc(var(--pad) + env(safe-area-inset-left));display:flex;align-items:center;background:#fff;box-shadow:0 1px 0 var(--line)}
+.top.big{box-shadow:none}
+.brand{margin-right:auto;font-weight:700;line-height:1;text-decoration:none;min-height:44px;display:flex;align-items:center;width:62px;transition:opacity .2s}
+.big .brand:not(:focus-visible){opacity:0}
+html[lang=hi] .brand{line-height:1.25}
+.top nav,.lang{display:flex}
+.top nav a,.lang button{display:flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 8px;text-decoration:none;font-stretch:88%;font-weight:500;background:none;border:0;cursor:pointer}
+.lang [aria-pressed=true]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--lift) 18px 0;border-radius:var(--o-r);background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.top .btn{min-height:44px;padding:var(--lift) 14px 0;margin-left:6px}
+.btn:active,.o-go:active,.o-add:active{opacity:.75}
+
+/* first screen: a real cake, and the food */
+.hero{display:flex;flex-direction:column;min-height:540px;height:calc(100vh - var(--bar));max-height:820px}
+@supports(height:1svh){.hero{height:calc(100svh - var(--bar) - env(safe-area-inset-top))}}
+.title{padding:6px var(--pad) 16px}
+h1{font-size:var(--xl);white-space:nowrap}
+.title p{margin-top:5px}
+.doors{flex:1;display:grid;grid-template-rows:1.12fr 1fr;min-height:0}
+.door{position:relative;overflow:hidden;display:grid;grid-template-columns:45% 55%;text-decoration:none;min-height:0}
+.door.c{background:var(--cherry);color:#fff}.door.f{background:var(--warm)}
+.door:focus-visible{outline-offset:-6px;border-radius:0}.door.c:focus-visible{outline-color:#fff}
+.say{display:flex;flex-direction:column;align-items:flex-start;padding:22px 0 20px var(--pad);min-width:0}
+.door h2{font-size:var(--l)}
+.door p{margin-top:9px;line-height:1.3;padding-right:8px}
+.door .btn{margin-top:auto;padding-left:15px;padding-right:15px}
+.door.c .btn{background:#fff;color:var(--ink)}
+.say{position:relative;z-index:1}.see{position:relative;min-height:0}
+.door.c .see img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
+.door.f .see img{position:absolute;top:50%;left:-6%;width:132%;max-width:none;height:auto;transform:translateY(-54%)}
+.door [data-open]{font-weight:400;align-items:flex-start}
+[data-open]::before{margin-top:6px;background:#0000!important;box-shadow:inset 0 0 0 2px var(--ink)!important}[data-open].on::before{background:var(--mustard)!important;box-shadow:none!important}
+
+/* real cakes */
+.photos{padding:40px 0 34px}
+.photos h2,.story h2,.contact h2{font-size:var(--l)}
+.photos h2{padding:0 var(--pad) 18px}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad) 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:none;width:72vw;max-width:330px;scroll-snap-align:start}
+.reel figure:nth-child(2){order:1}
+.reel figure:nth-child(3){width:62vw;max-width:290px}
+.reel figure:last-child{display:none} /* the biscuits have their own place, beside 1948 */
+.reel img{width:100%;height:86vw;max-height:400px;object-fit:cover}
+.reel figure:nth-child(1) img{object-position:40% 100%}.reel figure:nth-child(2) img{object-position:50% 60%}.reel figure:nth-child(3) img{object-position:62% 72%}.reel figure:nth-child(4) img{object-position:50% 92%}
+.reel figcaption{padding-top:10px;line-height:1.3}
+.reel figcaption span{display:block;font-weight:600}
+.reel figcaption a,.acts a,.foot a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* order */
+.tabs{display:flex;gap:26px;padding:20px var(--pad) 16px}
+.tabs button{border:0;border-bottom:4px solid #0000;background:none;padding:0;min-height:48px;font-size:var(--l);font-weight:400;font-stretch:90%;line-height:1;color:var(--grey);cursor:pointer;letter-spacing:-.018em}
+html[lang=hi] .tabs button{letter-spacing:0;line-height:1.3}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:700;font-stretch:100%;border-color:var(--mustard)}
+
+.cake{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:0 var(--pad) 52px}
+.cake [data-order]{display:contents}
+.cake [data-order]>*{order:5;color:var(--ink)}
+.cake [data-order]>[data-f=want],.cake [data-order]>.o-design{order:1}.cake [data-order]>[data-f=writing]{order:3}.cake [data-order]>[data-f=flavour]{order:4}
+.stage{order:2;position:relative;background:var(--warm);margin:0 calc(var(--pad)*-1);height:266px;overflow:hidden}
+.stage [data-cake]{position:absolute;width:330px;left:50%;margin-left:-162px;top:-52px}
+.stage .slice{position:absolute;width:270px;height:270px;left:50%;margin-left:-135px;top:-8px}
+.stage .slice.side{width:150px;height:150px;left:auto;margin:0;right:-12px;top:126px}
+.stage.both [data-cake]{margin-left:-196px}
+.cake [data-order]>[data-f=writing]{margin:-25px calc(var(--pad)*-1) 0;padding:8px var(--pad) 18px;background:var(--warm)}
+.cake [data-f=writing] input{font-size:var(--m);font-weight:600;min-height:56px}
+.stage .illus{display:none}
+.illus{order:4;margin:-14px 0 0;font-size:var(--s);color:var(--grey);line-height:1.4}
+
+/* forms */
+.o-field>label,.o-field>legend{line-height:1.35;margin-bottom:7px;font-weight:600}
+.o-field input:not([type=radio]),.o-field select,.o-field textarea{font-size:var(--b);padding-top:12px;padding-bottom:10px}
+.o-picks{gap:8px}
+.o-picks span{min-height:52px;font-weight:500;text-align:center;padding:calc(6px + var(--lift)) 10px 6px;border-width:1.5px;border-color:var(--o-line)}
+.o-hint,.o-note{font-size:var(--s)}.o-hint{opacity:1;color:var(--grey)}.o-err{font-size:var(--b);font-weight:600}
+.o-size{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.o-size span{font-stretch:86%;line-height:1.15;height:100%;padding-left:5px;padding-right:5px}
+.o-egg{display:grid;grid-template-columns:1fr 1fr}.o-egg span{height:100%}
+.o-days,.o-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.o-days{grid-template-columns:3.2fr 4fr 5fr}
+.o-days span,.o-time span{padding-left:6px;padding-right:6px;height:100%}.o-date span{font-stretch:88%}
+.o-want{display:grid;grid-template-columns:4fr 6fr 4.6fr;gap:0;border:1.5px solid var(--o-line);border-radius:var(--o-r);padding:3px}
+.o-want span{min-height:44px;font-stretch:86%;padding:var(--lift) 6px 0;border:0;border-radius:7px;background:none}
+.o-flavour{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px}
+.o-flavour span{border:0!important;background:none!important;color:var(--ink)!important;padding:0;gap:8px;font-size:var(--s);font-stretch:78%;line-height:1.15}
+.o-flavour img{max-width:none;background:var(--warm);border-radius:var(--o-r);padding:0 0 3%}
+.o-flavour input:checked+span{font-weight:700}
+.o-flavour input:checked+span img{box-shadow:0 0 0 3px var(--ink)}
+.bad .o-flavour img{box-shadow:0 0 0 1.5px var(--o-err)}
+html[lang=hi] .o-flavour span{line-height:1.3}
+.o-design{background:var(--warm);padding:10px 12px 10px 10px!important;border-radius:var(--o-r)}.o-design small{font-size:var(--s);color:var(--grey)}.o-design b{font-weight:600}
+.o-two{gap:14px 10px}
+.bill .o-two{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.bill select{font-stretch:86%}
+.o-more{margin:-8px 0}.o-more summary{font-weight:600}
+.o-go{font-size:var(--m);min-height:60px;padding:0 18px}.o-go span{padding-top:var(--lift)}
+.o-alt>*{font-size:var(--b)}
+.o-step button{border:1.5px solid var(--o-line);font-weight:500}
+.o-step output{padding-top:2px;font-size:var(--b)}
+
+/* fast food */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:6px 4px 26px;background:var(--warm);gap:22px 0}
+.dish{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.dish img{width:min(100%,184px);height:auto;aspect-ratio:1;object-fit:contain;margin-bottom:-6px}
+.dish h3{font-size:var(--b);font-weight:600;line-height:1.2;letter-spacing:0}
+.dish p{margin:3px 0 10px;color:var(--grey)}
+.dish [data-step]{margin-top:auto;height:46px}
+.o-add{min-height:46px;min-width:126px;border:1.5px solid var(--ink);background:#fff;padding:var(--lift) 16px 0;font-weight:600}
+.dish .o-step{background:var(--ink);border-radius:var(--o-r);height:46px;min-width:126px;justify-content:space-between;color:#fff}
+.dish .o-step button{background:none;border:0;color:#fff}
+.small{font-size:var(--s);color:var(--grey);line-height:1.4}
+.card{padding:30px var(--pad) 8px}
+.card h2,.bill h2{font-size:var(--m)}
+.card>.small{margin-top:6px}
+.groups{display:flex;gap:8px;overflow-x:auto;margin:16px calc(var(--pad)*-1) 0;padding:3px var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.groups::-webkit-scrollbar{display:none}
+.groups button{flex:none;min-height:44px;padding:var(--lift) 14px 0;border:1.5px solid var(--o-line);border-radius:var(--o-r);background:#fff;font-weight:500;cursor:pointer}
+.groups [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.list ul{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 10px;min-height:56px;border-bottom:1px solid var(--line)}
+.m-name{line-height:1.25;padding:6px 0}
+.m-price{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
+.m-price.ask{font-weight:400;font-size:var(--s);color:var(--grey);max-width:74px}html[lang=hi] .m-price.ask{max-width:94px;line-height:1.3}
+.list .o-add{min-width:62px;min-height:44px;border:4px solid #0000;border-width:4px 0;background:var(--warm) padding-box;padding:var(--lift) 12px 0;border-radius:14px}
+.list .o-step button{border:0;background:none}.list .o-step output{min-width:22px}
+.bill{padding:36px var(--pad) 52px}
+.bill h2{margin-bottom:12px}
+.bill .none{color:var(--grey);margin:-4px 0 14px}
+.bill .o-dishes li{border:0;padding:6px 0}.bill .o-dishes li:not(.picked){display:none}
+.bill .o-plain :is([data-item=momos],[data-item=pasta],[data-item=bread],[data-item=burger],[data-item=fries],[data-item=shake]){display:none!important} /* already listed above with their pictures */
+.bill .o-plain li{grid-template-columns:minmax(0,1fr) auto}
+.bill .o-full h3,.bill .o-full summary{display:none}.bill .o-full details{border:0}.bill .o-full{margin:-20px 0 0}
+.bill .o-dishes b{font-weight:600}
+.bill [data-order]{gap:20px}
+.bill [data-order]>.o-err:empty,.bill .o-hint:empty{display:none}
+.bill.empty :is(.o-dishes,.o-full){display:none}
+.bill .o-open{font-weight:400}
+.o-total{border-top:1px solid var(--line);padding-top:14px;font-size:var(--m)}.o-total b{font-weight:700;display:block}.o-total small{font-size:var(--s);color:var(--grey)}
+
+/* 1948 and contact */
+.story{background:var(--ink);color:#fff}
+.story img{width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;object-position:50% 88%}
+.story div{padding:30px var(--pad) 42px}
+.story p{margin-top:12px;max-width:30em}
+.contact{padding:44px 0 0}
+.contact>h2{padding:0 var(--pad) 8px}
+.shops{display:grid;padding:0 var(--pad) 26px}
+.shop{padding:20px 0 14px;border-bottom:1px solid var(--line)}.shop+.shop{border:0}
+.shop h3{font-size:var(--m)}
+.num{display:inline-flex;align-items:center;min-height:52px;margin-top:2px;font-size:var(--l);line-height:1;text-decoration:none;font-variant-numeric:tabular-nums;color:var(--cherry)}
+.acts{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:4px}
+.place{background:var(--warm);display:grid}
+.where{padding:34px var(--pad) 26px}
+.where h3{font-size:var(--l)}
+.where address{font-style:normal;margin:10px 0 18px}
+.where .btn{margin:0 0 6px}
+[data-map]{min-height:240px;overflow:hidden}
+[data-map] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 4%}
+.foot{padding:20px var(--pad) calc(28px + env(safe-area-inset-bottom));font-size:var(--s);display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
+.foot p{margin-right:auto}
+
+/* bottom bar, phones */
+.dock{position:fixed;z-index:15;left:0;right:0;bottom:0;padding:9px var(--pad) calc(9px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 var(--line);transform:translate3d(0,110%,0);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.dock.up{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.dock .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dock .full{display:none;width:100%;min-height:52px;justify-content:flex-start;gap:12px}
+.dock .full [data-t]{margin-left:auto}
+.dock [data-bartext]{font-weight:400}.dock [data-total] small{display:none}.dock [data-total] b{font-weight:700}
+.dock.has .two{display:none}.dock.has .full{display:flex}
+@media(max-width:759px){.foot{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.list section:not(.on){display:none}.list h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:374px){.top nav a,.lang button{padding-left:5px;padding-right:5px}.top .btn{padding-left:11px;padding-right:11px}.door .btn{padding-left:12px;padding-right:12px}.door p{font-stretch:84%}.dock .full{gap:9px;padding-left:14px;padding-right:14px}:root{--l:29px}}
+
+@media(min-width:760px){
+  :root{--pad:32px;--bar:72px;--xl:clamp(60px,6.6vw,104px);--l:clamp(34px,3.1vw,48px)}
+  .dock{display:none}
+  .brand{width:auto}.top nav a{padding:0 14px}.lang [aria-pressed=true]{display:flex;font-weight:700}
+  .top .btn{margin-left:14px;padding:var(--lift) 22px 0}
+  .hero{height:auto;min-height:0;max-height:none}
+  .title{display:flex;align-items:flex-end;justify-content:space-between;padding:0 var(--pad) 24px;gap:32px}
+  .title p{font-size:var(--m);line-height:1.25;margin:0 0 .35em;text-align:right}
+  .doors{grid-template-rows:none;grid-template-columns:1fr 1fr;height:640px;flex:none}
+  .door{grid-template-columns:none;grid-template-rows:auto minmax(0,1fr)}
+  .say{padding:28px var(--pad) 26px}.door .btn{margin-top:18px}
+  .door.c .see img{object-position:50% 72%}
+  .door.f .see img{top:auto;bottom:-6%;left:50%;width:min(100%,560px);transform:translateX(-50%)}
+  .photos{padding:72px 0 40px}.photos h2{padding-bottom:26px}
+  .reel{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:470px 400px;gap:26px 20px;padding:0 var(--pad);overflow:visible}
+  .reel figure,.reel figure:nth-child(3){width:auto;max-width:none;display:flex;flex-direction:column;min-height:0;order:0}
+  .reel figure:last-child{display:none}
+  .reel img{flex:1;min-height:0;height:auto;max-height:none}
+  .reel figure:nth-child(1){grid-area:1/1}.reel figure:nth-child(3){grid-area:1/2}.reel figure:nth-child(2){grid-area:2/1}.reel figure:nth-child(4){grid-area:2/2}
+  .reel figcaption{display:flex;align-items:center;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;padding-top:4px}
+  .tabs{padding:36px var(--pad) 22px;gap:34px}
+  .stage{height:430px}.stage [data-cake]{width:520px;margin-left:-256px;top:-74px}
+  .stage .slice{width:420px;height:420px;margin-left:-210px;top:0}.stage .slice.side{width:240px;height:240px;right:9%;top:190px}.stage.both [data-cake]{margin-left:-330px}
+  .cake [data-order]>*,.cake>.illus{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
+  .cake [data-order]>[data-f=writing]{width:auto;max-width:none;padding:8px max(var(--pad),calc((100vw - 620px)/2)) 24px}
+  .o-flavour span{font-size:16px;font-stretch:90%}
+  .menu{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 12px 36px;gap:30px 0}
+  .dish img{width:min(100%,270px)}.dish h3{font-size:19px}
+  .groups{display:none}.card{padding-top:48px}.card h2{font-size:var(--l)}
+  .list{columns:2;column-gap:48px;margin-top:10px}
+  .list section{break-inside:avoid;padding-top:24px}.list h3{font-size:var(--m);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  .list li{min-height:52px}
+  .m-price.ask{max-width:none;font-stretch:88%}
+  .bill{max-width:684px;margin:0 auto;width:100%}
+  .story{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .story img{height:480px;aspect-ratio:auto;object-position:50% 90%}
+  .story div{padding:48px var(--pad)}
+  .contact{padding-top:72px}.contact>h2{padding-bottom:22px}
+  .shops{grid-template-columns:1fr 1fr;gap:0 var(--pad);padding-bottom:56px}
+  .shop,.shop+.shop{border:0;border-top:2px solid var(--ink);padding:18px 0 0}
+  .place{grid-template-columns:1fr 1fr}.where{padding:52px var(--pad)}[data-map]{min-height:340px}
+  .foot{padding:24px var(--pad)}
+}
+@media(min-width:760px) and (max-width:1079px){.doors{height:540px}.door.f .see img{width:116%;bottom:-3%}.reel figcaption{flex-direction:column;align-items:flex-start;gap:0;padding-top:10px}}
+@media(min-width:900px){.title p{white-space:nowrap}}
+@media(min-width:1080px){
+  :root{--pad:48px}
+  .doors{grid-template-columns:1.45fr 1fr;height:calc(100vh - var(--bar) - 150px);min-height:520px;max-height:760px}
+  .door.c{grid-template-rows:none;grid-template-columns:38% 62%}
+  .door.c .see img{object-position:50% 66%}
+  .say{padding-top:36px}
+  .reel{grid-template-columns:1.3fr 1.05fr .9fr;grid-template-rows:380px 380px}
+  .reel figure:nth-child(1){grid-area:1/1/3/2}.reel figure:nth-child(3){grid-area:1/2/3/3}.reel figure:nth-child(2){grid-area:1/3}.reel figure:nth-child(4){grid-area:2/3}
+  .reel figure:nth-child(1) img{object-position:40% 80%}.reel figure:nth-child(2) img{object-position:50% 52%}.reel figure:nth-child(4) img{object-position:50% 78%}
+  .cake{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0;padding:0}
+  .cake [data-order]{display:grid;gap:26px;padding:0 var(--pad) 64px;max-width:676px;width:100%;margin:0 auto}
+  .cake [data-order]>*{order:0!important}
+  .cake [data-order]>[data-f=writing]{margin:0;padding:0;background:none}
+  .stage{order:0;margin:0;position:sticky;top:var(--bar);height:calc(100vh - var(--bar));max-height:820px;align-self:start}
+  @supports(height:1svh){.doors{height:calc(100svh - var(--bar) - 150px)}.stage{height:calc(100svh - var(--bar))}}
+  .stage [data-cake]{width:min(100%,82vh,800px);left:50%;top:45%;margin:0;transform:translate(-49%,-52%)}
+  .stage .slice{width:min(80%,60vh);height:auto;aspect-ratio:1;left:50%;top:46%;margin:0;transform:translate(-50%,-50%)}
+  .stage .slice.side{width:34%;height:auto;left:auto;right:0;top:auto;bottom:7%;transform:none}
+  .stage.both [data-cake]{margin-left:-8%}
+  .cake>.illus{display:none}
+  .stage .illus{display:block;position:absolute;left:var(--pad);bottom:22px;margin:0}
+  .o-flavour span{font-size:16px;font-stretch:100%}
+  .foodflow{display:grid;grid-template-columns:minmax(0,1fr) 420px;align-items:start}
+  .bill{margin:0;padding:0 36px 32px;position:sticky;top:calc(var(--bar) + 12px);max-height:calc(100vh - var(--bar) - 12px);overflow-y:auto}
+  .place{grid-template-columns:1fr 1.25fr}
+}
+</style>
+</head>
+<body>
+<header class="top big">
+  <a class="brand" href="#top" data-hi="शर्मा बेकर्स">Sharma Bakers</a>
+  <nav aria-label="Page" data-hi-label="पेज">
+    <a href="#menu" data-hi="मेन्यू">Menu</a>
+    <a href="#contact" data-hi="संपर्क">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language" data-hi-label="भाषा">
+    <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+  </div>
+  <a class="btn" href="#order-cake" data-now data-hi="ऑर्डर">Order</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="title">
+      <h1 data-hi="शर्मा बेकर्स">Sharma Bakers</h1>
+      <p data-hi="तहसील चौक, कांगड़ा। 1948 से।">Tehsil Chowk, Kangra. Since 1948.</p>
+    </div>
+    <div class="doors">
+      <a class="door c" href="#order-cake">
+        <div class="say">
+          <h2 data-hi="बर्थडे केक">Birthday cake</h2>
+          <p data-hi="नाम लिखा हुआ">With the name on it</p>
+          <span class="btn" data-hi="केक ऑर्डर करें">Order a cake</span>
+        </div>
+        <div class="see"><img src="img/real/nutella.webp" srcset="img/real/nutella-s.webp 400w, img/real/nutella.webp 1170w" sizes="(min-width:1080px) 37vw, (min-width:760px) 50vw, 55vw" width="1170" height="1389" fetchpriority="high" alt="Nutella cake with chocolates, biscuits and a Happy Birthday sign, made at Sharma Bakers" data-hi-alt="शर्मा बेकर्स का बनाया नुटेला केक, ऊपर चॉकलेट, बिस्कुट और हैप्पी बर्थडे लिखा है"></div>
+      </a>
+      <a class="door f" href="#order-food">
+        <div class="say">
+          <h2 data-hi="फ़ास्ट फ़ूड">Fast food</h2>
+          <p data-open></p>
+          <span class="btn" data-hi="फ़ास्ट फ़ूड ऑर्डर करें">Order fast food</span>
+        </div>
+        <div class="see"><img src="img/momos.webp" width="700" height="700" alt=""></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="photos" data-photos hidden>
+    <h2 data-hi="हमारे बनाए केक">Cakes we’ve made</h2>
+    <div class="reel" data-photolist></div>
+  </section>
+
+  <section id="order" aria-label="Order" data-hi-label="ऑर्डर">
+    <div class="tabs" role="tablist" aria-label="Order" data-hi-label="ऑर्डर">
+      <button type="button" role="tab" id="t-cake" aria-controls="p-cake" data-tab="cake" data-hi="केक">Cake</button>
+      <button type="button" role="tab" id="t-food" aria-controls="p-food" data-tab="food" data-hi="फ़ास्ट फ़ूड">Fast food</button>
+    </div>
+
+    <div class="cake" data-panel="cake" role="tabpanel" id="p-cake" aria-labelledby="t-cake">
+      <div class="stage">
+        <div data-cake="live"></div>
+        <img class="slice" src="img/pastry.webp" width="700" height="700" alt="" loading="lazy" hidden>
+        <p class="illus" data-t="illus"></p>
+      </div>
+      <div data-order="bakery"></div>
+      <p class="illus" data-t="illus"></p>
+    </div>
+
+    <div class="foodflow" data-panel="food" hidden role="tabpanel" id="p-food" aria-labelledby="t-food">
+      <div>
+        <ul class="menu" id="menu">
+          <li class="dish"><img src="img/momos.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="इंडियन मैजिक मसाला मोमो">Indian Magic Masala Momo</h3><p data-price="momos"></p><div data-step="momos"></div></li>
+          <li class="dish"><img src="img/pasta.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="चीज़ व्हाइट सॉस पास्ता">Cheese White Sauce Pasta</h3><p data-price="pasta"></p><div data-step="pasta"></div></li>
+          <li class="dish"><img src="img/bread.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="चीज़ी गार्लिक ब्रेड">Cheesy Garlic Bread</h3><p data-price="bread"></p><div data-step="bread"></div></li>
+          <li class="dish"><img src="img/burger.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="बर्गर">Burger</h3><p data-price="burger"></p><div data-step="burger"></div></li>
+          <li class="dish"><img src="img/fries.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="फ्रेंच फ्राइज़ मसाला">French Fries Masala</h3><p data-price="fries"></p><div data-step="fries"></div></li>
+          <li class="dish"><img src="img/shake.webp" width="700" height="700" alt="" loading="lazy"><h3 data-hi="चॉकलेट शेक">Chocolate Shake</h3><p data-price="shake"></p><div data-step="shake"></div></li>
+        </ul>
+        <div class="card">
+          <h2 data-hi="पूरा मेन्यू">Full menu</h2>
+          <p class="small" data-hi="दाम हमारे मेन्यू से हैं। जहाँ दाम नहीं लिखा, वहाँ WhatsApp पर बताएँगे।">Prices from our menu. Where none is shown, we tell you on WhatsApp.</p>
+          <p class="small" data-t="illusFood"></p>
+          <div class="groups" role="group" aria-label="Menu groups" data-hi-label="मेन्यू के हिस्से"></div>
+          <div class="list" data-fullmenu></div>
+        </div>
+      </div>
+      <div class="bill" id="bill">
+        <h2 data-t="yours"></h2>
+        <p class="none" data-hi="अभी कुछ नहीं चुना।">Nothing chosen yet.</p>
+        <div data-order="food"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <img src="img/real/cookies.webp" srcset="img/real/cookies-s.webp 400w, img/real/cookies.webp 1170w" sizes="(min-width:760px) 50vw, 100vw" width="1170" height="1494" loading="lazy" alt="Shelves and jars of biscuits at the Sharma Bakers counter" data-hi-alt="शर्मा बेकर्स के काउंटर पर बिस्कुट की शेल्फ़ और डिब्बे">
+    <div>
+      <h2 data-hi="1948 से कांगड़ा की अपनी बेकरी">In Kangra since 1948</h2>
+      <p data-hi="शर्मा बेकर्स 1948 से कांगड़ा में है। शर्मा फ़ास्ट फ़ूड भी इसी परिवार का है। दोनों तहसील चौक पर हैं।">Sharma Bakers has been baking for Kangra since 1948. Sharma Fast Food is run by the same family. You’ll find both at Tehsil Chowk.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 data-hi="संपर्क">Contact</h2>
+    <div class="shops">
+      <div class="shop">
+        <h3 data-hi="शर्मा बेकर्स">Sharma Bakers</h3>
+        <a class="num" href="tel:+919816450604">98164 50604</a>
+        <p data-hi="आज का समय जानने के लिए कॉल करें।">Call for today’s timings.</p>
+        <div class="acts"><a href="tel:+919816450604" data-hi="कॉल करें" aria-label="Call Sharma Bakers" data-hi-label="शर्मा बेकर्स को कॉल करें">Call</a><a href="https://wa.me/919816450604" target="_blank" rel="noopener" aria-label="WhatsApp Sharma Bakers" data-hi-label="शर्मा बेकर्स, WhatsApp">WhatsApp</a></div>
+      </div>
+      <div class="shop">
+        <h3 data-hi="शर्मा फ़ास्ट फ़ूड">Sharma Fast Food</h3>
+        <a class="num" href="tel:+919816077752">98160 77752</a>
+        <p data-hi="रोज़ दोपहर 2 से रात 11 बजे तक।">Every day, 2 pm to 11 pm.</p>
+        <div class="acts"><a href="tel:+919816077752" data-hi="कॉल करें" aria-label="Call Sharma Fast Food" data-hi-label="शर्मा फ़ास्ट फ़ूड को कॉल करें">Call</a><a href="https://wa.me/919816077752" target="_blank" rel="noopener" aria-label="WhatsApp Sharma Fast Food" data-hi-label="शर्मा फ़ास्ट फ़ूड, WhatsApp">WhatsApp</a><a data-href="map" href="#contact" target="_blank" rel="noopener" data-hi="Google पर फ़ास्ट फ़ूड की रेटिंग 4.2 (339 रिव्यू)">Fast food rated 4.2 on Google (339 reviews)</a></div>
+      </div>
+    </div>
+    <div class="place">
+      <div class="where">
+        <h3 data-hi="तहसील चौक, कांगड़ा">Tehsil Chowk, Kangra</h3>
+        <address data-hi="हिमाचल प्रदेश 176001">Himachal Pradesh 176001</address>
+        <a class="btn" data-href="route" href="#contact" target="_blank" rel="noopener" data-hi="रास्ता देखें">Directions</a>
+        <div class="acts"><a href="https://www.instagram.com/sharmabakers_kangra/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/" target="_blank" rel="noopener">Facebook</a></div>
+      </div>
+      <div data-map style="position:relative"><img src="img/real/roses.webp" width="1170" height="1427" loading="lazy" alt="Neon sign inside the shop: I love Sharma Bakers" data-hi-alt="दुकान के अंदर लगा शर्मा बेकर्स का नियॉन बोर्ड"></div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <p data-hi="शर्मा बेकर्स और शर्मा फ़ास्ट फ़ूड, कांगड़ा">Sharma Bakers and Sharma Fast Food, Kangra</p>
+  <a href="#top" data-hi="ऊपर जाएँ">Back to top</a>
+</footer>
+
+<div class="dock" data-bar>
+  <div class="two"><a class="btn" href="#order-cake" data-hi="केक">Cake</a><a class="btn" href="#order-food" data-hi="फ़ास्ट फ़ूड">Fast food</a></div>
+  <a class="btn full" href="#order-food" data-now><span data-bartext aria-live="polite"></span><span data-total></span><span data-t="see"></span></a>
+</div>
+
+<script src="shop.js"></script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const stage = $('.stage'), live = $('.stage [data-cake]'), slice = $('.slice'), dock = $('.dock'), bill = $('#bill'), food = $('[data-order="food"]'), groups = $('.groups');
+  const isFood = () => !$('[data-panel="food"]').hidden, has = () => Object.keys(Shop.state.qty).length > 0, seen = {};
+  $$('[data-href]').forEach(a => a.href = SHOP[a.dataset.href]);
+
+  // The order list shows only what was chosen, so its menu groups stay open and the rows not chosen are hidden in CSS.
+  const open = () => $$('.o-full details', food).forEach(d => d.open = true);
+  new MutationObserver(open).observe(food, { childList: true });
+
+  // Phones show one menu group at a time.
+  let group = 1, lang = '';
+  function show() { $$('button', groups).forEach((b, i) => b.setAttribute('aria-pressed', i === group)); $$('.list section').forEach((s, i) => s.classList.toggle('on', i === group)) }
+  function names(S) {
+    if (lang === S.lang) return; lang = S.lang; groups.replaceChildren(...MENU.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c[lang === 'hi' ? 1 : 0]; b.onclick = () => { group = i; show(); groups.scrollTo({ left: b.offsetLeft - groups.offsetLeft - 60, behavior: Shop.calm ? 'auto' : 'smooth' }) }; return b })); show();
+    const priced = new Set(ITEMS.filter(d => d[3]).map(d => d[0])); $$('.list li').forEach(li => $('.m-price', li).classList.toggle('ask', !priced.has($('[data-step]', li).dataset.step)));
+  }
+
+  // Bottom bar: hidden while the doors or a form are in view. While choosing dishes it leads to the order list.
+  function place() { const typing = document.activeElement?.matches?.('input:not([type=radio]),textarea,select'); dock.classList.toggle('up', !typing && !seen.hero && !seen.bill && (seen.order ? isFood() && has() : seen.ready === true)) }
+  Shop.on(S => { open(); names(S); $('.none').hidden = has(); bill.classList.toggle('empty', !has()); $$('[data-now]').forEach(b => b.href = has() ? '#bill' : b.matches('.full') ? '#order-food' : '#order-cake'); slice.hidden = S.want === 'cake'; live.hidden = S.want === 'pastry'; slice.classList.toggle('side', S.want === 'both'); stage.classList.toggle('both', S.want === 'both'); place() });
+  const watch = (el, k, m) => new IntersectionObserver(e => { seen[k] = e[e.length - 1].isIntersecting; seen.ready = true; place() }, { rootMargin: m }).observe(el);
+  new IntersectionObserver(e => $('.top').classList.toggle('big', e[e.length - 1].isIntersecting), { rootMargin: '-70px 0px 0px 0px' }).observe($('h1'));
+  watch($('.doors'), 'hero', '-35% 0px 0px 0px'); watch($('#order'), 'order', '0px'); watch(bill, 'bill', '0px 0px -30% 0px');
+  document.addEventListener('focusin', place); document.addEventListener('focusout', () => setTimeout(place, 60));
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-now]'); if (a && has()) { e.preventDefault(); Shop.tab('food'); bill.scrollIntoView({ behavior: Shop.calm ? 'auto' : 'smooth', block: 'start' }) }
+    const l = e.target.closest('[data-lang]'); if (l && !l.offsetParent) $$('[data-lang]').find(b => b.offsetParent)?.focus({ preventScroll: true });
+  });
+  // #menu opens the fast food side, then goes to the dishes.
+  function menu(e) { if (location.hash !== '#menu') return; Shop.tab('food'); requestAnimationFrame(() => $('#menu').scrollIntoView({ behavior: Shop.calm || !e ? 'auto' : 'smooth', block: 'start' })) }
+  addEventListener('hashchange', menu); document.addEventListener('click', e => { if (e.target.closest('a[href="#menu"]') && location.hash === '#menu') { e.preventDefault(); menu(e) } }); menu();
+
+  // The fonts arrive after the page: redraw the name on the cake once its lettering is ready.
+  const fonts = $('#fonts'), letter = () => document.fonts?.load('700 100px Kalam', 'Aमाँ').then(() => Shop.pipe($('canvas', live), Shop.state.writing, Shop.flav()[3]), () => { });
+  if (fonts.media === 'all') letter(); else fonts.addEventListener('load', letter);
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.matches?.('.o-field input:not([type=date])')) e.target.blur() });   // Done closes the keyboard
+}
+</script>
+</body>
+</html>

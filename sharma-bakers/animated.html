@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sharma Bakers, Tehsil Chowk, Kangra</title>
+<meta name="claude:search" content="Website for Sharma Bakers and Sharma Fast Food at Tehsil Chowk, Kangra. See real cakes the shop has made, choose a flavour, write the name on it and order on WhatsApp. It also has the full fast food menu with prices, phone numbers, hours and directions, in English and Hindi.">
+<meta name="description" content="Order cakes with the name written on them from Sharma Bakers, and momos, pasta, burgers and fries from Sharma Fast Food. Tehsil Chowk, Kangra, Himachal Pradesh.">
+<meta name="theme-color" content="#f7c6cd">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Bakery","name":"Sharma Bakers","telephone":"+919816450604","foundingDate":"1948","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"},"sameAs":["https://www.instagram.com/sharmabakers_kangra/","https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/"]},
+{"@type":"FastFoodRestaurant","name":"Sharma Fast Food","telephone":"+919816077752","openingHours":"Mo-Su 14:00-23:00","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"}}]}
+</script>
+<script>
+{ // Light version: the finished cake as a still for reduced motion, data saving and slow connections
+  const c = navigator.connection || {};
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || c.saveData || /2g|3g/.test(c.effectiveType || '')) document.documentElement.classList.add('still');
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Fraunces:opsz,wght,SOFT@144,650,100&family=Kalam:wght@700&family=Mukta:wght@400;700&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Fraunces:opsz,wght,SOFT@144,650,100&family=Kalam:wght@700&family=Mukta:wght@400;700&display=swap"></noscript>
+<link rel="stylesheet" href="order.css">
+<style>
+:root{
+  color-scheme:light;
+  --pink:#f7c6cd;--deep:#f2aab6;--cherry:#9c1230;--choc:#35110c;--white:#fff;
+  --o-ink:#35110c;--o-bg:#fff;--o-line:#35110c52;--o-pick:#35110c;--o-pickink:#fff;--o-go:#0b7a43;--o-goink:#fff;--o-err:#b0102a;--o-r:14px;
+  --show:Fraunces,"Baloo 2",Georgia,serif;
+  --big:clamp(34px,4.6vw,60px);--mid:clamp(21px,2vw,26px);--body:17px;--small:15px;
+  --head:64px;--pad:max(16px,calc((100vw - 1240px)/2));--full:100vh;
+}
+@supports(height:1svh){:root{--full:100svh}}
+*{box-sizing:border-box}
+html{background:var(--pink);scroll-padding-top:var(--head);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--pink);color:var(--choc);font:400 var(--body)/1.5 Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--show);font-weight:650;line-height:1.04;letter-spacing:-.015em}
+h2{font-size:var(--big)}
+h3{font-size:var(--mid);line-height:1.15;letter-spacing:-.005em}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3,:lang(hi) .steps,:lang(hi) .brand{letter-spacing:0;line-height:1.28}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--choc);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 26px;border:0;border-radius:27px;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;white-space:nowrap;background:var(--cherry);color:#fff;transition:background-color .2s,transform .2s cubic-bezier(.2,.8,.3,1)}
+.btn.alt{background:#fff;color:var(--choc)}
+.btn:active{transform:scale(.97)}
+.textlink{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:1px}
+@media(hover:hover){.btn:hover{background:#7f0c25}.btn.alt:hover{background:#fff0f2}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;height:var(--head);background:var(--pink);display:flex;align-items:center;gap:6px;padding:0 var(--pad)}
+.brand{margin-right:auto;font:650 19px/1 var(--show);letter-spacing:-.01em;text-decoration:none;display:flex;flex-direction:column;justify-content:center;min-height:48px;color:var(--cherry)}
+.top nav{display:flex}
+.top nav a,.lang button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 7px;font-weight:700;font-size:var(--small);text-decoration:none;background:none;border:0;white-space:nowrap}
+.top nav a.wide{display:none}
+.lang [aria-pressed=true]{display:none}
+.top .btn{min-height:44px;padding:4px 16px;font-size:16px;border-radius:22px}
+.pip{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--cherry);font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
+@media(hover:hover){.top nav a:hover,.lang button:hover{text-decoration:underline}}
+
+/* the cake: whole at first, opens a little as you scroll, closes again */
+.make{position:relative;height:calc(var(--full) - var(--head) + var(--run));--run:calc(var(--full)*.95);--stage:min(max(190px,calc(var(--full) - var(--head) - 322px)),calc(var(--full)*.58),102vw)}
+.scene{position:sticky;top:var(--head);height:calc(var(--full) - var(--head));overflow:hidden;padding:0 var(--pad);isolation:isolate}
+.anchor{position:absolute;top:calc(var(--run)*.97);width:1px;height:1px}
+.stage{position:relative;height:var(--stage);--c:calc(var(--stage)*1.12);pointer-events:none}
+.stage::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:calc(50% + var(--c)*.05);height:200vh;background:linear-gradient(rgba(242,170,182,0),#f2aab6 26px,#f9d3d9 calc(var(--c)*.62))}
+.cake{position:absolute;isolation:isolate;top:calc(50% - var(--c)*.49);left:calc(50% - var(--c)/2);width:var(--c);height:var(--c)}
+.cake>*{position:absolute;inset:0;width:100%;height:100%}
+.cake .film{opacity:0}
+.cake .done{opacity:1}
+.cake .first{transition:none}
+.cake .done.unready{visibility:hidden}
+.cake.open .film{opacity:1}
+.cake.open .done{opacity:0}
+@supports(mix-blend-mode:plus-lighter){.cake .film,.cake .done{transition:opacity .2s linear}.cake .done{mix-blend-mode:plus-lighter}}
+.panels{position:relative;z-index:1;display:grid;height:calc(100% - var(--stage));min-height:0}
+.panel{grid-area:1/1;align-self:center;min-width:0;opacity:0;visibility:hidden;transition:opacity .16s linear,visibility 0s .16s}
+.panel.on{opacity:1;visibility:visible;transition:opacity .24s linear .15s,visibility 0s .15s}
+.hello h1{font-size:clamp(46px,13.6vw,92px);color:var(--cherry);white-space:nowrap}
+html:lang(hi) .hello h1{font-size:clamp(50px,16vw,104px);line-height:1.12}
+.hello p{margin-top:6px;font-size:18px;max-width:26em}
+.hello p+p{margin-top:0}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;max-width:520px}
+.ctas .btn{padding:8px 6px;font-size:17px;white-space:normal}
+.hello .textlink{margin-top:4px}
+.line{font:650 clamp(38px,10.4vw,72px)/1.06 var(--show);letter-spacing:-.02em;color:var(--cherry)}
+html:lang(hi) .line{line-height:1.28;letter-spacing:0}
+.yours h2{font-size:clamp(28px,4.2vw,54px)}
+.yours>*+*{margin-top:10px}
+.flavours{display:flex;justify-content:space-between;margin-left:-10px;margin-right:-10px;max-width:600px}
+.flavours button{flex:0 1 auto;min-width:0;padding:0 3px 2px;border:0;background:none;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px}
+.flavours img{width:58px;height:58px;object-fit:contain;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.flavours span{padding:3px 0;border-bottom:3px solid transparent}
+.flavours [aria-pressed=true] span{font-weight:700;border-color:var(--cherry)}
+.flavours [aria-pressed=true] img{transform:translateY(-3px) scale(1.1)}
+.name{display:grid;gap:5px 10px;max-width:520px}
+.name label{font-weight:700;font-size:16px;line-height:1.3}
+.name input{width:100%;min-width:0;height:50px;padding:6px 18px;border:1.5px solid var(--o-line);border-radius:27px;background:#fff;color:var(--choc);font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}
+.name input::placeholder{color:var(--choc);opacity:.62}
+.name .btn{margin-top:5px;padding:6px 18px;min-height:52px}
+.wait>*{opacity:0}
+.ghost{position:absolute;inset:auto;mix-blend-mode:plus-lighter;pointer-events:none}
+.ghost>*{position:absolute;inset:0;width:100%;height:100%}
+@media(min-width:700px){
+  :root{--pad:max(28px,calc((100vw - 1240px)/2))}
+  .top{gap:12px}.top nav a.wide{display:inline-flex}.top nav a,.lang button{font-size:17px;padding:0 12px}.brand{flex-direction:row;align-items:center;justify-content:flex-start;gap:.26em;font-size:23px}.top .btn{padding:4px 24px;font-size:17px}
+  .hello p{font-size:21px}.ctas .btn{font-size:18px}
+  .flavours button{font-size:16px}.flavours img{width:clamp(58px,8.4vw,92px);height:auto;aspect-ratio:1}
+  .yours>*+*{margin-top:16px}
+}
+@media(min-width:700px) and (min-aspect-ratio:1/1){
+  .make{--stage:calc(var(--full) - var(--head))}
+  .scene{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+  .stage{grid-column:2;grid-row:1;--c:min(calc(var(--stage)*1.04),60vw)}
+  .cake{left:calc(52% - var(--c)/2)}
+  .panels{grid-column:1;grid-row:1;height:auto}
+  .hello{padding-bottom:4vh}
+  .hello h1,html:lang(hi) .hello h1{font-size:clamp(60px,9.4vw,136px);line-height:.92;letter-spacing:-.03em}
+  html:lang(hi) .hello h1{line-height:1.1;letter-spacing:0}
+  .hello h1 span{display:block}
+  .hello p{margin-top:22px}.ctas{margin-top:26px;max-width:460px}.hello .textlink{margin-top:12px}
+  .line{font-size:clamp(48px,6.2vw,92px);max-width:6em}
+  .yours>*+*{margin-top:24px}
+  .flavours{max-width:560px}.flavours button{font-size:clamp(14px,1.2vw,17px);flex:1 1 0}.flavours img{width:clamp(48px,7vw,98px)}
+  .name .btn{justify-self:start;padding:8px 28px}
+}
+/* without the scroll scene: reduced motion, data saving, slow connections, very short screens */
+.flat .make{height:auto}
+.flat .scene{position:relative;top:0;height:auto;padding-bottom:36px}
+.flat .panels{display:block;height:auto}
+.flat .panel{opacity:1;visibility:visible;transition:none}
+.flat .line{display:none}
+.flat .hello{padding:12px 0 44px}
+.flat .anchor{position:static;display:block;scroll-margin-top:12px}
+@media(min-width:700px) and (min-aspect-ratio:1/1){
+  .flat .scene{overflow:visible}.flat .stage{position:sticky;top:var(--head);align-self:start}
+  .flat .stage::before{display:none}
+  .flat .hello,.flat .yours{min-height:calc(var(--full) - var(--head));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8px 0}
+  .flat .flavours{align-self:stretch}.flat .ctas,.flat .name{width:100%}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.hello h1,html:lang(hi) .hello h1{font-size:54px}.hello p{margin-top:8px;font-size:17px}.ctas{margin-top:14px}.hello .textlink{margin-top:4px}.yours>*+*{margin-top:8px}.yours h2{font-size:26px}}
+
+/* photographs of real cakes */
+[data-photos]{background:#fff;padding:52px 0 56px;display:grid;gap:22px}
+.shots{padding:0 var(--pad)}.shots p{margin-top:8px;font-size:19px;max-width:24em}
+[data-photolist]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px;padding:0 var(--pad)}
+[data-photolist] figure{margin:0;min-width:0}
+[data-photolist] figure:last-child{display:none}
+.crop{position:relative;overflow:hidden;border-radius:18px;aspect-ratio:4/5;background:#e9dcd6}
+.crop img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover}
+figcaption{display:grid;justify-items:start;padding-top:10px}
+figcaption span{font:650 var(--mid)/1.2 var(--show)}
+html:lang(hi) figcaption span{line-height:1.35}
+figcaption a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--cherry);line-height:1.25}
+figure:nth-child(1){grid-column:1/-1}
+figure:nth-child(1) .crop{margin:0 calc(var(--pad)*-1);border-radius:0;aspect-ratio:1170/1562}
+figure:nth-child(1) .crop img{top:0;height:100%}
+figure:nth-child(2) .crop,figure:nth-child(3) .crop{aspect-ratio:3/4}
+figure:nth-child(2) img{object-position:52% 50%}
+figure:nth-child(3) img{object-position:50% 70%}
+figure:nth-child(4){grid-column:1/-1}
+figure:nth-child(4) .crop{aspect-ratio:1/1.06}
+figure:nth-child(4) img{object-position:50% 78%}
+@media(max-width:699px){[data-photolist] figure:nth-child(2) figcaption span,[data-photolist] figure:nth-child(3) figcaption span{font-size:19px;min-height:2.4em}[data-photolist]:lang(hi) figure:nth-child(2) figcaption span{min-height:2.7em}}
+@media(min-width:700px){
+  [data-photos]{padding:96px var(--pad) 110px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px clamp(24px,3vw,44px)}
+  [data-photolist]{display:contents}.shots{grid-column:2;grid-row:1;padding:0;align-self:end}
+  [data-photos]{grid-template-rows:auto auto auto}
+  [data-photolist] figure:nth-child(1){grid-column:1;grid-row:1/3}
+  figure:nth-child(1) .crop{margin:0;border-radius:22px}
+  .crop,figure:nth-child(4) .crop{border-radius:22px}
+  [data-photolist] figure:nth-child(2){grid-column:2;grid-row:2;align-self:end;margin-top:-24px}
+  figure:nth-child(2) .crop{aspect-ratio:1/.98}
+  [data-photolist] figure:nth-child(3){grid-column:1;grid-row:3;margin-left:22%}
+  [data-photolist] figure:nth-child(4){grid-column:2;grid-row:3;margin-right:14%}
+  figure:nth-child(3) .crop{aspect-ratio:4/5}figure:nth-child(4) .crop{aspect-ratio:4/4.7}
+}
+
+/* food */
+@media(max-width:379px){#headorder .pip{display:none}}@media(max-width:349px){.top nav a[href="#contact"]{display:none}}
+@media(max-width:699px){html{scroll-padding-bottom:80px}}
+.food{overflow:hidden;background:var(--deep);padding:52px var(--pad) 64px}
+.intro{display:grid;gap:8px}
+.intro p{max-width:34em}
+.plates{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+.plates li{min-width:0;display:grid;grid-template-rows:auto 1fr}
+.pic{position:relative;aspect-ratio:4/3}
+.pic img{position:absolute;width:var(--w);height:auto;aspect-ratio:1;max-width:none;left:var(--x);bottom:var(--y);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+[data-dish=momos]{--w:121.0%;--x:-10.4%;--y:-30.2%}[data-dish=pasta]{--w:117.5%;--x:-8.7%;--y:-42.5%}[data-dish=bread]{--w:110.2%;--x:-5.1%;--y:-37.2%}[data-dish=burger]{--w:118.4%;--x:-9.1%;--y:-27.1%}[data-dish=fries]{--w:115.6%;--x:-7.0%;--y:-26.9%}[data-dish=shake]{--w:110.8%;--x:-6.3%;--y:-24.7%}
+.cap{position:relative;z-index:1;display:grid;grid-template-rows:1fr auto auto;gap:3px;padding-top:16px;justify-items:start}
+.cap [data-price]{font-weight:700;font-size:18px}
+.cap [data-step]{margin-top:7px}
+[data-step]{height:46px;display:flex;align-items:center}
+.o-add{min-height:46px;min-width:92px;border:0;border-radius:23px;background:var(--cherry);color:#fff}
+[data-step] .o-step{background:#fff;border-radius:23px;height:46px;padding:0 1px}
+[data-step] .o-step button{border:0;background:none}
+@media(hover:hover){.plates li:hover .pic img{transform:translateY(-8px)}.o-add:hover{background:#7f0c25}}
+.small{font-size:var(--small)}
+.after{margin-top:30px;display:grid;gap:14px;justify-items:start}
+.card{margin-top:30px;background:#fff;border-radius:22px;padding:4px 18px}
+.card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:68px;font:650 var(--mid)/1.25 var(--show)}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"";width:12px;height:12px;margin:0 6px 6px 16px;border:solid var(--cherry);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.card[open] summary::after{transform:translateY(5px) rotate(225deg)}
+[data-fullmenu] section{padding:14px 0 18px}
+[data-fullmenu] h3{color:var(--cherry);padding-bottom:6px}
+[data-fullmenu] ul{list-style:none;margin:0;padding:0}
+[data-fullmenu] li{display:grid;grid-template-columns:minmax(0,1fr) 114px;column-gap:10px;align-items:center;padding:7px 0;border-top:1px solid #35110c26}
+.m-name{line-height:1.3;align-self:end}
+.m-price{grid-column:1;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35;align-self:start}
+.m-price.ask{font-weight:400;font-size:var(--small)}
+[data-fullmenu] [data-step]{grid-column:2;grid-row:1/3;justify-content:flex-end;height:44px}
+[data-fullmenu] .o-add{min-height:44px;min-width:70px;padding:4px 16px;background:none;color:var(--choc);border:1.5px solid var(--o-line)}
+[data-fullmenu] .o-step{background:var(--pink);height:44px}
+@media(hover:hover){[data-fullmenu] .o-add:hover{background:var(--pink)}}
+@media(min-width:700px){
+  .food{padding-top:90px;padding-bottom:100px}
+  .intro{grid-template-columns:1fr 1fr;align-items:end}.intro div{justify-self:end}
+  .plates{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px clamp(24px,5vw,80px);margin-top:44px}
+  .card{margin-top:56px;padding:10px 34px 14px}
+  [data-fullmenu]{columns:2;column-gap:44px}
+  [data-fullmenu] section{break-inside:avoid}
+  [data-fullmenu] h3{break-after:avoid}[data-fullmenu] li{break-inside:avoid}
+  .after{grid-template-columns:auto 1fr;align-items:center;gap:26px}
+}
+@media(min-width:1100px){[data-fullmenu]{columns:3}}
+
+/* order */
+#order{background:#fff;padding:56px var(--pad) 72px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 30px;border-radius:27px;background:var(--pink);max-width:520px}
+.tabs button{min-height:54px;border:0;background:none;border-radius:27px;font-weight:700;font-size:18px;padding:4px 10px}
+.tabs [aria-selected=true]{background:var(--choc);color:#fff}
+.side{position:relative;text-align:center}
+.side [data-cake]{width:min(100%,330px);margin:-34px auto 0}
+.side .illus{font-size:var(--small);margin-top:-6px}
+.side .plate{width:min(100%,290px);height:auto;margin:-34px auto 0}
+[data-panel]{display:grid;gap:26px}
+.o-field>label,.o-field>legend,.o-row>span:first-child{font-size:18px}
+.o-picks span{border-radius:24px}
+.o-flavour span{border-radius:16px}
+.o-field textarea{border-radius:16px}
+.o-go{border-radius:29px}
+.o-note{max-width:36em}
+.o-step button{border-color:var(--o-line)}
+.o-design{background:var(--pink);border-radius:18px;padding:10px 12px}.o-design img{border-radius:12px}
+.o-design b,.o-total b{font-family:var(--show);font-weight:650}
+.o-total{padding:14px 18px;border-radius:18px;background:var(--pink)}
+.o-total b{font-size:23px}.o-total small{display:block}
+.o-full h3,.o-full summary{letter-spacing:0}.o-full h3{font:650 var(--mid)/1.3 var(--show);margin-top:14px}
+.o-full [open]>summary,.picked b{color:var(--cherry)}
+@media(max-width:899px){.eats{display:none}}
+@media(min-width:900px){
+  #order{padding-top:90px;padding-bottom:110px}
+  [data-panel]{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(30px,6vw,96px);align-items:start}
+  .side{position:sticky;top:calc(var(--head) + 6px)}
+  .side [data-cake]{width:min(100%,calc(var(--full) - 180px),580px);margin-top:-40px}
+  .side .plate{width:min(100%,500px)}
+}
+
+/* story */
+.story{padding:52px var(--pad) 60px;display:grid;gap:26px;align-items:center}
+.story figure{margin:0}.story .crop{aspect-ratio:5/4}
+.story p{margin-top:16px;max-width:29em;font-size:19px}
+.story h2{max-width:9em}
+@media(min-width:700px){.story{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);padding-top:100px;padding-bottom:110px}}
+
+/* contact and footer */
+.contact{background:var(--cherry);color:#fff;padding:60px var(--pad) 24px}
+.contact :focus-visible,.bar :focus-visible{outline-color:#fff}
+.shops{display:grid;gap:40px;margin-top:30px}
+.shops h3{font-size:var(--mid)}
+.tel{display:inline-flex;align-items:center;min-height:52px;font:650 clamp(34px,3.6vw,48px)/1.1 var(--show);text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}
+.map{position:relative;overflow:hidden;min-height:240px;border-radius:22px;background:#7f0c25}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+:lang(hi) .tel{line-height:1.3}
+.where{display:grid;gap:28px;margin-top:44px}
+.find{display:grid;gap:12px;align-content:center;justify-items:start}
+footer{margin-top:52px;padding:18px 0 0;border-top:1px solid #ffffff59;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;font-size:var(--small)}
+@media(min-width:700px){.contact{padding-top:90px}.shops{grid-template-columns:1fr 1fr}.where{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:64px}.map{min-height:340px}}
+@media(max-width:699px){.contact{padding-bottom:calc(98px + env(safe-area-inset-bottom))}}
+
+/* phone order bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--pink);box-shadow:0 -1px 0 #35110c1f;display:grid;transition:transform .32s cubic-bezier(.2,.8,.3,1),visibility 0s}
+.bar.away{transform:translateY(105%);visibility:hidden;transition:transform .25s ease-in,visibility 0s .25s}
+.bar .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bar .btn{min-height:50px;padding:6px 8px;font-size:17px}
+.bar .cart{display:none;justify-content:space-between;padding:5px 20px;border-radius:25px}
+.sum{display:flex;flex-direction:column;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.25}.sum b{font-size:17px}.sum small{display:none}
+.bar.has .two{display:none}.bar.has .cart{display:flex}
+@media(min-width:700px){.bar{display:none}}
+.fly{position:fixed;z-index:40;left:0;top:0;pointer-events:none;will-change:transform}
+.fly img{width:100%;height:100%;will-change:transform,opacity}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span data-hi="शर्मा">Sharma</span><span data-hi="बेकर्स">Bakers</span></a>
+  <nav aria-label="Main" data-hi-label="मुख्य">
+    <a class="wide" href="#cakes" data-hi="केक">Cakes</a>
+    <a href="#menu" data-hi="मेन्यू">Menu</a>
+    <a href="#contact" data-hi="संपर्क">Contact</a>
+  </nav>
+  <div class="lang"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+  <a class="btn" id="headorder" href="#order-cake"><span data-hi="ऑर्डर">Order</span><span class="pip" data-count hidden></span></a>
+</header>
+
+<main id="home">
+<section class="make" id="make">
+  <span class="anchor" id="cakes"></span>
+  <div class="scene">
+    <div class="stage"><div class="cake" id="cake">
+      <img class="first" src="img/cake-blackforest.webp" width="1000" height="1000" alt="" fetchpriority="high">
+      <canvas class="film" aria-hidden="true"></canvas>
+      <div class="done unready" data-cake="live" data-sample="माँ"></div>
+    </div></div>
+    <div class="panels">
+      <div class="panel hello on">
+        <h1><span data-hi="शर्मा">Sharma</span> <span data-hi="बेकर्स">Bakers</span></h1>
+        <p data-hi="तहसील चौक, कांगड़ा। 1948 से।">Tehsil Chowk, Kangra. Baking since 1948.</p>
+        <p data-hi="केक चुनिए, नाम हम लिख देंगे।">Choose a cake and we write the name on it.</p>
+        <div class="ctas"><a class="btn" href="#order-cake" data-hi="केक ऑर्डर करें">Order a cake</a><a class="btn alt" href="#order-food" data-hi="फ़ास्ट फ़ूड ऑर्डर करें">Order fast food</a></div>
+        <a class="textlink" href="#cakes"><span data-hi="सीधे फ़्लेवर चुनें">Skip to the flavours</span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1.500 8.500 7 14l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+      <p class="panel line" data-hi="फ़्लेवर चुनें।">Choose a flavour.</p>
+      <p class="panel line" data-hi="नाम लिखें।">Add a name.</p>
+      <p class="panel line" data-hi="WhatsApp पर भेजें।">Send it on WhatsApp.</p>
+      <div class="panel yours">
+        <h2 data-hi="अब अपना केक चुनें">Now make it yours</h2>
+        <div class="flavours" role="group" aria-label="Cake flavours" data-hi-label="केक के फ़्लेवर">
+          <button type="button" data-flavour="blackforest"><img src="img/cake-blackforest-s.webp" width="200" height="200" alt=""><span data-hi="ब्लैक फ़ॉरेस्ट">Black forest</span></button>
+          <button type="button" data-flavour="chocolate"><img src="img/cake-chocolate-s.webp" width="200" height="200" alt=""><span data-hi="चॉकलेट">Chocolate</span></button>
+          <button type="button" data-flavour="strawberry"><img src="img/cake-strawberry-s.webp" width="200" height="200" alt=""><span data-hi="स्ट्रॉबेरी">Strawberry</span></button>
+          <button type="button" data-flavour="butterscotch"><img src="img/cake-butterscotch-s.webp" width="200" height="200" alt=""><span data-hi="बटरस्कॉच">Butterscotch</span></button>
+          <button type="button" data-flavour="pineapple"><img src="img/cake-pineapple-s.webp" width="200" height="200" alt=""><span data-hi="पाइनएपल">Pineapple</span></button>
+        </div>
+        <div class="name">
+          <label for="writing" data-hi="केक पर कौन सा नाम लिखें?">What name should we write?</label>
+          <input id="writing" data-writing maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Aarav">
+          <a class="btn" id="pick" href="#order-cake">Order this cake</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-photos hidden id="photos">
+  <div class="shots"><h2 data-hi="हमारे बनाए केक">Cakes we’ve made</h2><p data-hi="ये हमारी दुकान की असली तस्वीरें हैं। कोई पसंद आए तो वैसा ही केक माँगिए।">Real photos from our shop. If you like one, ask for the same idea.</p></div>
+  <div data-photolist></div>
+</section>
+
+<section class="food" id="menu">
+  <div class="intro">
+    <h2 data-hi="शर्मा फ़ास्ट फ़ूड">Sharma Fast Food</h2>
+    <div><p data-open></p><p data-hi="रोज़ दोपहर 2 से रात 11 बजे तक।">Every day, 2 pm to 11 pm.</p></div>
+  </div>
+  <ul class="plates">
+    <li data-dish="momos"><div class="pic"><img src="img/momos.webp" width="700" height="700" loading="lazy" alt="Masala momos on a white plate" data-hi-alt="सफ़ेद प्लेट में मसाला मोमो"></div><div class="cap"><h3 data-hi="इंडियन मैजिक मसाला मोमो">Indian Magic Masala Momo</h3><span data-price="momos"></span><div data-step="momos"></div></div></li>
+    <li data-dish="pasta"><div class="pic"><img src="img/pasta.webp" width="700" height="700" loading="lazy" alt="White sauce pasta in a bowl" data-hi-alt="कटोरे में व्हाइट सॉस पास्ता"></div><div class="cap"><h3 data-hi="चीज़ व्हाइट सॉस पास्ता">Cheese White Sauce Pasta</h3><span data-price="pasta"></span><div data-step="pasta"></div></div></li>
+    <li data-dish="burger"><div class="pic"><img src="img/burger.webp" width="700" height="700" loading="lazy" alt="Burger with cheese and lettuce" data-hi-alt="चीज़ और सलाद पत्ते वाला बर्गर"></div><div class="cap"><h3 data-hi="बर्गर">Burger</h3><span data-price="burger"></span><div data-step="burger"></div></div></li>
+    <li data-dish="bread"><div class="pic"><img src="img/bread.webp" width="700" height="700" loading="lazy" alt="Garlic bread on a wooden board" data-hi-alt="लकड़ी के बोर्ड पर गार्लिक ब्रेड"></div><div class="cap"><h3 data-hi="चीज़ी गार्लिक ब्रेड">Cheesy Garlic Bread</h3><span data-price="bread"></span><div data-step="bread"></div></div></li>
+    <li data-dish="fries"><div class="pic"><img src="img/fries.webp" width="700" height="700" loading="lazy" alt="Masala fries in a red box" data-hi-alt="लाल डिब्बे में फ्रेंच फ्राइज़ मसाला"></div><div class="cap"><h3 data-hi="फ्रेंच फ्राइज़ मसाला">French Fries Masala</h3><span data-price="fries"></span><div data-step="fries"></div></div></li>
+    <li data-dish="shake"><div class="pic"><img src="img/shake.webp" width="700" height="700" loading="lazy" alt="Chocolate shake in a tall glass" data-hi-alt="लंबे गिलास में चॉकलेट शेक"></div><div class="cap"><h3 data-hi="चॉकलेट शेक">Chocolate Shake</h3><span data-price="shake"></span><div data-step="shake"></div></div></li>
+  </ul>
+  <details class="card" id="full"><summary><span data-hi="पूरा मेन्यू, दाम के साथ">Full menu with prices</span></summary><div data-fullmenu></div></details>
+  <div class="after"><a class="btn" href="#order-food" data-hi="फ़ास्ट फ़ूड ऑर्डर करें">Order fast food</a>
+    <div class="small"><p data-hi="दाम हमारे मेन्यू से हैं। जहाँ दाम नहीं लिखा, वहाँ WhatsApp पर बताएँगे।">Prices from our menu. Where none is shown, we tell you on WhatsApp.</p><p data-t="illusFood"></p></div></div>
+</section>
+
+<section id="order">
+  <h2 data-hi="अपना ऑर्डर भेजें">Send your order</h2>
+  <div class="tabs" role="tablist" aria-label="Choose a shop" data-hi-label="दुकान चुनें"><button type="button" role="tab" id="tab-cake" aria-controls="panel-cake" data-tab="cake" data-hi="केक">Cakes</button><button type="button" role="tab" id="tab-food" aria-controls="panel-food" data-tab="food" data-hi="फ़ास्ट फ़ूड">Fast food</button></div>
+  <div data-panel="cake" id="panel-cake" role="tabpanel" aria-labelledby="tab-cake">
+    <div class="side"><div data-cake="live"></div><p class="illus" data-t="illus"></p></div>
+    <div data-order="bakery"></div>
+  </div>
+  <div data-panel="food" id="panel-food" role="tabpanel" aria-labelledby="tab-food" hidden>
+    <div class="side eats"><img class="plate" src="img/burger.webp" width="700" height="700" loading="lazy" alt=""><p class="illus" data-t="illusFood"></p></div>
+    <div data-order="food"></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div><h2 data-hi="कांगड़ा में 1948 से">Baking for Kangra since 1948</h2>
+  <p data-hi="शर्मा बेकर्स तहसील चौक पर केक और पेस्ट्री बनाते हैं। नाम बताइए, हम केक पर लिख देंगे।">Sharma Bakers makes cakes and pastries at Tehsil Chowk. Tell us the name and we write it on the cake.</p>
+  <p data-hi="यही परिवार शर्मा फ़ास्ट फ़ूड भी चलाता है, वह भी तहसील चौक पर।">The same family runs Sharma Fast Food, also at Tehsil Chowk.</p></div>
+  <figure><div class="crop"><img src="img/real/cookies.webp" width="1170" height="1494" loading="lazy" alt="Shelves of biscuits at the Sharma Bakers counter" data-hi-alt="शर्मा बेकर्स के काउंटर पर बिस्कुट"></div><figcaption class="small" data-hi="हमारे काउंटर के बिस्कुट">Biscuits at our counter</figcaption></figure>
+</section>
+
+<section class="contact" id="contact">
+  <h2 data-hi="फ़ोन करें या दुकान पर आएँ">Call us or come by</h2>
+  <div class="shops">
+    <div><h3 data-hi="केक और पेस्ट्री">Cakes and pastries</h3>
+      <a class="tel" href="tel:+919816450604">98164 50604</a>
+      <p data-hi="शर्मा बेकर्स। आज का समय फ़ोन पर पूछ लें।">Sharma Bakers. Call for today’s timings.</p>
+      <div class="links"><a class="textlink" href="https://wa.me/919816450604" target="_blank" rel="noopener" data-hi="बेकरी को WhatsApp करें">WhatsApp the bakery</a></div></div>
+    <div><h3 data-hi="फ़ास्ट फ़ूड">Fast food</h3>
+      <a class="tel" href="tel:+919816077752">98160 77752</a>
+      <p data-hi="शर्मा फ़ास्ट फ़ूड। रोज़ दोपहर 2 से रात 11 बजे तक।">Sharma Fast Food. Every day, 2 pm to 11 pm.</p>
+      <div class="links"><a class="textlink" href="https://wa.me/919816077752" target="_blank" rel="noopener" data-hi="फ़ास्ट फ़ूड को WhatsApp करें">WhatsApp fast food</a><a class="textlink" data-url="map" target="_blank" rel="noopener" data-hi="फ़ास्ट फ़ूड की Google रेटिंग 4.2 (339 रिव्यू)">Fast food rated 4.2 on Google, 339 reviews</a></div></div>
+  </div>
+  <div class="where">
+    <div class="find">
+      <h3 data-hi="दोनों दुकानें तहसील चौक पर हैं">Both shops are at Tehsil Chowk</h3>
+      <p data-hi="तहसील चौक, कांगड़ा, हिमाचल प्रदेश 176001">Tehsil Chowk, Kangra, Himachal Pradesh 176001</p>
+      <a class="btn alt" data-url="route" target="_blank" rel="noopener" data-hi="रास्ता देखें">Get directions</a>
+      <div class="links"><a class="textlink" href="https://www.instagram.com/sharmabakers_kangra/" target="_blank" rel="noopener">Instagram</a><a class="textlink" href="https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="map" data-map><img src="img/real/roses.webp" width="1170" height="1427" loading="lazy" alt="Inside the shop, with the pink Sharma Bakers sign above the counter" data-hi-alt="दुकान के अंदर, काउंटर के ऊपर शर्मा बेकर्स का गुलाबी बोर्ड"></div>
+  </div>
+  <footer><span data-hi="शर्मा बेकर्स और शर्मा फ़ास्ट फ़ूड, कांगड़ा">Sharma Bakers and Sharma Fast Food, Kangra</span><span data-hi="केक और खाने के चित्र सिर्फ़ नमूना हैं। हमारे बनाए केक की तस्वीरें असली हैं।">The drawn cakes and dishes are illustrations. Photos of cakes we’ve made are real.</span></footer>
+</section>
+</main>
+
+<div class="bar away" data-bar id="bar">
+  <div class="two"><a class="btn" href="#order-cake" data-hi="केक ऑर्डर करें">Order a cake</a><a class="btn alt" href="#order-food" data-hi="फ़ास्ट फ़ूड">Fast food</a></div>
+  <a class="btn cart" href="#order-food"><span class="sum"><span data-bartext></span><span data-total></span></span><span data-t="see"></span></a>
+</div>
+
+<script src="shop.js"></script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, calm = Shop.calm, still = root.classList.contains('still');
+  $$('[data-url]').forEach(a => a.href = SHOP[a.dataset.url]);
+
+  // ---- the cake opens a little with the scroll and closes again ----
+  // Frames 31 (whole) back to 16 (top lifted, layers showing). p is how far through the scene we are.
+  const A = 16, Z = 31, box = $('#cake'), film = $('.film', box), done = $('.done', box), make = $('#make'), panels = $$('.panel'), first = $('.first', box);
+  const frames = [], ctx = film.getContext('2d'), smooth = (t, a, b) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t) };
+  let whole = true, start = 0, run = 1, cur = 0, aim = 0, raf = 0, last = 0, key = '', shown = 0, flat = false, wide = 0;
+  const ready = i => frames[i] && frames[i].ok, bar = $('#bar'), hideFor = new Set(['hero']);
+  const showBar = () => bar.classList.toggle('away', hideFor.size > 0);
+  function measure() {
+    if (innerWidth !== wide) { wide = innerWidth; flat = still || innerHeight < 600; root.classList.toggle('flat', flat); (flat ? $('.yours') : make).prepend($('#cakes')); if (flat) { hideFor.delete('hero'); whole = true; box.classList.remove('open') } }
+    start = make.offsetTop - 64; run = Math.max(1, make.offsetHeight - $('.scene').offsetHeight);
+    const w = Math.min(1280, Math.round(box.clientWidth * Math.min(2, devicePixelRatio || 1)));
+    if (w && film.width !== w) { film.width = film.height = w; ctx.imageSmoothingQuality = 'high'; key = '' }
+  }
+  function nearest(i) { for (let d = 0; d <= Z - A; d++) { if (ready(i + d)) return i + d; if (ready(i - d)) return i - d } return -1 }
+  function paint() {   // the camera steps back as the cake opens; a little scaling keeps the cake a steady size
+    const f = Z - cur * (Z - A), a = Math.floor(f), b = Math.min(Z, a + 1); let mix = Math.min(1, Math.max(0, (f - a - .25) / .5)), i = a;
+    if (!ready(a) || !ready(b)) { i = nearest(Math.round(f)); mix = 0 } if (mix === 1) { i = b; mix = 0 } if (i < 0) return false;
+    const k = f.toFixed(3) + i; if (k === key) return true; key = k; const W = film.width, u = 1 - smooth((f / 31 - .7) / .3, 0, 1), s = W * (1 + .06 * u), x = (W - s) / 2, y = -W * .02 * u;
+    ctx.clearRect(0, 0, W, W); ctx.globalAlpha = 1 - mix; ctx.drawImage(frames[i], x, y, s, s);
+    if (mix) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = mix; ctx.drawImage(frames[b], x, y, s, s); ctx.globalCompositeOperation = 'source-over' } ctx.globalAlpha = 1; return true;
+  }
+  function state(p) {
+    const n = p < .1 ? 0 : p < .36 ? 1 : p < .6 ? 2 : p < .82 ? 3 : 4; if (n !== shown) { shown = n; panels.forEach((e, i) => e.classList.toggle('on', i === n)) }
+    const over = scrollY > start + run + root.clientHeight * .7; !over && (n === 0 || n === 4) ? hideFor.add('hero') : hideFor.delete('hero'); showBar();
+  }
+  function tick(t) {
+    raf = 0; const dt = Math.min(50, t - last || 16); last = t; cur += (aim - cur) * (1 - Math.exp(-dt / 95)); if (Math.abs(aim - cur) < .0008) cur = aim;
+    const drawn = paint(), close = cur < .004;
+    if (close !== whole && (close || drawn)) { whole = close; box.classList.toggle('open', !close); if (close && shown > 2) write(done, '', words(done), 200) }
+    if (cur !== aim) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function scrolled() {   // rests on a whole frame, so a stopped cake is always sharp
+    if (flat) return; const p = Math.min(1, Math.max(0, (scrollY - start) / run)); state(p);
+    const a = Math.round((smooth(p, .07, .42) - smooth(p, .52, .86)) * (Z - A)) / (Z - A); if (a === aim && cur === aim) return; aim = a; if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function load() {   // coarse to fine
+    const order = [31, 16, 24, 20, 28, 18, 22, 26, 30, 17, 19, 21, 23, 25, 27, 29];
+    const next = () => { const i = order.shift(); if (i === undefined) return; const im = new Image(); im.decoding = 'async'; im.src = `frames/f${i}.webp`;
+      const on = () => { im.ok = im.naturalWidth > 0; frames[i] = im; key = ''; if (!raf) raf = requestAnimationFrame(tick); next() }; im.decode().then(on, on) };
+    for (let i = 0; i < 4; i++) next();
+  }
+  const pic1 = $('img', done), swap = () => { done.classList.remove('unready'); first.style.visibility = 'hidden' }; pic1.decode().then(swap, swap);
+  measure(); scrolled(); addEventListener('scroll', scrolled, { passive: true });
+  const again = () => { measure(); scrolled(); if (!flat) paint() }; addEventListener('resize', again); if ('ResizeObserver' in window) new ResizeObserver(again).observe(make);
+  if (!still) requestAnimationFrame(() => setTimeout(load, 60));
+
+  // ---- writing that flows on from the last letter, as if piped ----
+  const pen = document.createElement('canvas').getContext('2d'), split = s => 'Segmenter' in Intl ? [...new Intl.Segmenter('hi', { granularity: 'grapheme' }).segment(s)].map(x => x.segment) : [...s];
+  const tidy = s => s.replace(/\s+/g, ' ').trim(), words = b => tidy(Shop.state.writing || b.dataset.sample || '');
+  function lines(text) {   // the same line break the cake writing uses
+    const w = text.split(' '); if (split(text).length <= 8 || w.length < 2) return [text]; let best = 1e9, out;
+    for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' '), b = w.slice(k).join(' '), g = Math.abs(split(a).length - split(b).length); if (g < best) { best = g; out = [a, b] } } return out;
+  }
+  function reach(text, n) {   // where letter n ends on the round cake, as a share of the picture
+    const L = lines(text), two = L.length > 1; pen.font = '700 300px Kalam, "Noto Sans Devanagari", cursive'; const m = L.map(x => pen.measureText(x)), all = Math.max(...m.map(x => x.width), 1), tall = m[0].actualBoundingBoxAscent + m[L.length - 1].actualBoundingBoxDescent + (two ? 306 : 0), k = Math.min(1, 1510 / all, 486 / tall);
+    const w = two ? (n >= split(text).length ? all : 0) : pen.measureText(split(text).slice(0, n).join('')).width, a = ((.5 - all * k / 3200 + w * k / 1600) * 2 - 1) * .88; return .5 + 85 / 36 * Math.sin(a) * 1.512 / (12.9 - 1.473 * Math.cos(a));
+  }
+  const pens = new Map();
+  function write(b, from, to, wait = 0) {
+    const c = $('canvas', b); if (calm || !c) return; const A = split(from), B = split(to); let n = 0; while (n < A.length && A[n] === B[n]) n++; if (lines(to).length > 1 && from && n) return;
+    const run = pens.get(b); if (run) cancelAnimationFrame(run.id);
+    const clear = () => { c.style.webkitMaskImage = c.style.maskImage = ''; pens.delete(b) }; if (n >= B.length) return clear();
+    const start = reach(to, n) - (n ? 0 : .04), stop = reach(to, B.length) + .06, me = { x: run ? Math.min(run.x, start) : start, id: 0 }; pens.set(b, me); let was = 0, held = wait;
+    const paint = () => { const g = `linear-gradient(90deg,#000 ${(me.x * 100 - .5).toFixed(2)}%,transparent ${(me.x * 100 + 3).toFixed(2)}%)`; c.style.webkitMaskImage = g; c.style.maskImage = g };
+    const step = t => { const dt = Math.min(40, was ? t - was : 16) / 1000; was = t; if (held > 0) held -= dt * 1000; else me.x += Math.max(.26, (stop - me.x) * 1.7) * dt; if (me.x >= stop) return clear(); paint(); me.id = requestAnimationFrame(step) };
+    paint(); me.id = requestAnimationFrame(step);
+  }
+
+  // ---- a new flavour fades in and settles ----
+  const lives = $$('[data-cake="live"]'); let flavour = FLAVOURS.indexOf(Shop.flav()), text = lives.map(words), chosen = Shop.state.flavour;
+  const blend = window.CSS && CSS.supports('mix-blend-mode', 'plus-lighter');   // an exact crossfade, so the shadow never darkens halfway
+  function change(b, old) {
+    if (calm || !b.offsetParent || (b === done && !whole)) return; const img = $('img', b); if (!img) return; $$('.ghost', b.parentNode).forEach(e => e.remove()); b.getAnimations?.().forEach(a => a.cancel());
+    const ghost = document.createElement('div'), pic = new Image(), ink = document.createElement('canvas'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true'); pic.src = `img/cake-${FLAVOURS[old][0]}.webp`; pic.alt = ''; ink.width = ink.height = 1000; Shop.pipe(ink, words(b), FLAVOURS[old][3]);
+    ghost.style.cssText = `left:${b.offsetLeft}px;top:${b.offsetTop}px;width:${b.offsetWidth}px;height:${b.offsetHeight}px`; ghost.append(pic, ink); b.after(ghost); b.classList.add('wait');
+    const go = () => { if (!ghost.isConnected) return; b.classList.remove('wait'); const o = { duration: 360, easing: 'linear', fill: 'forwards' };
+      if (blend) b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360, easing: 'linear' }); ghost.animate([{ opacity: 1 }, { opacity: 0 }], o).onfinish = () => ghost.remove();
+      b.animate([{ transform: 'translateY(-1.4%) scale(1.012)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.9,.3,1)' }) };
+    img.decode().then(go, go);
+  }
+  // photos sit in a crop window, so they can drift a little inside it
+  let windows = [];
+  function drift() {
+    const h = root.clientHeight; for (const w of windows) { if (!w.near) continue; const r = w.el.getBoundingClientRect(); w.img.style.transform = `translate3d(0,${(((r.top + r.height / 2) / h - .5) * 5.4).toFixed(2)}%,0)` }
+  }
+  let driftRaf = 0; const drifting = () => { if (!driftRaf) driftRaf = requestAnimationFrame(() => { driftRaf = 0; drift() }) };
+  const nearby = new IntersectionObserver(es => { es.forEach(e => { const w = windows.find(w => w.el === e.target); if (w) w.near = e.isIntersecting }); drifting() }, { rootMargin: '10% 0px' });
+  function frame() {
+    const loose = $$('[data-photolist] figure>img'); if (!loose.length && windows.length) return;
+    loose.forEach(i => { const c = document.createElement('div'); c.className = 'crop'; i.before(c); c.append(i) }); nearby.disconnect(); windows = $$('.crop').filter(c => !c.closest('[data-photolist] figure:first-child')).map(el => ({ el, img: $('img', el), near: false }));
+    if (!calm) windows.forEach(w => nearby.observe(w.el));
+  }
+  if (!calm) addEventListener('scroll', drifting, { passive: true });
+  $('#full').open = innerWidth >= 700;
+
+  Shop.on(S => {
+    const hi = S.lang === 'hi', f = FLAVOURS[S.flavour], pick = $('#pick'); $('#writing').placeholder = hi ? 'आरव' : 'Aarav';
+    pick.textContent = f ? (hi ? `${f[2]} केक ऑर्डर करें` : `Order this ${f[1].toLowerCase()} cake`) : hi ? 'केक ऑर्डर करें' : 'Order a cake';
+    if (S.flavour !== chosen) { chosen = S.flavour; if (!calm && pick.animate) pick.animate([{ transform: 'none' }, { transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }) }
+    $$('[data-flavour]').forEach(b => b.setAttribute('aria-pressed', !!f && f[0] === b.dataset.flavour));
+    $('#headorder').href = Object.keys(S.qty).length ? '#order-food' : '#order-cake';
+    $$('.m-price').forEach(e => e.classList.toggle('ask', !e.textContent.startsWith('₹')));
+    frame(); const now = FLAVOURS.indexOf(Shop.flav());
+    if (now !== flavour) { const old = flavour; flavour = now; lives.forEach(b => change(b, old)) }
+    lives.forEach((b, i) => { const w = words(b); if (w !== text[i]) { if (b.offsetParent && (b !== done || whole)) write(b, text[i], w); text[i] = w } });
+  });
+
+  // the phone bar steps aside while the order form is on screen
+  new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? hideFor.add('order') : hideFor.delete('order')); showBar() }, { rootMargin: '-64px 0px 0px' }).observe($('#order'));
+
+  // ---- Add: a small spring, and the dish goes to the order ----
+  let tapped = null;
+  document.addEventListener('click', e => { const b = e.target.closest?.('[data-step] [data-q]'); tapped = b ? { id: b.dataset.q, up: b.dataset.d === '1', q: Shop.state.qty[b.dataset.q] || 0, box: b.closest('[data-step]') } : null }, true);
+  document.addEventListener('click', () => {
+    const k = tapped; tapped = null; if (!k || calm || !k.box.animate) return; const q = Shop.state.qty[k.id] || 0; if (q === k.q) return;
+    k.box.style.transformOrigin = '0 50%'; k.box.animate([{ transform: 'scale(.92)' }, { transform: 'scale(1.06)', offset: .45 }, { transform: 'scale(.99)', offset: .75 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+    const dish = $('.pic img', k.box.closest('li')); if (k.up) dish ? fly(dish) : bump(goalNow());
+  });
+  const goalNow = () => getComputedStyle(bar).display !== 'none' && !bar.classList.contains('away') ? $('.cart', bar) : $('#headorder');
+  const bump = e => e.animate([{ transform: 'none' }, { transform: 'scale(1.045)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  function fly(img) {
+    const goal = goalNow(), a = img.getBoundingClientRect(), z = goal.getBoundingClientRect(); if (!a.width || !z.width || $$('.fly').length > 4) return;
+    const w = Math.min(a.width * .62, 220), x = a.left + (a.width - w) / 2, y = a.top + (a.height - w) / 2, hold = document.createElement('div'), pic = img.cloneNode(); pic.alt = ''; pic.loading = 'eager'; hold.className = 'fly'; hold.setAttribute('aria-hidden', 'true'); hold.style.width = hold.style.height = w + 'px'; hold.append(pic); document.body.append(hold);
+    const X = z.left + z.width * .5 - w / 2, Y = z.top + z.height / 2 - w / 2, time = 640;
+    // sideways on the outer box, up and down on the picture: together they make a soft arc
+    hold.animate([{ transform: `translate3d(${x}px,0,0)` }, { transform: `translate3d(${X}px,0,0)` }], { duration: time, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'both' });
+    pic.animate([{ transform: `translate3d(0,${y}px,0) scale(1)`, opacity: 0, easing: 'ease-out' }, { transform: `translate3d(0,${y - 34}px,0) scale(.96)`, opacity: 1, offset: .24, easing: 'cubic-bezier(.5,0,.8,.6)' }, { opacity: 1, offset: .86 }, { transform: `translate3d(0,${Y}px,0) scale(.16)`, opacity: 0 }], { duration: time, fill: 'both' }).onfinish = () => { hold.remove(); bump(goal) };
+    img.animate([{ transform: 'none' }, { transform: 'translateY(-9px)', offset: .35 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' });
+  }
+}
+</script>
+</body>
+</html>
