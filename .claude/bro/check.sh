@@ -2,7 +2,7 @@
 # Proves each of the 50 tools really works by making something with it.
 # Usage: bash .claude/bro/check.sh   (results in $OUT, about a minute)
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; source "$HERE/env.sh"
-export OUT="${OUT:-$(mktemp -d)}" HERE; mkdir -p "$OUT"; cd "$OUT"; ln -sfn "$BRO/web/node_modules" node_modules
+export OUT="${OUT:-$(mktemp -d)}" HERE; mkdir -p "$OUT"; cd "$OUT" || exit; ln -sfn "$BRO/web/node_modules" node_modules
 t() { local n="$1"; shift; if timeout 90 bash -c "$*" >"$OUT/$n.log" 2>&1; then echo "ok    $n"; else echo "FAIL  $n   (log: $OUT/$n.log)"; fi; }
 vid() { echo "ffprobe -v error -show_entries stream=codec_type,width -of csv=p=0 $1 | grep -q video"; }
 

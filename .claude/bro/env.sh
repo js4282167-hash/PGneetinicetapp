@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Load first: source .claude/bro/env.sh
 export BRO="${BRO_TOOLS:-$HOME/.bro-tools}"
 export PATH="$BRO/web/node_modules/.bin:$BRO/py/bin:$PATH"
