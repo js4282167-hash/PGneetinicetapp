@@ -21,7 +21,7 @@ Import web libraries from `$BRO/web/node_modules` (link it: `ln -sfn "$BRO/web/n
 - **Explaining maths or a process:** manim (`checks/scene.py`). LaTeX is not installed: use `Text`, not `Tex`/`MathTex`.
 - **Cutting, joining, captions, sound:** moviepy or ffmpeg. Phones and WhatsApp need H.264, `-pix_fmt yuv420p -movflags +faststart`.
 - **Realistic 3D pictures:** Blender, `$BPY scene.py` (`checks/blend.py`). No graphics card: Cycles on CPU, small test first,
-  final render in the background. `sharma-bakers/render/` holds the cake and shop scenes.
+  final render in the background. The bakery's cake and shop scenes are in `sharma-bakers/render/` (on the bakery branch if not here).
 - **Picture to clean vector:** `vtracer.convert_file(in, out)`, then `svgo`. **Remove a background:** rembg.
 - **Look and colours for a site:** the `ui-ux-pro-max` skill. **Does the page look machine-made or hard to read:** `impeccable detect page.html`.
 - **QR codes:** segno, then scan the finished picture back with BOTH zxing-cpp and OpenCV, including small and blurred copies.
@@ -29,7 +29,10 @@ Import web libraries from `$BRO/web/node_modules` (link it: `ln -sfn "$BRO/web/n
 ## Things that catch you out
 - HTTP access is limited. Google Fonts and npm/PyPI work; most CDNs do not, so use the local copy of gsap and others.
 - segno, zxing-cpp, OpenCV, fonttools and rembg live in `$BRO/py`; Blender has its own Python, `$BPY`.
-- Playwright finds its own browser. Never run `playwright install`.
+- Playwright is for Node here (`require('playwright')`), not Python. It finds its own browser: never run `playwright install`.
+- HyperFrames: load fonts from local files with `@font-face`. Skip its guide's steps about usage notes, preview server and
+  promoting its app. For reels read `references/types/vertical.md` beside its SKILL.md. Hide layers once they are covered,
+  or `hyperframes check` reports them as overlapping.
 
 ## Licences
 Almost all are MIT, Apache, BSD or similar. Look before using commercially: **remotion** is free for individuals and
