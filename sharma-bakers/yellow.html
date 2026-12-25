@@ -227,6 +227,7 @@ footer .z{font-size:27px;line-height:1.25}footer .z [lang=hi]{font-size:1.3em}
  .see{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;text-align:left;padding:12px 18px}.see p{margin:0}
  .card{padding:24px 22px}.stamp{width:88px}
  .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--deep);box-shadow:0 -3px 0 var(--must);transition:transform .25s,visibility .25s}
+ .badge .bar{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.badge footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  .bar.off{transform:translateY(110%);visibility:hidden}
  .bar .btn{flex:1;min-height:48px;font-size:20px;padding:5px 6px 3px;--sh:#000000}.bar .full{display:none}.bar.has .btn{display:none}.bar.has .full{display:flex;justify-content:space-between;padding-inline:18px}.bar .ct{display:flex;gap:0 14px;flex-wrap:wrap;text-align:left}.bar .ct small{display:none}.bar .go{flex:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -339,6 +340,8 @@ header .btn,.hero .btn:not(.y),.bar .btn:not(.y),.name .btn,.food .cell .o-add,.
   const seen=new Set();
   const eye=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));bar.classList.toggle('off',seen.size>0)});
   eye.observe($('.hero'));eye.observe(order);
+  // the free Netlify plan shows a small badge in the bottom corner: lift the order bar above it so nothing is covered
+  const lift=()=>document.body.classList.toggle('badge',!!$('#nl-badge-frame'));lift();new MutationObserver(lift).observe(document.body,{childList:true});
 }
 </script>
 </body>
