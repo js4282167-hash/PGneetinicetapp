@@ -11349,7 +11349,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.2.6',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.2.7',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -12220,7 +12220,7 @@ const auParts=t=>{const o=[];for(const s of t.match(/[^.?!]+(?:[.?!](?!\s|$)[^.?
  auWords=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('button,.mut,.auS').forEach(x=>x.remove());return auText(c.innerHTML)},
  auSrc=b=>b.closest('#fc')?$('fc').querySelector(G?.shown?'.a':'.q'):b.closest('article,.mkV');
 /* the recorded voice. A file is named after the words it says, so a card whose words change goes back to the device's voice until it is recorded again */
-const AUREC=0; // 1 once www/snd/v holds the recordings
+const AUREC=1; // 0 switches the recordings in www/snd/v off
 const auAt=()=>at(),auWeb=AUREC&&/(^|\.)github\.io$|^localhost$/.test(location.hostname),auGot=new Map(),auMiss=new Map(),
  auKey=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
   a=Math.imul(a^a>>>16,2246822507);a^=Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507);b^=Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16).padStart(14,'0')},
