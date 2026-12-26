@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sharma Bakers, Tehsil Chowk, Kangra</title>
+<meta name="claude:search" content="Website of Sharma Bakers and Sharma Fast Food, one family's two shops at Tehsil Chowk, Kangra, Himachal Pradesh. Choose a cake and see the name written on it, or pick momos, pasta, burgers and shakes, then send the order on WhatsApp. Drawn as a traditional timber shopfront.">
+<meta name="description" content="Order cakes with a name written on them, or momos, pasta, burgers and shakes, from Sharma Bakers and Sharma Fast Food at Tehsil Chowk, Kangra. Baking for Kangra since 1948.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Bakery","name":"Sharma Bakers","foundingDate":"1948","telephone":"+919816450604","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"},"sameAs":["https://www.instagram.com/sharmabakers_kangra/","https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/"]},{"@type":"FastFoodRestaurant","name":"Sharma Fast Food","telephone":"+919816077752","openingHours":"Mo-Su 14:00-23:00","address":{"@type":"PostalAddress","streetAddress":"Tehsil Chowk","addressLocality":"Kangra","addressRegion":"Himachal Pradesh","postalCode":"176001","addressCountry":"IN"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700&family=Libre+Caslon+Text:wght@400;700&family=Tiro+Devanagari+Hindi&family=Rozha+One&family=Mukta:wght@400;700&family=Kalam:wght@700&display=swap" media="print" onload="this.media='all'" id="fonts"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700&family=Libre+Caslon+Text:wght@400;700&family=Tiro+Devanagari+Hindi&family=Rozha+One&family=Mukta:wght@400;700&family=Kalam:wght@700&display=swap"></noscript>
+<link rel="stylesheet" href="order.css">
+<style>
+/* paint: g face, gl edge that catches the light (upper left), gd edge in shade, gx deepest */
+:root{color-scheme:light only;
+  --g:#173B2F;--gl:#3a6856;--gm:#214a3c;--gd:#0e2820;--gx:#071611;--ox:#5A1A1F;--oxl:#7d3036;--stone:#E8DFCB;--gilt:#C39A3B;--giltl:#e3c377;--ink:#1B1B19;--pale:#e6ebe6;
+  --sign:"Playfair Display SC","Tiro Devanagari Hindi",Georgia,serif;--text:"Libre Caslon Text","Tiro Devanagari Hindi",Georgia,serif;--form:"Libre Caslon Text",Mukta,Georgia,serif;
+  --s0:15px;--s1:17px;--s2:23px;--s3:clamp(29px,3.4vw,44px);--gut:clamp(18px,4vw,56px);--head:60px;--full:100vh;
+  --marble:url(data:image/webp;base64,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);
+  --o-ink:var(--ink);--o-bg:#fff;--o-line:#1b1b1966;--o-pick:var(--g);--o-pickink:#fff;--o-go:#0b7a43;--o-r:4px;--o-err:#a3141c}
+@supports(height:1svh){:root{--full:100svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:var(--head);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 var(--s1)/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+html[lang=hi]{--sign:"Tiro Devanagari Hindi",Georgia,serif;--text:Mukta,"Libre Caslon Text",sans-serif;--form:Mukta,"Libre Caslon Text",sans-serif}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.sign{font-family:var(--sign);font-weight:700;line-height:1.12}
+html[lang=hi] :is(h1,h2,h3,.sign){font-weight:400;line-height:1.35}
+h2{font-size:var(--s3)}h3{font-size:var(--s2)}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+button{font-family:inherit}
+.wrap{max-width:1216px;margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:#fff;padding:12px 18px}.skip:focus{left:8px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;height:var(--head);background:#fff;padding-inline:max(var(--gut),calc(50vw - 608px));display:flex;align-items:center;gap:clamp(8px,2.4vw,34px);font-size:var(--s0);box-shadow:0 1px 0 #1b1b1926}
+.top a,.top button{min-width:44px;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.top .name{font-size:var(--s2);color:var(--g);margin-right:auto}
+.top nav{display:flex;gap:inherit}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;gap:14px}.lang button{border:0;background:none;color:inherit;font:inherit;padding:0 2px;cursor:pointer;min-width:44px;justify-content:center}
+.lang [data-lang=hi]{font-family:Mukta,sans-serif;font-size:16px}
+.lang [aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--gilt);text-decoration-thickness:2px;text-underline-offset:6px}
+.top .go{background:var(--ox);color:#fff;padding:0 20px;border-radius:4px;font-weight:700}
+@media(max-width:640px){.top{padding-inline:16px;gap:4px;justify-content:space-between}.top .name{font-size:var(--s1);line-height:1.05;margin:0;white-space:normal;width:min-content}.top nav a{padding:0 6px;min-width:44px;justify-content:center}.lang [aria-pressed=true]{display:none}.top .go{padding:0 15px}}
+
+/* ---------- the shopfront ---------- */
+.street{--ov:22px;--pil:46px;--wall:150px;--r:34px;position:relative;display:flex;flex-direction:column;min-height:calc(var(--full) - var(--head));padding:32px 0 0;
+  background:linear-gradient(100deg,#efe8d8,#e4dac4 55%,#d6cab1)}
+.front{position:relative;flex:1;display:flex;flex-direction:column;width:calc(100% - 2*var(--wall));max-width:1320px;margin-inline:auto;color:#fff}
+.front::after{content:"";position:absolute;z-index:-1;inset:16px -9px 0 14px;background:#6b5a36a6;filter:blur(7px)}/* shade the timber throws on the wall */
+.street{isolation:isolate}
+/* cornice, from the lead flashing down to the bed mould */
+.cornice{position:relative;z-index:3;height:46px;margin-inline:calc(var(--ov)*-1)}
+.cornice i{position:absolute;display:block}
+.cornice i:nth-child(1){inset:0 0 auto;height:4px;background:#8f9a95}
+.cornice i:nth-child(2){inset:4px 0 auto;height:4px;background:var(--gl)}
+.cornice i:nth-child(3){inset:8px 0 auto;height:13px;background:linear-gradient(#2c5b4a,#1c4537 40%,#10302600 100%),#10302a;clip-path:polygon(0 0,100% 0,calc(100% - var(--ov)*.3) 50%,calc(100% - var(--ov)*.42) 100%,calc(var(--ov)*.42) 100%,calc(var(--ov)*.3) 50%)}
+.cornice i:nth-child(4){inset:21px calc(var(--ov)*.42) auto;height:12px;background:linear-gradient(var(--gl) 1.5px,var(--gm) 1.5px,var(--g))}
+.cornice i:nth-child(5){inset:33px calc(var(--ov)*.66) auto;height:13px;background:linear-gradient(var(--gx),#0c241c 45%,#1f4739 62%,#173B2F)}
+/* fascia */
+.fascia{position:relative;z-index:2;height:var(--fh);--fh:106px;background:linear-gradient(#050f0bb3,#050f0b00 22px),var(--g);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:calc(var(--pil) + 30px);gap:14px}
+.fascia::before{content:"";position:absolute;inset:14px calc(var(--pil) + 12px) 12px;border:1.5px solid var(--gilt);opacity:.85}
+.fascia .sign{color:var(--giltl);white-space:nowrap}
+.fascia h1{font-size:clamp(44px,5.1vw,80px);line-height:1;transform:translateY(-3px);text-shadow:1px 1px 0 #7a5a1a,2px 2px 0 #05100c}
+html[lang=hi] .fascia h1{font-family:"Rozha One","Tiro Devanagari Hindi",serif;font-size:clamp(56px,5.6vw,86px);line-height:1.15;transform:translateY(3px)}
+.fascia p{font-size:clamp(17px,1.28vw,20px);text-shadow:1px 1px 0 #7a5a1a,2px 2px 0 #05100c}.fascia p:last-of-type{text-align:right}
+.console{position:absolute;top:0;width:var(--pil);height:calc(100% + 14px);z-index:2}.console.l{left:0}.console.r{right:0}
+.arch{position:relative;height:14px;background:linear-gradient(var(--gl) 1.5px,var(--gm) 1.5px 6px,var(--gx) 6px 7.5px,var(--g) 7.5px 12px,var(--gd) 12px)}
+/* bays */
+.bays{flex:1;display:grid;grid-template-columns:var(--pil) minmax(0,1fr) var(--pil) clamp(190px,17.5vw,236px) var(--pil);background:var(--g);position:relative}
+.bays::before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:9px;background:linear-gradient(#050f0b8c,#050f0b00);pointer-events:none}
+.pil{position:relative;background:linear-gradient(90deg,var(--gl) 1.5px,transparent 1.5px calc(100% - 2px),var(--gd) calc(100% - 2px)),var(--g);z-index:2;box-shadow:5px 0 8px -3px #040c09a6}
+.pil::before{content:"";position:absolute;inset:26px 11px 62px;background:#143529;border:1.5px solid;border-color:var(--gx) var(--gl) var(--gl) var(--gx)}
+.pil::after{content:"";position:absolute;inset:auto -4px 0;height:36px;background:linear-gradient(var(--gl) 1.5px,var(--gm) 1.5px 6px,var(--gd) 6px 7px,transparent 7px),linear-gradient(90deg,var(--gl) 1.5px,transparent 1.5px calc(100% - 2px),var(--gx) calc(100% - 2px)),var(--g)}
+.shop{display:flex;flex-direction:column;min-width:0}
+.window{position:relative;flex:1;min-height:max(330px,27vw);background:#0d241c;overflow:hidden}
+.window picture,.window picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
+.lights{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.light{position:relative;overflow:hidden;color:#fff;text-decoration:none}
+.light::before{content:"";position:absolute;inset:9px 5px 6px;border-radius:var(--r) var(--r) 0 0;pointer-events:none;
+  box-shadow:0 0 0 1.5px #0a1e17,0 0 0 3px #2f5c4b,0 0 0 80px var(--g),inset 5px 7px 12px -3px #020806b8}
+.light:first-child::before{left:9px}.light:last-child::before{right:9px}
+.light:focus-visible{outline-offset:-10px}
+.glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 12%,#ffffff12 12.2%,#ffffff07 27%,transparent 27.2% 31%,#ffffff0a 31.2%,#ffffff04 36%,transparent 36.2%)}
+.card{display:block;width:max-content;max-width:calc(100% - 24px);margin-inline:auto;background:#fdfcf8;color:var(--ink);font:400 var(--s0)/1.2 var(--form);padding:7px 14px;text-align:center;border:2px solid #b08a35;border-color:#dcb964 #94702a #80601f #c9a24a;box-shadow:2px 3px 5px #0009}
+.light .card{position:absolute;bottom:13px;left:50%;transform:translateX(-50%)}
+.light:first-child .card{margin-left:2px}.light:hover .card,.cakes a:hover .card{background:#fff;text-decoration:underline;text-underline-offset:4px}
+.sill{position:relative;z-index:3;height:15px;margin-inline:-3px;background:linear-gradient(#4b7b68 2px,var(--gm) 2px 9px,var(--gx) 9px 10px,#12312700 10px),#14362b;box-shadow:0 7px 9px -2px #040c09b3}
+/* stallriser: recessed panels, the order plates sit in them */
+.stall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:19px 16px 14px;height:128px;background:var(--g)}
+.panel{display:grid;padding:7px;background:#143529;border:2px solid;border-color:var(--gx) var(--gl) var(--gl) var(--gx);min-width:0}
+.panel>p{align-self:center;text-align:center;padding:0 8px;color:var(--giltl);font-size:clamp(17px,1.42vw,21px);line-height:1.35}
+.plate{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 12px;color:#fff;text-decoration:none;font:700 clamp(18px,1.42vw,23px)/1.2 var(--text);background:linear-gradient(135deg,#6d262b,var(--ox) 38%,#4d1418);border-radius:3px;box-shadow:inset 0 0 0 4px #5a1a1f,inset 0 0 0 5.5px var(--gilt),inset 1px 1px 0 #a0565c,2px 3px 4px #04100ccc;transition:transform .15s}
+html[lang=hi] .plate{font-family:Mukta,sans-serif}
+.plate:hover{background:linear-gradient(135deg,#7b2e34,#671f25 38%,#581a1f)}.plate:active{transform:translateY(1px)}
+.plinth{height:22px;background:linear-gradient(var(--gl) 1.5px,var(--gm) 1.5px 5px,var(--gx) 5px 6px,var(--gd) 6px)}
+@media(max-height:760px) and (min-width:960px){.street{padding-top:22px}.window{min-height:max(250px,22vw)}.window picture img{object-position:50% 76%}}
+/* recessed doorway */
+.porch{position:relative;overflow:hidden;background:#0a1f18;--in:24px;--floor:46px;text-decoration:none;color:#fff}
+.porch .side{position:absolute;inset:0 auto 0 0;width:var(--in);background:linear-gradient(90deg,#0b2019,#0f2a21);clip-path:polygon(0 0,100% 16px,100% calc(100% - var(--floor)),0 100%)}
+.porch .side.r{left:auto;right:0;background:linear-gradient(90deg,#1d4638,#255343);clip-path:polygon(0 16px,100% 0,100% 100%,0 calc(100% - var(--floor)))}
+.porch .soffit{position:absolute;inset:0 0 auto;height:16px;background:#06130e;clip-path:polygon(0 0,100% 0,calc(100% - var(--in)) 100%,var(--in) 100%)}
+.porch>svg{position:absolute;left:0;bottom:0;width:100%;height:var(--floor);display:block}
+.leafbox{position:absolute;inset:16px var(--in) var(--floor);display:flex;flex-direction:column;background:var(--gd);padding:7px 7px 0}
+.fan{position:relative;height:13%;min-height:58px;overflow:hidden;display:grid;place-items:center;margin-bottom:8px;background:linear-gradient(#0b1712,#16261d);box-shadow:0 0 0 1.5px #2f5c4b,inset 3px 4px 8px #000b;color:var(--giltl);font-size:30px;text-shadow:1px 1px 0 #7a5a1a,2px 2px 0 #050d0a}
+.leaf{position:relative;flex:1;display:flex;flex-direction:column;padding:13px 15px 12px;background:linear-gradient(90deg,var(--gl) 1.5px,transparent 1.5px calc(100% - 1.5px),var(--gx) calc(100% - 1.5px)),linear-gradient(var(--gl) 1.5px,transparent 1.5px),var(--g)}
+.pane{position:relative;flex:1;border-radius:22px 22px 0 0;overflow:hidden;background:#0b1712;box-shadow:0 0 0 1.5px #0a1e17,0 0 0 3px #2f5c4b}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:27% 50%;filter:brightness(.72)}
+.pane::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 22%,#ffffff12 22.3%,#ffffff06 52%,transparent 52.3%);box-shadow:inset 4px 6px 10px -2px #000a}
+.hang{position:absolute;z-index:1;left:50%;top:30%;transform:translateX(-50%);padding-top:22px}
+.hang::before{content:"";position:absolute;left:50%;top:1px;width:50px;height:22px;margin-left:-25px;background:linear-gradient(to bottom right,transparent 47.5%,#d9bb73 48.5% 51.5%,transparent 52.5%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 47.5%,#d9bb73 48.5% 51.5%,transparent 52.5%) 100% 0/50% 100% no-repeat}
+.hang::after{content:"";position:absolute;left:50%;top:-3px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d68f,#8f6c22)}
+.hang .card{max-width:none;font-weight:700}
+.kick{height:92px;margin-top:13px;border:1.5px solid;border-color:var(--gx) var(--gl) var(--gl) var(--gx);padding:8px;background:#143529}
+.kick::before{content:"";display:block;height:100%;background:linear-gradient(135deg,#1d4839,var(--g));box-shadow:-1px -1px 0 var(--gl),1px 1px 0 var(--gx)}
+.pull{position:absolute;left:4px;bottom:118px;width:7px;height:74px;border-radius:4px;background:linear-gradient(90deg,#f0d68f,#c39a3b 40%,#7a5a1a);box-shadow:2px 3px 3px #0008}
+.brass{height:15px;margin:11px -7px -4px;background:linear-gradient(100deg,#e3c377,#b88f34 40%,#93702a);box-shadow:0 1px 0 #0008}
+/* hanging sign on its bracket */
+.hanging{position:absolute;z-index:1;left:100%;top:190px;width:114px;color:#fff;text-decoration:none}
+.hanging svg{display:block;width:114px;height:44px}
+.hanging span{display:block}
+.hanging .board{position:relative;margin:-2px 0 0 10px;width:102px;padding:15px 6px 14px;text-align:center;background:var(--g);box-shadow:inset 1px 1px 0 var(--gl),inset -1px -1px 0 var(--gx),inset 0 0 0 4px var(--g),inset 0 0 0 5px var(--gilt),5px 7px 9px #4b3c1f80}
+.hanging .sign{font-size:18px;line-height:1.12;color:var(--giltl)}.hanging .hrs{font-size:14px;line-height:1.25;margin-top:7px}
+/* pavement */
+.pave{position:relative;height:34px;background:linear-gradient(#3b32208c,#3b322000 12px),repeating-linear-gradient(90deg,#8d846f 0 1.5px,transparent 1.5px 190px),linear-gradient(#c3b89f,#b4a88d)}
+.step{display:none}
+@media(max-width:1519px){.street{--wall:max(32px,4.5vw)}.hanging{display:none}}
+@media(max-width:1179px){.fascia h1{font-size:4.4vw}.street{--wall:max(24px,3vw);--pil:36px;--ov:16px;padding-top:28px}.hanging{display:none}.hang .card{font-size:14px;padding:7px 8px}}
+@media(max-width:959px){.bays{grid-template-columns:var(--pil) minmax(0,1fr) var(--pil)}.bays>.pil:nth-child(3),.porch{display:none}.fascia{--fh:136px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px 0}
+  .fascia h1{order:-1;width:100%;text-align:center;font-size:clamp(46px,8vw,68px);transform:none}.fascia p{font-size:19px}html[lang=hi] .fascia h1{font-size:clamp(58px,9.8vw,82px);transform:none;margin-bottom:-14px}.fascia p+h1+p::before{content:"·";margin:0 .45em}
+  .window{min-height:52vw}.stall{height:auto}.street{min-height:0}.plate{font-size:19px;min-height:72px}}
+@media(max-width:640px){
+  .street{--wall:11px;--pil:20px;--ov:8px;--r:30px;padding-top:12px;min-height:calc(var(--full) - var(--head))}
+  .cornice{height:30px}.cornice i:nth-child(1){height:3px}.cornice i:nth-child(2){top:3px;height:2px}.cornice i:nth-child(3){top:5px;height:9px}.cornice i:nth-child(4){top:14px;height:8px}.cornice i:nth-child(5){top:22px;height:8px}
+  .fascia{--fh:104px;gap:8px 0;padding:4px var(--pil) 0}
+  .fascia::before{display:none}
+  .fascia h1{font-size:clamp(31px,9.3vw,50px);transform:none;text-shadow:1px 1px 0 #7a5a1a,2px 2px 0 #05100c}
+  html[lang=hi] .fascia h1{font-size:clamp(46px,13.4vw,66px);line-height:1.1;margin-bottom:-6px}
+  .fascia p{font-size:15px;line-height:1.2;text-shadow:1px 1px 0 #05100c}html[lang=hi] .fascia p{font-size:17px}
+  .arch{height:9px;background:linear-gradient(var(--gl) 1px,var(--gm) 1px 4px,var(--gx) 4px 5px,var(--g) 5px 8px,var(--gd) 8px)}
+  .pil::before{inset:16px 5px 48px;border-width:1px}.pil::after{height:26px;inset-inline:-2px}
+  .window{min-height:250px;max-height:600px}.window picture img{object-position:50% 50%}
+  .lights{grid-template-columns:1fr}.light:not(:nth-child(2)){display:none}.light:nth-child(2)::before{inset:6px 5px 4px}.light .card{bottom:13px}
+  .stall{grid-template-columns:1fr 1fr;gap:7px;padding:11px 8px 12px}.stall .panel:nth-child(2){grid-column:1/-1;order:-1;padding:0;border:0;background:none}.panel>p{font-size:16px;line-height:1.3}.panel{padding:3px;border-width:1.5px}.plate{font-size:15.5px;min-height:62px;padding:6px 8px}
+  .plinth{height:14px}.pave{height:26px}.pave{background:none}.step{display:block;width:100%;height:100%}
+}
+
+/* ---------- cakes on the marble shelf ---------- */
+.cakes{background:linear-gradient(105deg,#f1f4f0,#dfe6e0);padding-top:clamp(52px,7vw,92px);overflow:hidden}
+.cakes .intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 60px;align-items:end;width:calc(100% - 2*var(--gut))}
+.cakes h2{color:var(--g);max-width:14em}.cakes .intro p{margin-top:12px}
+.write label{display:block;font-weight:700;margin-bottom:8px}
+.write input{width:100%;height:56px;padding:0 16px;font:400 20px/1.3 var(--form);color:var(--ink);background:#fff;border:1.5px solid #1b1b1980;border-radius:4px;-webkit-appearance:none;appearance:none}
+.write input::placeholder{color:#5d5d57;opacity:1}
+.shelf{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;margin-top:8px}.shelf::-webkit-scrollbar{display:none}
+.slab{--cw:min(248px,calc((100vw - 2*var(--gut))/5));--edge:66px;position:relative;display:flex;justify-content:center;min-width:100%;padding-inline:var(--gut);isolation:isolate}
+.slab::before,.slab::after{content:"";position:absolute;z-index:-1;inset-inline:0;background-image:var(--marble);background-size:max(1400px,100%) 170px}
+.slab::before{bottom:var(--edge);height:calc(var(--cw)*.27);background-position:0 0;box-shadow:inset 0 14px 16px -12px #26342d59}
+.slab::after{bottom:0;height:var(--edge);background-position:0 -100px;box-shadow:inset 0 1.5px 0 #ffffffc0,inset 0 40px 40px 10px #5a625c38,inset 0 -14px 14px -8px #2f37333d}
+.slab [data-cake] img,.niche [data-cake] img{-webkit-mask-image:radial-gradient(farthest-side,#000 91%,transparent);mask-image:radial-gradient(farthest-side,#000 91%,transparent)}
+.slab li{flex:none;width:var(--cw);scroll-snap-align:center}
+.slab a{display:block;text-decoration:none;color:inherit}
+.slab [data-cake]{width:114%;margin:0 -7% -2.5%;transition:transform .25s ease-out;transform-origin:50% 84%}
+@media(hover:hover){.slab a:hover [data-cake]{transform:scale(1.025)}}
+.slab .edge{height:var(--edge);display:grid;place-items:center}
+@media(max-width:1000px) and (min-width:761px){.slab a .card{font-size:var(--s0);padding:8px 10px;white-space:nowrap}}
+.slab .card{font-size:var(--s1);padding:8px 16px;box-shadow:1px 3px 4px #2a332e80}
+.slab [aria-current=true] .card{background:var(--g);color:#fff}
+@media(max-width:760px){.cakes .intro{grid-template-columns:1fr;gap:20px}.slab{--cw:clamp(140px,38.5vw,250px);--edge:58px;justify-content:flex-start;width:max-content;padding-inline:10px}.slab .card{font-size:var(--s0);padding:8px 10px;white-space:nowrap;max-width:none}.shelf{margin-top:20px}}
+.cakes .note{width:calc(100% - 2*var(--gut));margin-top:14px;font-size:var(--s0)}
+
+/* ---------- signwritten menu board ---------- */
+.menu{background:linear-gradient(90deg,var(--gx) 0 1px,var(--gl) 1px 2px,transparent 2px) 0 0/112px 100%,var(--g);padding:clamp(52px,7vw,92px) var(--gut)}
+.board-big{position:relative;background:var(--ink);color:#fff;padding:clamp(34px,4.6vw,64px) clamp(20px,5vw,76px) clamp(30px,4vw,54px);
+  box-shadow:0 0 0 1.5px var(--gx),0 0 0 10px #1c4537,0 0 0 11.5px var(--gx),12px 18px 26px 8px #03090799,inset 6px 8px 14px -4px #000}
+.board-big::after{content:"";position:absolute;inset:-10px;pointer-events:none;border:1.5px solid;border-color:#4b7b68 #0a1c16 #0a1c16 #4b7b68}
+.board-big::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--gilt);pointer-events:none;opacity:.8}
+.board-big header{text-align:center;display:grid;justify-items:center;gap:10px;margin-bottom:clamp(20px,3vw,38px)}
+.board-big h2{color:var(--giltl);font-size:clamp(32px,4.6vw,60px);text-shadow:1px 1px 0 #8f6c22,2px 2px 0 #7a5a1a,3px 3px 0 #000,4px 4px 0 #000}
+.board-big [data-open]{font-weight:400}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px clamp(28px,5vw,76px)}
+.dishes li{display:grid;grid-template-columns:clamp(84px,13.5vw,190px) minmax(0,1fr) auto;gap:clamp(12px,1.6vw,22px);align-items:center;padding:2px 0}
+.dishes img{width:100%;height:auto;aspect-ratio:1/.84;object-fit:cover;object-position:50% 70%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}
+.dishes h3{line-height:1.2}
+.menu .o-add{background:var(--ox);border:1.5px solid var(--gilt);color:#fff;font:700 var(--s1)/1.2 var(--form)}.menu .o-add:hover{background:var(--oxl)}
+.menu .o-step button{border-color:var(--gilt)}
+.board-big footer{margin-top:clamp(20px,3vw,34px);display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:center;text-align:center}
+.menu .plate{display:inline-flex;font-size:var(--s1);padding:8px 28px}
+@media(max-width:880px){.dishes{grid-template-columns:1fr;gap:2px}}
+@media(max-width:640px){.menu{padding-inline:20px}.dishes li{grid-template-columns:74px minmax(0,1fr) auto;gap:8px;padding:7px 0}.dishes h3{font-size:17px}.menu .o-add{min-width:64px;padding:6px 14px}.menu .o-step output{min-width:24px}.board-big{padding-inline:21px}.board-big footer .plate{width:100%}}
+@media(max-width:380px){.board-big{padding-inline:15px}.board-big::before{inset:7px}.dishes li{grid-template-columns:62px minmax(0,1fr) auto;gap:6px}.dishes h3{font-size:16px}.menu .o-step output{font-size:16px}}
+
+.price{color:var(--giltl);font-size:var(--s2);line-height:1.3;margin-top:2px}
+.price.ask{font-size:16px}
+.board-big .note{text-align:center;font-size:var(--s0);margin-top:14px}
+.full{margin-top:22px;border-top:1.5px solid #c39a3b99}
+.full summary{display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;cursor:pointer;list-style:none;font:700 var(--s2)/1.2 var(--sign);color:var(--giltl)}html[lang=hi] .full summary{font-weight:400}.full summary::-webkit-details-marker{display:none}
+.full summary::after{content:"";width:11px;height:11px;border:solid;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.full[open] summary::after{transform:translateY(3px) rotate(225deg)}
+[data-fullmenu]{columns:3;column-gap:44px;padding-top:10px}
+[data-fullmenu] section{break-inside:avoid;margin-bottom:26px}[data-fullmenu] section h3{color:var(--giltl);font-size:20px;padding-bottom:6px;border-bottom:1px solid #c39a3b73}
+[data-fullmenu] li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 8px;align-items:center;min-height:50px;line-height:1.3;font-size:16px;border-bottom:1px solid #ffffff1f}
+.m-price{color:var(--giltl);text-align:right;max-width:84px;font-size:var(--s0)}
+.menu [data-fullmenu] .o-add{position:relative;min-width:56px;min-height:44px;padding:0 8px;border:0;background:none;font-size:var(--s0);z-index:0}.menu [data-fullmenu] .o-add::before{content:"";position:absolute;z-index:-1;inset:6px 2px;border-radius:3px;background:var(--ox);box-shadow:0 0 0 1px #c39a3bb3}
+@media(max-width:1130px){[data-fullmenu]{columns:2;column-gap:36px}}
+@media(max-width:700px){[data-fullmenu]{columns:1}[data-fullmenu] li{grid-template-columns:minmax(0,1fr) auto;padding:4px 0}.m-name{grid-area:1/1}.m-price{grid-area:2/1;text-align:left;max-width:none}[data-fullmenu] li>:last-child{grid-area:1/2/3/3}.price{font-size:19px}.full summary{font-size:20px}}
+
+/* ---------- counter order book ---------- */
+.order{background:var(--pale);padding:clamp(48px,6vw,80px) var(--gut);font-family:var(--form)}
+.order h2{color:var(--g);margin-bottom:26px}
+.book{position:relative;background:linear-gradient(120deg,#6b2429,var(--ox) 30%,#481217);padding:0 13px 15px;border-radius:5px 5px 7px 7px;box-shadow:inset 1px 1px 0 #93484e,inset -1px -1px 0 #2e0a0d,8px 14px 26px #1b2a2459}
+.tabs{display:flex;gap:6px;padding:13px 0 0;margin-left:calc(40% + 22px)}
+.tabs button{flex:0 1 auto;min-height:50px;padding:8px 26px;border:0;border-radius:6px 6px 0 0;background:#d9cdb3;color:var(--ink);font:700 var(--s1)/1.2 var(--form);cursor:pointer}
+.tabs [aria-selected=true]{background:#fffefa}
+.tabs button:focus-visible{outline-offset:-5px;outline-color:var(--g)}
+.pages{position:relative;display:grid;grid-template-columns:40% 60%;background:#fffefa;border-radius:3px;box-shadow:0 1px 0 #d8d0be,0 3px 0 #fffefa,0 4px 0 #cfc6b2}
+.pages::before{content:"";position:absolute;inset:0 auto 0 calc(40% - 46px);width:92px;background:linear-gradient(90deg,#5a4a2600,#5a4a2614 38%,#5a4a2647 50%,#5a4a2614 58%,#5a4a2600);pointer-events:none}
+.leftpage{padding:32px 52px 40px 32px;position:relative}.stick{position:sticky;top:calc(var(--head) + 22px)}
+.rightpage{padding:34px clamp(24px,3.4vw,48px) 40px 56px;min-width:0}
+.niche{position:relative;overflow:hidden;border-radius:30px 30px 0 0;padding:4% 3% 0;background:linear-gradient(90deg,#0b241b 0 1px,#28523f 1px 2px,transparent 2px) 0 0/20% 100%,linear-gradient(110deg,#23503f,#153a2d);box-shadow:inset 4px 6px 12px -3px #0009}
+.niche::before{content:"";position:absolute;inset:auto 0 0;height:25%;background:var(--marble) 0 0/1100px 134px;box-shadow:inset 0 10px 12px -8px #1b2a2473}
+.niche [data-cake]{margin-bottom:1%}
+.cap{margin-top:14px;font-size:var(--s0);line-height:1.45}.cap.t{font-weight:700;font-size:var(--s1);margin-bottom:-12px}
+.slip h3{margin-bottom:10px}.slip li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #1b1b1933}.slip li b{font-variant-numeric:tabular-nums}
+.slip .sum{margin-top:14px;font-size:var(--s2);line-height:1.3}.slip .sum small{display:block;font-size:var(--s0)}
+.slip img{width:78%;height:auto;margin:0 auto 14px}
+.o-field input:not([type=radio]),.o-field select,.o-field textarea,.o-picks span,.o-hint,.o-note,.o-dishes{font-family:var(--form)}
+@media(max-width:560px){.o-two{gap:10px}.o-field input[type=date],.o-two select{font-size:16px;padding-inline:10px}}
+.slip img,.o-dishes img,.o-flavour img{-webkit-mask-image:radial-gradient(farthest-side,#000 84%,transparent);mask-image:radial-gradient(farthest-side,#000 84%,transparent)}
+@media(max-width:560px){.o-days span,.o-time span{padding-inline:6px}.o-days label,.o-time label{flex-basis:80px}.o-days .o-date{flex-basis:112px}}
+.o-go{font-size:var(--s1)}.o-dishes b{font-size:var(--s1)}.o-total{font-size:var(--s2)}.o-design{padding:8px;background:#f7f0e1;border-left:4px solid var(--ox)}.o-design img{height:88px}.order .o-full h3{font-family:var(--form);font-weight:700!important}.o-date span{text-align:center}.o-full summary::after{color:var(--ox)}
+@media(max-width:860px){.order{padding-inline:10px}.order h2{padding-inline:calc(var(--gut) - 10px)}.tabs{margin-left:0}.tabs button{flex:1;padding:8px 10px}.book{padding:0 7px 10px}.tabs{padding-top:8px}.pages{grid-template-columns:minmax(0,1fr)}.pages::before{display:none}.leftpage{padding:18px 18px 0}.rightpage{padding:22px 18px 30px}.stick{position:static}
+  .niche{height:158px;padding:0;border-radius:24px 24px 0 0;background-size:62px 100%,100% 100%}.niche::before{height:34%}.niche [data-cake]{width:196px;margin:-26px auto 0}.leftpage .cap{text-align:center;margin-top:8px}.leftpage .cap.t{display:none}.leftpage[data-panel=food]{display:none}}
+
+/* ---------- 1948 ---------- */
+.story{background:var(--ox);color:#fff}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,90px);padding-block:clamp(44px,5vw,72px);width:calc(100% - 2*var(--gut))}
+.story img{width:100%;height:clamp(360px,38vw,540px);object-fit:cover;object-position:50% 62%;box-shadow:0 0 0 1.5px #0a1e17,0 0 0 13px var(--g),0 0 0 14.5px #0a1e17,14px 18px 24px 8px #1d0608a6}
+.story h2{font-size:clamp(36px,5.2vw,70px);color:var(--giltl)}html[lang=hi] .story h2{font-family:"Rozha One","Tiro Devanagari Hindi",serif;line-height:1.25}
+.story p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:26em}
+@media(max-width:700px){.story .wrap{grid-template-columns:1fr;gap:34px;padding-block:52px 62px}.story .wrap>div{order:-1}.story img{height:auto;aspect-ratio:1/.92;width:calc(100% - 26px);margin-inline:auto}}
+
+/* ---------- real cakes, behind a second window ---------- */
+.photos{background:#f7f0e1;padding:clamp(48px,6vw,84px) var(--gut) clamp(52px,6vw,88px)}
+.photos .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 40px;margin-bottom:26px}.photos h2{color:var(--g)}
+.sash{position:relative;background:var(--g);padding:16px 16px 14px;box-shadow:inset 1.5px 1.5px 0 var(--gl),inset -1.5px 0 0 var(--gx),8px 12px 22px #6b5a3680}
+.sash::after{content:"";position:absolute;inset:100% -9px auto;height:15px;background:linear-gradient(#4b7b68 2px,var(--gm) 2px 9px,var(--gx) 9px 10px,#12312700 10px),#14362b;box-shadow:0 8px 12px -2px #6b5a36a6}
+[data-photolist]{display:grid;grid-template-columns:4.7fr 3.7fr 3.6fr;grid-template-rows:350px 350px;grid-auto-rows:420px;gap:12px}
+.photos figure{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:#fffdf7;box-shadow:0 0 0 1.5px #0a1e17,0 0 0 3px #2f5c4b;overflow:hidden}
+.photos figure:nth-child(1){grid-area:1/1/3/2;border-radius:30px 0 0 0}.photos figure:nth-child(2){grid-area:1/2/2/3}.photos figure:nth-child(3){grid-area:2/2/3/3}.photos figure:nth-child(4){grid-area:1/3/3/4;border-radius:0 30px 0 0}
+.photos img{flex:1;min-height:0;width:100%;object-fit:cover}
+.photos figure:nth-child(1) img{object-position:50% 100%}.photos figure:nth-child(2) img{object-position:50% 74%}.photos figure:nth-child(3) img{object-position:50% 72%}.photos figure:nth-child(4) img{object-position:42% 50%}
+.photos figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding:5px 16px;line-height:1.3}
+.photos figcaption span{font-weight:700;padding:6px 0}.photos figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--ox);font-weight:700;text-underline-offset:5px}
+@media(max-width:1000px){[data-photolist]{display:block;columns:2;column-gap:12px}.photos figure{break-inside:avoid;margin-bottom:12px;border-radius:0!important}.photos img{flex:none;height:auto}.photos figcaption{display:block}.photos figcaption span{display:block}}
+@media(min-width:641px) and (max-width:1000px){.photos figure:nth-child(2) img{aspect-ratio:1/1.314}}
+@media(max-width:640px){.photos{padding:44px 0 58px}.photos .head{padding-inline:var(--gut);margin-bottom:20px}.sash{padding:12px 0 12px}.sash::after{inset-inline:0}
+  [data-photolist]{display:flex;columns:auto;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding:3px 16px;scrollbar-width:none}[data-photolist]::-webkit-scrollbar{display:none}
+  .photos figure{flex:none;width:76vw;max-width:330px;margin:0;scroll-snap-align:start}.photos figure:nth-child(even){width:68vw}.photos img{flex:1;height:min(94vw,400px)}.photos figcaption{display:block;padding:7px 14px 3px}.photos figcaption span{display:block;padding:0}}
+
+/* ---------- contact plates ---------- */
+.contact{background:var(--g);padding:clamp(52px,6vw,84px) var(--gut)}
+.contact h2{color:var(--giltl);text-shadow:1px 1px 0 #7a5a1a,2px 2px 0 #05100c;margin-bottom:30px}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.enamel{color:var(--ink);padding:30px clamp(22px,3vw,40px) 24px;border-radius:5px;background:#fffdf7;box-shadow:3px 4px 8px #030907a6}
+.enamel.brassy{background:#d2ae5c}
+.enamel h3{font-size:clamp(25px,2.6vw,34px)}.enamel .tel{display:inline-block;font:700 clamp(27px,3vw,38px)/1.2 var(--text);margin:14px 0 4px;text-decoration:none;font-variant-numeric:lining-nums;padding:7px 0}
+.enamel .tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.enamel .links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:6px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:5px}
+.enamel :focus-visible{outline-color:var(--g)}
+.where{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-top:28px;background:#f7f0e1;color:var(--ink);align-items:stretch;border-radius:5px;overflow:hidden;box-shadow:3px 4px 8px #030907a6}
+.where>div:last-child{align-self:center;padding:28px clamp(22px,3vw,40px)}
+.card-map{min-height:260px;background:#e8dfcb;display:grid;place-items:center;padding:24px}
+.nameplate{background:#fff;color:var(--ink);padding:18px clamp(20px,3.4vw,44px) 16px;border:4px solid var(--ink);outline:5px solid #fff;text-align:center;box-shadow:4px 6px 10px 5px #5b4c2c59}
+.nameplate b{display:block;font:700 clamp(25px,3.2vw,40px)/1.15 var(--sign)}html[lang=hi] .nameplate b{font-weight:400;line-height:1.3}.nameplate span{display:block;margin-top:6px;color:var(--ox);font-weight:700}
+.where p{margin-bottom:12px}.where .plate{font-size:var(--s1);display:inline-flex;padding:8px 28px;background:var(--g);box-shadow:none;border-radius:4px}.where .plate:hover{background:#21503f}
+@media(max-width:900px){.plates{gap:16px}.where{margin-top:16px}}
+@media(max-width:699px){.plates,.where{grid-template-columns:minmax(0,1fr)}.card-map{min-height:190px;padding:14px}}
+
+.foot{background:var(--ink);color:#fff;padding:30px var(--gut) calc(30px + env(safe-area-inset-bottom))}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;justify-content:space-between}.foot .sign{font-size:var(--s2)}
+
+/* ---------- phone order bar ---------- */
+.bar{display:none}
+@media(max-width:640px){html{scroll-padding-bottom:80px}.foot{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;z-index:39;inset:auto 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 #1b1b1933;transition:transform .22s ease-out,visibility .22s}
+.bar.away{transform:translateY(105%);visibility:hidden}
+.bar a{display:flex;align-items:center;justify-content:center;min-height:50px;background:var(--ox);color:#fff;font:700 16px/1.2 var(--form);text-decoration:none;border-radius:4px}
+.bar .full{display:none;grid-column:1/-1}.bar.has a:not(.full){display:none}.bar.has .full{display:flex;justify-content:space-between;padding:4px 18px;min-height:56px}.bar .full>span:first-child{font-weight:400;font-size:15px}.bar [data-bartext],.bar [data-total]{display:block}.bar small{display:none}.bar .full>[data-t]{text-decoration:underline;text-underline-offset:4px}}
+.niche [data-cake].real img{inset:0;width:100%;height:100%}
+@media(max-width:374px){.top{padding-inline:12px;gap:0}.top .name{font-size:15px}.top nav{gap:0}.top nav a{padding:0 3px;font-size:14px}.top .go{padding:0 10px;font-size:15px}.o-flavour{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:881px) and (max-width:1279px){.dishes{grid-template-columns:1fr}.dishes li{grid-template-columns:clamp(84px,11vw,130px) minmax(0,1fr) auto}}
+@media(max-width:640px){.menu .o-step output{min-width:30px}}
+@media(max-height:480px) and (orientation:landscape){.window{min-height:0;height:170px;flex:none}}
+@media(max-width:900px){[data-order=food] .o-two{grid-template-columns:1fr 1.7fr;gap:8px}[data-order=food] .o-two select{padding:11px 26px 11px 9px;font-size:16px;background-position:right 8px center}}
+@media(max-width:340px){[data-order=food] .o-two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#order-cake" data-hi="सीधे ऑर्डर पर जाएँ">Skip to order</a>
+<header class="top">
+  <a class="name sign" href="#top" data-hi="शर्मा बेकर्स">Sharma Bakers</a>
+  <nav aria-label="Main" data-hi-label="मुख्य"><a href="#menu" data-hi="मेन्यू">Menu</a><a href="#contact" data-hi="संपर्क">Contact</a></nav>
+  <div class="lang" role="group" aria-label="Language" data-hi-label="भाषा"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+  <a class="go" href="#order-cake" data-hi="ऑर्डर">Order</a>
+</header>
+
+<main id="top">
+<div class="street">
+  <div class="front">
+    <div class="cornice" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="fascia">
+      <svg class="console l" viewBox="0 0 46 126" preserveAspectRatio="none" aria-hidden="true"><use href="#console"/></svg>
+      <p class="sign" data-hi="तहसील चौक, कांगड़ा">Tehsil Chowk, Kangra</p>
+      <h1 class="sign" data-hi="शर्मा बेकर्स">Sharma Bakers</h1>
+      <p class="sign" data-hi="1948 से">Since 1948</p>
+      <svg class="console r" viewBox="0 0 46 126" preserveAspectRatio="none" aria-hidden="true"><use href="#console"/></svg>
+    </div>
+    <div class="arch" aria-hidden="true"></div>
+    <div class="bays">
+      <div class="pil" aria-hidden="true"></div>
+      <div class="shop">
+        <div class="window">
+          <picture><img src="img/window.webp" width="1760" height="1100" fetchpriority="high" alt="Shop window with three decorated cakes on marble, under brass lamps" data-hi-alt="दुकान की खिड़की में मार्बल पर सजे तीन केक, ऊपर पीतल के लैंप"></picture>
+          <div class="glass" aria-hidden="true"></div>
+          <div class="lights">
+            <a class="light" href="#order-cake" data-flavour="strawberry"><span class="card" data-hi="स्ट्रॉबेरी">Strawberry</span></a>
+            <a class="light" href="#order-cake" data-flavour="blackforest"><span class="card" data-hi="ब्लैक फ़ॉरेस्ट">Black forest</span></a>
+            <a class="light" href="#order-cake" data-flavour="butterscotch"><span class="card" data-hi="बटरस्कॉच">Butterscotch</span></a>
+          </div>
+        </div>
+        <div class="sill" aria-hidden="true"></div>
+        <div class="stall" id="plates">
+          <div class="panel"><a class="plate" href="#order-cake" data-hi="केक ऑर्डर करें">Order a cake</a></div>
+          <div class="panel"><p id="from"></p></div>
+          <div class="panel"><a class="plate" href="#order-food" data-hi="फ़ास्ट फ़ूड ऑर्डर करें">Order fast food</a></div>
+        </div>
+        <div class="plinth" aria-hidden="true"></div>
+      </div>
+      <div class="pil" aria-hidden="true"></div>
+      <a class="porch" href="#order-cake" aria-label="Order here" data-hi-label="यहाँ ऑर्डर करें">
+        <span class="soffit"></span><span class="side"></span><span class="side r"></span>
+        <svg viewBox="0 0 240 46" preserveAspectRatio="none"><path d="M24 0H216L240 46H0z" fill="#ddd4bf"/><path d="M24.0 0L48.0 0L44.9 8L19.8 8zM72.0 0L96.0 0L95.0 8L69.9 8zM120.0 0L144.0 0L145.0 8L120.0 8zM168.0 0L192.0 0L195.1 8L170.1 8zM44.9 8L69.9 8L67.2 18.5L40.8 18.5zM95.0 8L120.0 8L120.0 18.5L93.6 18.5zM145.0 8L170.1 8L172.8 18.5L146.4 18.5zM195.1 8L220.2 8L225.7 18.5L199.2 18.5zM14.3 18.5L40.8 18.5L35.9 31L7.8 31zM67.2 18.5L93.6 18.5L92.0 31L63.9 31zM120.0 18.5L146.4 18.5L148.0 31L120.0 31zM172.8 18.5L199.2 18.5L204.1 31L176.1 31zM35.9 31L63.9 31L60.0 46L30.0 46zM92.0 31L120.0 31L120.0 46L90.0 46zM148.0 31L176.1 31L180.0 46L150.0 46zM204.1 31L232.2 31L240.0 46L210.0 46z" fill="#1f2320"/><path d="M24 0H216L224 15H16z" fill="#06100c" opacity=".42"/></svg>
+        <span class="leafbox"><span class="fan sign">1948</span><span class="leaf"><span class="pane"><img src="img/counter.webp" width="1760" height="1100" alt=""><span class="hang"><span class="card" data-hi="यहाँ ऑर्डर करें">Order here</span></span></span><span class="kick"></span><span class="brass"></span><span class="pull"></span></span></span>
+      </a>
+      <div class="pil" aria-hidden="true"></div>
+    </div>
+    <a class="hanging" href="#menu"><svg viewBox="0 0 114 44" aria-hidden="true"><g fill="none" stroke="#1B1B19"><path d="M4 9H113" stroke-width="4"/><path d="M4 41C24 38 40 27 44 10" stroke-width="2.500"/><path d="M27 10V44M95 10V44" stroke-width="2"/></g><path d="M0 1h5v43H0z" fill="#1B1B19"/></svg><span class="board"><span class="sign" data-hi="शर्मा फ़ास्ट फ़ूड">Sharma Fast Food</span><span class="hrs" data-hi="रोज़ 2 से 11 बजे">2 to 11 pm</span></span></a>
+  </div>
+  <div class="pave" aria-hidden="true"><svg class="step" viewBox="0 0 400 26" preserveAspectRatio="none"><path d="M0 0H400V26H0z" fill="#ddd4bf"/><path d="M-6.0 0L19.8 0L9.0 5L-18.3 5zM45.5 0L71.2 0L63.6 5L36.3 5zM97.0 0L122.8 0L118.1 5L90.8 5zM148.5 0L174.2 0L172.7 5L145.4 5zM200.0 0L225.8 0L227.3 5L200.0 5zM251.5 0L277.2 0L281.9 5L254.6 5zM303.0 0L328.8 0L336.4 5L309.2 5zM354.5 0L380.2 0L391.0 5L363.7 5zM9.0 5L36.3 5L21.5 13L-8.2 13zM63.6 5L90.8 5L81.0 13L51.2 13zM118.1 5L145.4 5L140.5 13L110.8 13zM172.7 5L200.0 5L200.0 13L170.2 13zM227.3 5L254.6 5L259.5 13L229.8 13zM281.9 5L309.2 5L319.0 13L289.2 13zM336.4 5L363.7 5L378.5 13L348.8 13zM391.0 5L418.3 5L438.0 13L408.2 13zM-38.0 13L-8.2 13L-36.2 26L-70.0 26zM21.5 13L51.2 13L31.2 26L-2.5 26zM81.0 13L110.8 13L98.8 26L65.0 26zM140.5 13L170.2 13L166.2 26L132.5 26zM200.0 13L229.8 13L233.8 26L200.0 26zM259.5 13L289.2 13L301.2 26L267.5 26zM319.0 13L348.8 13L368.8 26L335.0 26zM378.5 13L408.2 13L436.2 26L402.5 26z" fill="#1f2320"/><path d="M0 0H400V5H0z" fill="#06100c" opacity=".35"/></svg></div>
+</div>
+
+<section class="photos" id="photos" data-photos aria-labelledby="h-photos"><div class="wrap">
+  <div class="head"><h2 id="h-photos" data-hi="हमारे बनाए केक">Cakes we’ve made</h2><p data-hi="ये हमारी दुकान की असली तस्वीरें हैं।">These are real photos from our shop.</p></div>
+  <div class="sash"><div data-photolist tabindex="0" role="group" aria-labelledby="h-photos"></div></div>
+</div></section>
+
+<section class="cakes" id="cakes" aria-labelledby="h-cakes">
+  <div class="intro wrap">
+    <div><h2 id="h-cakes" data-hi="नाम लिखिए, हर केक पर देखिए">Write a name, see it on every cake</h2><p data-hi="जो केक पसंद आए, उस पर टैप करके ऑर्डर करें।">Tap the cake you like to order it.</p></div>
+    <div class="write"><label for="w1" data-hi="केक पर नाम">Name on the cake</label><input id="w1" data-writing maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Aarav or माँ"></div>
+  </div>
+  <p class="note wrap" data-t="illus"></p>
+  <div class="shelf"><ul class="slab">
+    <li><a href="#order-cake" data-flavour="chocolate"><div data-cake="chocolate" data-sample="Aarav"></div><span class="edge"><span class="card" data-hi="चॉकलेट">Chocolate</span></span></a></li>
+    <li><a href="#order-cake" data-flavour="strawberry"><div data-cake="strawberry" data-sample="माँ"></div><span class="edge"><span class="card" data-hi="स्ट्रॉबेरी">Strawberry</span></span></a></li>
+    <li><a href="#order-cake" data-flavour="blackforest"><div data-cake="blackforest" data-sample="Papa"></div><span class="edge"><span class="card" data-hi="ब्लैक फ़ॉरेस्ट">Black forest</span></span></a></li>
+    <li><a href="#order-cake" data-flavour="butterscotch"><div data-cake="butterscotch" data-sample="दादी"></div><span class="edge"><span class="card" data-hi="बटरस्कॉच">Butterscotch</span></span></a></li>
+    <li><a href="#order-cake" data-flavour="pineapple"><div data-cake="pineapple" data-sample="Diya"></div><span class="edge"><span class="card" data-hi="पाइनएपल">Pineapple</span></span></a></li>
+  </ul></div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="h-menu">
+  <div class="board-big wrap">
+    <header><h2 id="h-menu" data-hi="शर्मा फ़ास्ट फ़ूड">Sharma Fast Food</h2><p data-hi="रोज़ दोपहर 2 से रात 11 बजे तक">Every day, 2 pm to 11 pm</p><p data-open></p></header>
+    <ul class="dishes">
+      <li><img src="img/momos.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="इंडियन मैजिक मसाला मोमो">Indian Magic Masala Momo</h3><p class="price" data-price="momos"></p></div><div data-step="momos"></div></li>
+      <li><img src="img/pasta.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="चीज़ व्हाइट सॉस पास्ता">Cheese White Sauce Pasta</h3><p class="price" data-price="pasta"></p></div><div data-step="pasta"></div></li>
+      <li><img src="img/bread.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="चीज़ी गार्लिक ब्रेड">Cheesy Garlic Bread</h3><p class="price" data-price="bread"></p></div><div data-step="bread"></div></li>
+      <li><img src="img/burger.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="बर्गर">Burger</h3><p class="price" data-price="burger"></p></div><div data-step="burger"></div></li>
+      <li><img src="img/fries.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="फ्रेंच फ्राइज़ मसाला">French Fries Masala</h3><p class="price" data-price="fries"></p></div><div data-step="fries"></div></li>
+      <li><img src="img/shake.webp" width="700" height="700" loading="lazy" alt=""><div><h3 data-hi="चॉकलेट शेक">Chocolate Shake</h3><p class="price" data-price="shake"></p></div><div data-step="shake"></div></li>
+    </ul>
+    <p class="note" data-t="illusFood"></p>
+    <details class="full"><summary><span data-hi="पूरा मेन्यू, दाम के साथ">Full menu with prices</span></summary><div data-fullmenu></div></details>
+    <footer><p data-hi="दाम हमारे मेन्यू से हैं। जहाँ दाम नहीं लिखा, वहाँ WhatsApp पर बताएँगे।">Prices from our menu. Where none is shown, we tell you on WhatsApp.</p><a class="plate" href="#order-food"><span id="menugo"></span></a></footer>
+  </div>
+</section>
+
+<section class="order" id="order" aria-labelledby="h-order">
+  <div class="wrap">
+    <h2 id="h-order" data-hi="WhatsApp पर ऑर्डर करें">Order on WhatsApp</h2>
+    <div class="book">
+      <div class="tabs" role="tablist" aria-labelledby="h-order"><button type="button" role="tab" data-tab="cake" id="t-cake" aria-controls="p-cake" data-hi="केक और पेस्ट्री">Cakes and pastries</button><button type="button" role="tab" data-tab="food" id="t-food" aria-controls="p-food" data-hi="फ़ास्ट फ़ूड">Fast food</button></div>
+      <div class="pages">
+        <div class="leftpage" data-panel="cake"><div class="stick" id="preview"><div class="niche"><div data-cake="live"></div></div><p class="cap t" data-t="preview"></p><p class="cap" data-t="illus"></p></div></div>
+        <div class="rightpage" data-panel="cake" id="p-cake" role="tabpanel" aria-labelledby="t-cake"><div data-order="bakery"></div></div>
+        <div class="leftpage" data-panel="food" hidden><div class="stick slip"><img id="slip-pic" src="img/momos.webp" width="700" height="700" loading="lazy" alt=""><h3 data-t="yours"></h3><ul id="slip"></ul><p id="slip-empty" data-t="empty"></p><p class="sum" data-total></p></div></div>
+        <div class="rightpage" data-panel="food" id="p-food" role="tabpanel" aria-labelledby="t-food" hidden><div data-order="food"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="h-story">
+  <div class="wrap"><div><h2 id="h-story" data-hi="1948 से कांगड़ा की अपनी बेकरी">Kangra’s own bakery since 1948</h2><p data-hi="शर्मा बेकर्स और शर्मा फ़ास्ट फ़ूड एक ही परिवार चलाता है। दोनों दुकानें तहसील चौक पर हैं। केक बनवाना हो या मोमो खाने हों, आइए।">One family runs Sharma Bakers and Sharma Fast Food, both at Tehsil Chowk. Come for a birthday cake, a bag of biscuits or a plate of momos.</p></div>
+  <img src="img/real/cookies.webp" width="1170" height="1494" loading="lazy" alt="Biscuits on the shelves at Sharma Bakers" data-hi-alt="शर्मा बेकर्स की शेल्फ़ पर बिस्कुट"></div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <h2 id="h-contact" data-hi="फ़ोन, समय और पता">Phone, hours and address</h2>
+    <div class="plates">
+      <div class="enamel brassy"><h3 data-hi="शर्मा बेकर्स">Sharma Bakers</h3><p data-hi="केक और पेस्ट्री">Cakes and pastries</p><a class="tel" href="tel:+919816450604">98164 50604</a><p data-hi="आज का समय जानने के लिए कॉल करें।">Call for today’s timings.</p><p class="links"><a href="https://wa.me/919816450604" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/sharmabakers_kangra/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/Sharma-Bakers-kangra-100064234386909/" target="_blank" rel="noopener">Facebook</a></p></div>
+      <div class="enamel"><h3 data-hi="शर्मा फ़ास्ट फ़ूड">Sharma Fast Food</h3><p data-hi="मोमो, पास्ता, बर्गर और शेक">Momos, pasta, burgers and shakes</p><a class="tel" href="tel:+919816077752">98160 77752</a><p data-hi="रोज़ दोपहर 2 से रात 11 बजे तक">Every day, 2 pm to 11 pm</p><p class="links"><a href="https://wa.me/919816077752" target="_blank" rel="noopener">WhatsApp</a><a data-map-link target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sharma+Fast+Food+Tehsil+Chowk+Kangra" data-hi="शर्मा फ़ास्ट फ़ूड: Google पर 4.2, 339 रिव्यू">Sharma Fast Food: 4.2 on Google, 339 reviews</a></p></div>
+    </div>
+    <div class="where">
+      <div class="card-map" data-map style="position:relative"><div class="nameplate"><b data-hi="तहसील चौक">Tehsil Chowk</b><span data-hi="कांगड़ा 176001">Kangra 176001</span></div></div>
+      <div><p data-hi="दोनों दुकानें तहसील चौक, कांगड़ा, हिमाचल प्रदेश 176001 पर हैं।">Both shops are at Tehsil Chowk, Kangra, Himachal Pradesh 176001.</p><a class="plate" data-route-link target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Sharma+Fast+Food+Tehsil+Chowk+Kangra" data-hi="रास्ता देखें">Get directions</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><p class="sign" data-hi="शर्मा बेकर्स">Sharma Bakers</p><p data-hi="तहसील चौक, कांगड़ा, हिमाचल प्रदेश 176001">Tehsil Chowk, Kangra, Himachal Pradesh 176001</p></div></footer>
+
+<div class="bar away" data-bar><a href="#order-cake" data-hi="केक ऑर्डर करें">Order a cake</a><a href="#order-food" data-hi="फ़ास्ट फ़ूड ऑर्डर करें">Order fast food</a><a class="full" href="#order-food"><span><span data-bartext></span><span data-total></span></span><span data-t="see"></span></a></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4638"/><stop offset=".28" stop-color="#447261"/><stop offset=".6" stop-color="#1a4234"/><stop offset="1" stop-color="#07150f"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1f18"/><stop offset=".25" stop-color="#1b4436"/><stop offset=".6" stop-color="#2a5848"/><stop offset="1" stop-color="#143529"/></linearGradient>
+  <symbol id="console" viewBox="0 0 46 126" preserveAspectRatio="none">
+    <path d="M3 126V0h40v126z" fill="#0d271e"/>
+    <path d="M4 9h38v88H4z" fill="url(#body)"/>
+    <path d="M4 9h1.500v88H4z" fill="#4b7b68"/><path d="M40.500 9H42v88h-1.500z" fill="#07150f"/>
+    <g fill="#0a1f18"><path d="M10 18h5v70h-5zM20.500 18h5v70h-5zM31 18h5v70h-5z"/></g><g fill="#4b7b68"><path d="M15 18h1.200v70H15zM25.500 18h1.200v70h-1.200zM36 18h1.200v70H36z"/></g>
+    <path d="M0 0h46v9H0z" fill="#214a3c"/><path d="M0 0h46v1.500H0z" fill="#4b7b68"/><path d="M0 8h46v1.500H0z" fill="#07150f"/>
+    <path d="M1 94h44v21H1z" fill="url(#roll)"/><path d="M1 94h1.500v21H1z" fill="#4b7b68" opacity=".7"/><path d="M8 115h30v6H8z" fill="url(#roll)"/>
+  </symbol></defs></svg>
+<script src="shop.js"></script>
+<script>
+{
+  const q = s => document.querySelector(s);
+  q('[data-map-link]').href = SHOP.map; q('[data-route-link]').href = SHOP.route;
+  let last = {}, lang = '', again = false;
+  // cheapest momo and shake on the printed menu, shown on the shopfront
+  const from = Math.max(...[MENU[1][2].filter(d => /momo/.test(d[0])), MENU[6][2].filter(d => /shake/.test(d[0]))].map(l => Math.min(...l.map(d => d[3] || 9999))));
+  if (matchMedia('(min-width:701px)').matches) q('details.full').open = true;
+  Shop.on(s => {
+    const hi = s.lang === 'hi', picked = ITEMS.filter(d => s.qty[d[0]]);
+    // the counter slip beside the food form, with the dish added last
+    q('#slip').innerHTML = picked.map(d => `<li><span>${d[hi ? 2 : 1]}</span><b>${s.qty[d[0]]}</b></li>`).join('');
+    q('#slip-empty').hidden = picked.length > 0;
+    const newest = DISHES.find(d => (s.qty[d[0]] || 0) > (last[d[0]] || 0)), pic = q('#slip-pic');
+    if (newest && !pic.src.endsWith(`/${newest[0]}.webp`)) pic.src = `img/${newest[0]}.webp`; last = { ...s.qty };
+    q('#menugo').textContent = picked.length ? (hi ? 'ऑर्डर देखें' : 'See order') : (hi ? 'फ़ास्ट फ़ूड ऑर्डर करें' : 'Order fast food');
+    document.querySelectorAll('.slab a').forEach(a => a.setAttribute('aria-current', a.dataset.flavour === FLAVOURS[s.flavour]?.[0]));
+    q('#from').textContent = hi ? `मोमो और शेक ₹${from} से` : `Momos and shakes from\u00a0₹${from}`;
+    document.querySelectorAll('.price').forEach(e => e.classList.toggle('ask', !e.textContent.startsWith('₹')));
+    [...q('[data-photolist]').children].forEach((f, i) => f.hidden = !PHOTOS[i][3]);   // the biscuit shelves have their own place, beside 1948
+    if (lang !== s.lang) { lang = s.lang; const names = hi ? ['आरव', 'माँ', 'पापा', 'दादी', 'दिया'] : ['Aarav', 'माँ', 'Papa', 'दादी', 'Diya']; document.querySelectorAll('.slab [data-cake]').forEach((c, i) => c.dataset.sample = names[i]); if (hi || again) queueMicrotask(() => Shop.set({})); again = true }
+    q('#w1').placeholder = hi ? 'आरव या माँ' : 'Aarav or माँ';
+  });
+  // the fonts arrive after the page, so write the names on the cakes again once the icing font is here
+  const css = q('#fonts'), ice = () => document.fonts.load('700 100px Kalam', 'Aमाँ').then(f => { if (f.length) q('#w1').dispatchEvent(new Event('input', { bubbles: true })) }, () => { });
+  css.media === 'all' ? ice() : css.addEventListener('load', () => setTimeout(ice));
+  // on phones one language button is hidden, so keep keyboard focus on the other
+  document.addEventListener('click', e => { const b = e.target.closest('.lang button'); if (b && !b.offsetParent) q('.lang button[aria-pressed=false]').focus() });
+  // the phone bar rests while the shopfront buttons or the order form are in view
+  const seen = new Set(), bar = q('.bar'), watch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle('away', seen.size > 0) });
+  watch.observe(q('#plates')); watch.observe(q('#order'));
+}
+</script>
+</body>
+</html>
