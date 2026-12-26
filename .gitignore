@@ -17,3 +17,13 @@ android/local.properties
 *.colpkg
 game/index.html
 game/super-data.js
+
+# Source lives in the private repository. Never add it here
+/android/
+/ios/
+/game/
+/server/
+/tools/
+/.claude/
+/package*.json
+/capacitor.config.json
