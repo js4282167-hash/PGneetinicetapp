@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ward Rush players</title><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f5f2f8"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#120d1f">
+<meta name="apple-mobile-web-app-title" content="WR players"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f2f8,#120d1f);--card:light-dark(#fff,#1d1630);--ink:light-dark(#1b1030,#f7f2fb);--mut:light-dark(#5d5170,#b9adca);--line:light-dark(#e4ddeb,#33294a);--hot:light-dark(#d3145a,#e8487f);--ok:light-dark(#0a7d3c,#4bd486);--btn:light-dark(#ece6f2,#2b2242)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:1.25rem;margin:0}h2{font-size:1.05rem;margin:0}p{margin:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}.top img{width:40px;height:40px;border-radius:10px}.top div{flex:1;min-width:0}
+small,.mut{color:var(--mut);font-size:.875rem}
+button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid transparent;min-height:44px}
+button{background:var(--btn);padding:0 16px;cursor:pointer;font-weight:600}button:active{transform:scale(.98)}
+input{background:var(--card);border-color:var(--line);padding:0 14px;width:100%}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+section{background:var(--card);border-radius:18px;padding:20px;margin-bottom:16px}
+#lg{max-width:380px;margin:8vh auto 0;display:grid;gap:14px}#lg label{display:grid;gap:6px;font-weight:600}#lg button{background:light-dark(#d3145a,#c52f66);color:#fff}
+.err{color:light-dark(#b3192d,#ff9aa5)}
+.now{display:grid;grid-template-columns:auto 1fr;gap:4px 32px;align-items:center}
+.now .big{font-size:4rem;line-height:1;font-weight:700;letter-spacing:-.03em}
+.now .who{overflow-wrap:anywhere}.now i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:8px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0}dl div{padding:0 16px;border-left:1px solid var(--line)}dl div:first-child{padding-left:0;border:0}
+dt{color:var(--mut);font-size:.875rem}dd{margin:0;font-size:1.75rem;font-weight:700;line-height:1.25}
+.hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.seg{display:flex;background:var(--btn);border-radius:12px;padding:3px}.seg button{background:none;min-height:38px;border-radius:9px;padding:0 14px;font-size:.9rem}.seg [aria-pressed=true]{background:var(--card)}
+#ch{position:relative}svg{display:block;width:100%;height:220px;touch-action:pan-y}svg text{fill:var(--mut);font-size:12px}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:.85rem;white-space:nowrap}
+#pn:not(:empty){padding-top:12px}summary{cursor:pointer;padding:12px 0 0;color:var(--mut);font-size:.9rem}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-size:.82rem;font-weight:600;text-align:right;padding:8px}td{border-top:1px solid var(--line);padding:11px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}td b{font-weight:600}
+.on{color:var(--ok);font-weight:600}#q{max-width:240px}
+@media(max-width:640px){dl{grid-template-columns:1fr 1fr;gap:16px 0}dl div:nth-child(odd){padding-left:0;border:0}.now{grid-template-columns:1fr}.w{display:none}#q{max-width:none}section{padding:18px 16px}#db .top{flex-wrap:wrap}#db .top div{flex:1 0 calc(100% - 60px)}#db .top button{flex:1}}
+</style></head><body><main>
+<form id="lg" hidden><div class="top" style="margin:0"><img src="../icon-192.png" alt=""><div><h1>Ward Rush players</h1><small>Log in with your admin player ID</small></div></div>
+<label>Player ID<input id="u" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="14" required></label>
+<label>Password<input id="p" type="password" autocomplete="current-password" required></label>
+<p class="err" id="le" role="alert"></p><button id="go">Log in</button></form>
+<div id="db" hidden>
+<div class="top"><img src="../icon-192.png" alt=""><div><h1>Ward Rush players</h1><small id="up" role="status"></small></div><button id="re">Refresh</button><button id="out" hidden>Log out</button></div>
+<section class="now"><div><h2><i></i>Online now</h2><div class="big" id="on"></div></div><p class="who mut" id="who"></p></section>
+<section><dl><div><dt>Active today</dt><dd id="t1"></dd><small id="n1"></small></div><div><dt>Last 7 days</dt><dd id="t7"></dd><small id="n7"></small></div><div><dt>Last 30 days</dt><dd id="t30"></dd></div><div><dt>All player IDs</dt><dd id="ta"></dd></div></dl></section>
+<section><div class="hd"><h2 id="ct"></h2><div class="seg"><button data-k="p" aria-pressed="true">Playing</button><button data-k="n" aria-pressed="false">New IDs</button></div></div>
+<div id="ch"><svg id="sv" role="img"></svg><div id="tip" hidden></div></div>
+<details><summary>Show as a table</summary><div class="tw"><table><thead><tr><th>Day</th><th>Playing</th><th>New IDs</th></tr></thead><tbody id="dt"></tbody></table></div></details></section>
+<section><div class="hd"><h2>Players</h2><input id="q" type="search" placeholder="Search player IDs" aria-label="Search player IDs" autocapitalize="off" spellcheck="false"></div>
+<div class="tw"><table><thead><tr><th>Player</th><th>Last active</th><th>XP today</th><th class="w">XP, 7 days</th><th class="w">Days played of 30</th><th class="w">Joined</th></tr></thead><tbody id="pl"></tbody></table></div><p class="mut" id="pn"></p></section>
+<p class="mut">Only players with an ID are counted. People who play without one can't be seen here. "Online" means the app reached the server in the last 10 minutes. You are not counted in it. "Playing" means the player earned XP that day. Days follow Indian time. The page updates every 30 seconds while it is open.</p>
+</div></main>
+<script src="../config.js"></script><script>
+const $=i=>document.getElementById(i),KEY='wr-dash',nf=n=>(+n||0).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let T='',own=0,R=null,k='p',tm=0,busy=0;
+const rd=x=>{try{return JSON.parse(localStorage.getItem(x))}catch(e){}};
+async function call(f,a){const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);
+  try{const r=await fetch(WR.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:WR.key},body:JSON.stringify(a),signal:c.signal});return r.ok&&await r.json()||{error:'net'}}catch(e){return{error:'net'}}finally{clearTimeout(t)}}
+const E={wrong:'Wrong player ID or password.',locked:'Too many wrong tries. Wait 15 minutes.',net:"Can't reach the server. Try again.",admin:'This player ID is not an admin.',session:'You were logged out. Log in again.'};
+function ask(m){clearTimeout(tm);T='';R=null;$('db').hidden=true;$('lg').hidden=false;$('le').textContent=m||''}
+const ago=t=>{const m=Math.max(0,(Date.parse(R.now)-Date.parse(t))/6e4);return m<1?'just now':m<60?Math.floor(m)+' min ago':m<1440?Math.floor(m/60)+' h ago':m<2880?'1 day ago':Math.floor(m/1440)+' days ago'};
+const dn=(d,o)=>new Date(d.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'short',...o});
+async function load(){
+  if(busy||!T)return;busy=1;clearTimeout(tm);const t=T,r=await call('wr_admin_stats',{p_token:t});busy=0;if(t!==T)return;
+  if(r.error){if(r.error==='net'){if(!R){$('db').hidden=true;$('lg').hidden=false;$('le').textContent=E.net}else $('up').textContent="Can't reach the server. These numbers may be old.";tm=setTimeout(load,3e4);return}
+    if(own)try{localStorage.removeItem(KEY)}catch(e){}return ask(own?E[r.error]:'')}
+  R=r;$('lg').hidden=true;$('db').hidden=false;$('out').hidden=!own;draw();tm=setTimeout(tick,3e4)}
+const tick=()=>document.hidden?tm=setTimeout(tick,3e4):load();
+function draw(){
+  $('up').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  $('on').textContent=nf(R.on);const o=R.list.filter(x=>x.on&&!x.me).map(x=>x.n);
+  $('who').textContent=o.length?o.slice(0,12).join(', ')+(R.on>12?` and ${nf(R.on-12)} more`:''):'Nobody else has the app open right now.';
+  $('t1').textContent=nf(R.today);$('t7').textContent=nf(R.d7);$('t30').textContent=nf(R.d30);$('ta').textContent=nf(R.all);
+  $('n1').textContent=nf(R.new)+' new today';$('n7').textContent=nf(R.new7)+' new';
+  $('dt').innerHTML=[...R.days].reverse().map(d=>`<tr><td>${dn(d.d)}</td><td>${nf(d.p)}</td><td>${nf(d.n)}</td></tr>`).join('');chart();list()}
+function list(){const q=$('q').value.trim().toLowerCase(),l=R.list.filter(x=>x.n.toLowerCase().includes(q));
+  $('pl').innerHTML=l.map(x=>`<tr><td><b>${esc(x.n)}</b>${x.me?' <small>you</small>':x.hid?' <small>hidden</small>':''}</td><td>${x.on&&!x.me?'<span class="on">Online</span>':ago(x.last)}</td><td>${nf(x.x)}</td><td class="w">${nf(x.w)}</td><td class="w">${x.k}</td><td class="w">${dn(new Date(Date.parse(x.made)+198e5).toISOString(),{year:'numeric'})}</td></tr>`).join('');
+  $('pn').textContent=!l.length?'No player ID matches.':R.all>R.list.length?`The ${R.list.length} most recent players of ${nf(R.all)}.`:''}
+const geo=()=>{const W=$('ch').clientWidth||320,m=Math.max(...R.days.map(d=>d[k])),st=[1,2,5,10,20,25,50,100,200,250,500,1e3,2e3,5e3,1e4,2e4,5e4,1e5].find(s=>s*4>=m)||m/4,n=Math.max(1,Math.ceil(m/st)),L=nf(n*st).length*7+10;return{W,st,n,top:n*st,L,b:(W-L)/R.days.length}};
+function chart(){
+  const{W,st,n,top,L,b}=geo(),H=220,y=v=>190-v/top*168,w=Math.min(24,b-2),D=R.days,name=k==='p'?'Players who earned XP each day':'New player IDs each day';let s='';
+  $('ct').textContent=name;for(let i=0;i<=n;i++)s+=`<line x1="${L}" x2="${W}" y1="${y(i*st)}" y2="${y(i*st)}" stroke="var(--line)"/><text x="${L-8}" y="${y(i*st)+4}" text-anchor="end">${nf(i*st)}</text>`;
+  D.forEach((d,i)=>{const x=L+i*b+(b-w)/2,v=d[k],h=190-y(v),r=Math.min(4,w/2,h);
+    if(v)s+=`<path data-i="${i}" fill="var(--hot)" d="M${x} 190V${y(v)+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V190Z"/>`;
+    if((D.length-1-i)%7===0)s+=`<text x="${Math.min(L+i*b+b/2,W)}" y="210" text-anchor="${i===D.length-1?'end':'middle'}">${i===D.length-1?'Today':dn(d.d)}</text>`});
+  $('sv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('sv').setAttribute('aria-label',`${name}, last 30 days. Today ${nf(D.at(-1)[k])}. The table below has every day.`);$('sv').innerHTML=s;$('tip').hidden=true}
+function tip(e){if(!R)return;const{L,b,W}=geo(),x=e.clientX-$('sv').getBoundingClientRect().left,i=Math.floor((x-L)/b),d=R.days[i],t=$('tip');for(const p of $('sv').querySelectorAll('path'))p.style.opacity=d&&p.dataset.i!=i?.45:'';
+  t.hidden=!d;if(d){t.textContent=`${dn(d.d,{weekday:'short'})}: ${nf(d[k])} ${k==='p'?'playing':'new'}`;t.style.left=Math.max(0,Math.min(W-t.offsetWidth,L+(i+.5)*b-t.offsetWidth/2))+'px'}}
+const off=()=>{$('tip').hidden=true;for(const p of $('sv').querySelectorAll('path'))p.style.opacity=''};
+$('sv').addEventListener('pointermove',tip);$('sv').addEventListener('pointerdown',tip);$('sv').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});addEventListener('pointerdown',e=>{if(!$('ch').contains(e.target))off()});
+for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>{k=b.dataset.k;for(const x of document.querySelectorAll('[data-k]'))x.setAttribute('aria-pressed',x===b);chart()};
+$('q').oninput=list;$('re').onclick=load;addEventListener('resize',()=>R&&chart());document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+$('out').onclick=()=>{call('wr_leave',{p_token:T});try{localStorage.removeItem(KEY)}catch(e){}ask()};
+$('lg').onsubmit=async e=>{e.preventDefault();if($('go').disabled)return;$('go').disabled=true;$('le').textContent='';clearTimeout(tm);const r=await call('wr_login',{p_name:$('u').value.trim(),p_pass:$('p').value});
+  if(r.token){const a=await call('wr_admin',{p_token:r.token});if(a.admin){T=r.token;own=1;$('p').value='';try{localStorage.setItem(KEY,JSON.stringify({t:T}))}catch(e){}await load()}else{call('wr_leave',{p_token:r.token});$('le').textContent=E[a.error==='net'?'net':'admin']}}
+  else $('le').textContent=E[r.error]||E.net;$('go').disabled=false};
+// a login made here first, else the one the app on this device already uses
+T=rd(KEY)?.t||'';own=T?1:0;if(!T)T=rd('wr-id')?.t||'';T?load():ask();
+</script></body></html>
