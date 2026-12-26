@@ -10944,7 +10944,7 @@ function boot(skip,then){
   /* the way out: the medal flies to the Play tab and the page comes up behind it */
   function leave(){if(out)return;out=1;cancelAnimationFrame(raf);clearTimeout(auto);show({...bootAt(k,BT[k].out+900),s:1});host.style.transform='';b.style.pointerEvents='none';
     b.classList.add('go');host.querySelectorAll('.bdk,.btr,.bfl').forEach(e=>e.remove());
-    const gl=$('gl3'),a=host.getBoundingClientRect(),r=!$('play').hidden&&!$('ses').offsetParent&&gl.getBoundingClientRect(),E='cubic-bezier(.45,0,.15,1)',F={duration:400,easing:E,fill:'forwards'};
+    const gl=$('gl3'),a=host.getBoundingClientRect(),r=!gtOn()&&!$('play').hidden&&!$('ses').offsetParent&&gl.getBoundingClientRect(),E='cubic-bezier(.45,0,.15,1)',F={duration:400,easing:E,fill:'forwards'};
     const v=$(['play','cards','news','store','me','setup'].find(i=>!$(i).hidden)||'play');[...(v.querySelector('.col')?.children||[])].filter(q=>q.id!=='hero'&&q.getBoundingClientRect().top<innerHeight).forEach((q,i)=>q.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:420,delay:90+i*35,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
     $('hero').querySelector('.glass').animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:440,delay:100,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});if(!$('tabs').hidden)$('tabs').animate([{opacity:0,transform:'translateY(70px)'},{opacity:1,transform:'none'}],{duration:440,delay:120,easing:'cubic-bezier(.2,1.1,.35,1)',fill:'backwards'});
     b.querySelectorAll('#bootTx,#boot>small,#bootG').forEach(e=>e.animate([{opacity:getComputedStyle(e).opacity},{opacity:0}],{duration:300,delay:60,fill:'forwards'}));
@@ -11019,26 +11019,42 @@ async function sync(){
 }
 const later=(t=5e3)=>{if(API&&A?.t){clearTimeout(idT);idT=setTimeout(sync,t)}};
 const IDERR={name:'The ID needs 3 to 14 letters or numbers, with no symbols.',pass:'The password is too short. Use at least 8 characters.',taken:'That ID is taken. Try another, or use Log in if it is yours.',wrong:'That ID and password do not match.',locked:'Too many wrong tries. Wait 15 minutes.',busy:'Too many new players right now. Try again in an hour.',net:"Can't reach the server. Check your internet.",blocked:"You are online, but the game's server can't be reached. Your network may be blocking it. Switch between Wi-Fi and mobile data, then try again."};
+/* The web app opens only for a player who is logged in. This page lies over everything until then. Someone who was logged in once needs no internet later.
+   A round or a match under way is never cut off: the page waits for its end. Progress made on this device before stays and goes into the ID */
+const gtOn=()=>!!$('gate'),gtHad=v=>{try{return v?localStorage.setItem('wr-had','1'):localStorage.getItem('wr-had')}catch(e){}};let gtW=0,gtI=[];
+function gtSee(now){
+  if(!API)return;const g=$('gate');
+  if(A?.t){if(g){g.remove();for(const e of gtI)e.inert=false;gtI=[];setTimeout(ceremony,400)}return}
+  if(g)return;if(!now&&(!gtUp||gtBusy())){if(gtUp&&!gtW)gtW=setInterval(()=>{if(A?.t||!gtBusy()){clearInterval(gtW);gtW=0;gtSee()}},900);return}
+  gtUp=1;const d=document.createElement('dialog');d.id='gate';d.setAttribute('open','');d.setAttribute('aria-label','Log in to Ward Rush');
+  d.innerHTML=`<div class="gtW"><div class="gtH"><img src="${LOGOP}" alt=""><b>Ward Rush</b><p>${blank()?'Log in or make a free player ID to play.':'Playing now needs a player ID. Your progress on this device is kept.'}</p></div><div class="glass" id="gtB"></div></div>`;
+  gtI=[...document.body.children].filter(e=>!e.inert&&!['boot','toast'].includes(e.id)&&!/^(SCRIPT|STYLE|DIALOG)$/.test(e.tagName));for(const e of gtI)e.inert=true;document.body.append(d);idForm(idMsg||gtHad()?0:1)}
+let gtUp=0;const gtBusy=()=>!!(G&&!G.done||D&&D.phase!=='lobby'||document.querySelector('dialog:modal')); // a medal or a sheet that is open is closed first
+{const f=ceremony;ceremony=function(){if(!gtOn())f()}} // medals wait until the page is gone
+document.head.append(Object.assign(document.createElement('style'),{textContent:`#gate{position:fixed;inset:0;z-index:19;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:0;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--bg)}
+.gtW{min-height:100%;box-sizing:border-box;display:grid;align-content:center;gap:18px;max-width:440px;margin:auto;padding:calc(20px + var(--st,env(safe-area-inset-top))) 16px calc(20px + var(--sb,0px))}.gtH{display:grid;justify-items:center;text-align:center;gap:4px}.gtH img{width:112px;height:112px;object-fit:contain}.gtH b{font:900 34px/1.1 ui-rounded,"SF Pro Rounded",Inter,system-ui;letter-spacing:-.02em}.gtH p{margin:4px 0 0}
+#gtB{padding:20px;border-radius:28px;display:grid;gap:14px}#gtB h2{margin:0}@media(max-height:700px){.gtH img{width:72px;height:72px}}`}));
 /* one form, two tabs: log in with an ID you have, or make a new one */
-const IDF={j:0,first:0};
-const idForm=(j=0,first=0,nm='',pw='')=>{Object.assign(IDF,{j,first});sheet(`<h2>${j?'Make a player ID':'Log in'}</h2><div class="seg" role="group" aria-label="Log in or make an ID"><button data-a="idtl" aria-pressed="${!j}">Log in</button><button data-a="idtj" aria-pressed="${!!j}">Make an ID</button></div><form id="idF" novalidate><p id="idM" class="mut" role="alert">${j?"Saves your progress, so you can carry on from any phone. Write your password down. It can't be reset.":'Brings your saved progress to this phone.'}</p><label>ID${j?'<small>A nickname, 3 to 14 letters or numbers</small>':''}<input id="idN" maxlength="14" autocorrect="off" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(nm)}"></label><label>Password${j?'<small>At least 8 characters</small>':''}<input id="idP" type="password" maxlength="72" autocomplete="${j?'new':'current'}-password"></label><button class="eye" type="button" data-a="ideye">Show password</button><button class="go" type="submit" data-a="idgo">${j?'Make ID':'Log in'}</button></form><button class="soft" data-a="hide">${first?'Not now':'Close'}</button>`);$('idP').value=pw};
-const idTab=j=>{if(IDF.j!==j&&busyId!==2)idForm(j,IDF.first,$('idN').value,$('idP').value)};
+const IDF={j:0};
+const idBody=(j,nm,pw)=>`<h2>${j?'Make a player ID':'Log in'}</h2><div class="seg" role="group" aria-label="Log in or make an ID"><button data-a="idtl" aria-pressed="${!j}">Log in</button><button data-a="idtj" aria-pressed="${!!j}">Make an ID</button></div><form id="idF" novalidate><p id="idM" class="mut" role="alert">${!j&&gtOn()&&idMsg||(j?"Saves your progress, so you can carry on from any phone. Write your password down. It can't be reset.":'Brings your saved progress to this phone.')}</p><label>ID${j?'<small>A nickname, 3 to 14 letters or numbers</small>':''}<input id="idN" maxlength="14" autocorrect="off" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(nm)}"></label><label>Password${j?'<small>At least 8 characters</small>':''}<input id="idP" type="password" maxlength="72" autocomplete="${j?'new':'current'}-password"></label><button class="eye" type="button" data-a="ideye">Show password</button><button class="go" type="submit" data-a="idgo">${j?'Make ID':'Log in'}</button></form>`;
+const idForm=(j=0,nm='',pw='')=>{IDF.j=j;const h=idBody(j,nm,pw);if(gtOn())$('gtB').innerHTML=h;else sheet(h+'<button class="soft" data-a="hide">Close</button>');$('idP').value=pw};
+const idTab=j=>{if(IDF.j!==j&&busyId!==2)idForm(j,$('idN').value,$('idP').value)};
 async function idGo(join){
   const n=$('idN').value.trim().replace(/[\s.-]+/g,'_'),p=$('idP').value,say=(m,ok)=>{const e=$('idM');if(!e)return;e.textContent=m;e.className=ok?'mut':'bad';if(!ok)e.scrollIntoView({block:'center'})};if(busyId===2)return;$('idN').value=n;
   if(!/^\w{3,14}$/.test(n)||/[^A-Za-z0-9_]/.test(n))return say(IDERR.name);if(p.length<8||new TextEncoder().encode(p).length>72)return say(IDERR.pass);
   if(busyId)return say('Still saving. Try again in a few seconds.');busyId=2;const bs=[...document.querySelectorAll('#idF button')];bs.forEach(b=>b.disabled=true);say('One moment',1);
   const r=await call(join?'wr_join':'wr_login',{p_name:n,p_pass:p});let got=null;if(!r.error&&!join)got=await call('wr_load',{p_token:r.token});busyId=0;bs.forEach(b=>b.disabled=false);
   if(r.error||got?.error){const k=r.error||got.error;return say(k==='net'&&navigator.onLine?IDERR.blocked:IDERR[k]||IDERR.net)}
-  A={t:r.token,n:r.name,rev:0,h:''};if(!S.nick||S.nick==='Player'){S.nick=r.name}
+  A={t:r.token,n:r.name,rev:0,h:''};gtHad(1);if(!S.nick||S.nick==='Player'){S.nick=r.name}
   if(got?.data){A.rev=got.rev;if(blank()){useS(parse(got.data));A.h=sum(packS())}
-    else{A.pend=got.data;A.rev=-1;keepA();sheet(`<h2>Welcome back, ${esc(A.n)}</h2><p>This phone already has progress on it. What should happen to it?</p><button class="go" data-a="idmix">Add it to my ID</button><button class="soft" data-a="iduse">Use only my ID's progress</button>`);return}}
-  keepA();$('sheet').close();toast(join?`${A.n} is ready. Progress is saving`:`Logged in as ${A.n}`);sync();
+    else{A.pend=got.data;A.rev=-1;keepA();gtSee();sheet(`<h2>Welcome back, ${esc(A.n)}</h2><p>This phone already has progress on it. What should happen to it?</p><button class="go" data-a="idmix">Add it to my ID</button><button class="soft" data-a="iduse">Use only my ID's progress</button>`);return}}
+  keepA();gtSee();if($('sheet').open)$('sheet').close();toast(join?`${A.n} is ready. Progress is saving`:`Logged in as ${A.n}`);sync();
 }
 const idPick=mix=>{const o=parse(A.pend);delete A.pend;useS(mix?blend(parse(packS()),o):o);A.h=mix?'':sum(packS());keepA();$('sheet').close();toast(`Logged in as ${A.n}`);sync()};
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.floor(m/60)} h ago`:`${Math.floor(m/1440)} days ago`};
 const idCard=()=>A?.t?`<div class="acc"><button class="avB" data-a="pfp" aria-label="Change profile picture">${pfC(pfMine())}</button><span><b>${esc(A.n)}</b><small role="status">${idMsg||(A.at?`Progress saved ${ago(A.at)}`:'Saving progress')}</small></span></div><div class="line"><button class="soft" style="flex:1" data-a="idsave">Save now</button><button class="soft" style="flex:1" data-a="idout">Log out</button></div>${adOn()?'<button class="soft" style="width:100%;margin-top:10px" data-a="admin">Admin</button>':''}<button class="eye" data-a="iddel">Delete this ID</button>`
   :`<p class="mut">${idMsg||'You are not logged in. Log in to save your progress, join the leaderboards and play on any phone.'}</p><div class="line"><button class="go" style="flex:1" data-a="idform">Log in</button><button class="soft" style="flex:1" data-a="idmake">Make an ID</button></div>`;
-function idView(){const e=$('acS'),b=$('acB'),n=$('acN');if(!e)return;e.hidden=b.hidden=!API;if(!API)return;const on=!!A?.t;b.hidden=on;
+function idView(){gtSee();const e=$('acS'),b=$('acB'),n=$('acN');if(!e)return;e.hidden=b.hidden=!API;if(!API)return;const on=!!A?.t;b.hidden=on;
   e.textContent=on?A.n:'Log in';e.setAttribute('aria-label',on?`Account ${A.n}`:'Log in or make an ID');n.hidden=!idMsg;n.textContent=idMsg;if($('idS')&&on)$('idS').innerHTML=idCard();
   b.textContent='Log in';{const m=document.querySelector('#chip .nm');if(m)m.textContent=pfNick()||'Add name'}b.setAttribute('aria-label','Log in or make an ID');
   $('where').textContent=on?'under your player ID':NAT?'on this phone':'in this browser'}
@@ -11052,7 +11068,7 @@ Object.assign(act,{idform:()=>idForm(0),idmake:()=>idForm(1),idtl:()=>idTab(0),i
 document.addEventListener('submit',e=>{if(e.target.id==='idF')e.preventDefault()});
 if(API){onSave=()=>later(G&&!G.done||D?12e4:5e3);addEventListener('online',()=>later(500));document.addEventListener('visibilitychange',()=>{if(A?.t)document.hidden?sync():later(400)})}
 /* after the opening screen */
-function idStart(){scRow();if(!API)return;if(A?.pend){delete A.pend;A.h='';A.rev=-1}idView();if(A?.t){sync();adChk().then(()=>{scRow();scLook()})}else if(!S.asked){const w=setInterval(()=>{if(A?.t||S.asked)clearInterval(w);else if(S.tot.rounds>0&&!G&&!D&&!won.length&&!document.querySelector('dialog[open]')){clearInterval(w);S.asked=1;save();idForm(1,1)}},900)}}
+function idStart(){scRow();if(!API)return;gtUp=1;if(A?.pend){delete A.pend;A.h='';A.rev=-1}idView();if(A?.t){sync();adChk().then(()=>{scRow();scLook()})}else gtSee(1)}
 /* Leaderboards: XP earned today, this week and this month, in Indian time. Rankings need a player ID and the shared server; your own totals always show */
 const IST=()=>Math.floor((Date.now()+198e5)/864e5),istS=d=>new Date(d*864e5).toISOString().slice(0,10);
 const PRZ={d:[3,2,1,150],w:[5,3,2,600],m:[10,6,3,2000]},LBN={d:'Today',w:'This week',m:'This month'};
@@ -11333,7 +11349,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.2.5',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.2.6',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -12111,9 +12127,9 @@ Object.assign(act,{mkhome(){mkHome()},mkname(){mkName()},mkedit(){mkName(mkD())}
   async mkpok(){const d=mkD(),r=mkRows($('mkW').value).ok;if(!r.length||MK.sv)return;MK.sv=1;const N={...d.notes},have=new Set(Object.values(N).map(n=>fold(n.f)));let k=0;for(const[f,b]of r)if(!have.has(fold(f))){have.add(fold(f));N[mkId('n')+k++]={y:'b',f:f.slice(0,3000),b:b.slice(0,6000),t:'',s:d.sj||'Other cards',at:Date.now()}}const x=k&&await mkPut({...d,notes:N});MK.sv=0;if(x||!k){MK.qs=1;toast(k?`${pl_(k,'card')} added`+(k<r.length?`, ${r.length-k} already there`:''):'All of these are already in the deck');mkDeck()}}});
 {const b=document.createElement('button');b.id='mkR';b.className='glass tr0 rw';b.dataset.a='mkhome';b.innerHTML=`<span class="rwI" style="background:linear-gradient(180deg,#2f7de0,#1a3f8c)">${ico(MKI.add)}</span><span>Make flashcards<small>Your own decks, with photos and gaps</small></span>${ico('M9 6l6 6-6 6')}`;$('mydk').before(b)}
 /* Sound on flashcards. A clip on the front or back of your own card, recorded here or chosen as a file. A play button wherever a card with a clip is shown, also for the clips of an imported deck.
-   And "Read aloud" with the device's own voice.
+   And "Read aloud": the app's own cards have a recorded voice in www/snd/v, everything else uses the device's own voice.
    A clip lies in the media store beside the pictures, under deck/name. In a card's text it is only an empty mark, auTag(). auFill() turns every mark on the screen into a button.
-   Nothing here leaves the device: a voice that works over the internet is never used. One sound at a time: auStop() ends whatever is sounding, auStart() begins with it */
+   Nothing here leaves the device: a voice that works over the internet is never used, and the recordings are only files that the app fetches. One sound at a time: auStop() ends whatever is sounding, auStart() begins with it */
 const AUMAX=5*2**20,AUSEC=120, // the biggest clip that is kept, in bytes, and the longest recording, in seconds
  AUTY={mp3:'audio/mpeg',m4a:'audio/mp4',m4b:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',spx:'audio/ogg',opus:'audio/ogg; codecs=opus',wav:'audio/wav',flac:'audio/flac',weba:'audio/webm',aif:'audio/aiff',aiff:'audio/aiff',caf:'audio/x-caf','3gp':'audio/3gpp',amr:'audio/amr'}, // what counts as a sound in an imported deck. Videos are left out
  AUI={play:'M8 5l11 7-11 7z',stop:'M7 7h10v10H7z',hold:'M8 6v12M16 6v12',wave:'M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4',mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',file:'M6 3h8l4 4v14H6zM14 3v4h4',read:'M11.500 5.500L7.300 9H4.500a1 1 0 0 0 -1 1v4a1 1 0 0 0 1 1h2.800l4.200 3.500zM15 9.300a3.800 3.800 0 0 1 0 5.400M17.700 6.600a7.600 7.600 0 0 1 0 10.800'},
@@ -12121,7 +12137,7 @@ const AUMAX=5*2**20,AUSEC=120, // the biggest clip that is kept, in bytes, and t
  AUC={auto:0,buf:null,at:null,el:null,iv:0,id:'',key:'',dr:null,pn:'',msg:'',nomic:0,vo:null,vt:-1e9,hu:0}; // auto: the switch in Settings. at: where a long clip was paused. dr, pn, msg: the editor's draft, the open sound row and its message
 try{AUC.auto=localStorage.getItem('wr-autosnd')==='1'?1:0}catch(e){}
 let auNow=null,auRec=null; // what is sounding, and the recording under way
-Object.defineProperty(AU,'busy',{get:()=>!!(auRec||auNow?.say)}); // the microphone or the voice has the phone's sound: music.js then does not wake the app's own
+Object.defineProperty(AU,'busy',{get:()=>!!(auRec||auNow?.say&&!auNow.rec)}); // the microphone or the voice has the phone's sound: music.js then does not wake the app's own
 document.head.append(Object.assign(document.createElement('style'),{textContent:`.auB{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;width:fit-content;min-height:46px;margin:12px 0;padding:0 18px 0 14px;font-size:16px;font-weight:650;line-height:1.2;text-align:start;color:inherit;background:color-mix(in srgb,currentColor 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}.auB>*{position:relative}.auB>i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0 50%;background:color-mix(in srgb,currentColor 20%,transparent)}.auB .i{width:21px;height:21px;fill:currentColor}.auB time{font-size:14px;font-weight:500;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}.mkV .auB,.occ+.auB{margin-inline:auto}@media(max-height:480px){.face br:has(+.auB){display:none}.face .auB{display:inline-flex;margin:0 0 0 10px;vertical-align:middle}.face .auB:first-child{margin-left:0}}.face .auB:first-child,#hits .auB:first-child{margin-top:4px}
 .auR{width:44px;min-height:44px;padding:0;flex:none;display:grid;place-items:center;color:inherit}.auR.on .i{fill:currentColor}.pic .auR{margin-inline-start:auto;background:rgba(22,12,38,.8);color:#fff}#fc .pic .auR~button{margin-inline-start:8px}.auR .i{width:23px;height:23px}#hits .auR{float:right;margin:-7px -6px 0 0;border:0!important;box-shadow:none!important;background:none!important}.mkV .auR{margin:-8px -8px 0 auto}
 .auE.mkT .auB{margin:0;background:var(--ctl,var(--fill));box-shadow:var(--rim);font-size:15px;min-height:44px}.mkT [data-ax][aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}.auG{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:22px;background:var(--well);box-shadow:var(--wellr)}.auG canvas{flex:1;min-width:0;height:44px;color:var(--hot)}.auG b{font-size:19px;font-variant-numeric:tabular-nums;min-width:44px;text-align:end}.auG .auSt{width:52px;min-height:52px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;background:#d3263f;color:#fff;box-shadow:none}.auG .auSt .i{fill:currentColor}p.auE{margin:0}`}));
@@ -12136,7 +12152,7 @@ const auTag=n=>{n=String(n||'').normalize('NFC').trim();return n?`<span class="a
  auSee=e=>e.isConnected&&!e.closest('[inert]'),auOn=n=>[...document.querySelectorAll('.auS,.auB')].some(b=>b.dataset.au===n&&auSee(b)),auL=document.getElementsByClassName('auS');
 function auFill(){
   if(auL.length){const B=[...auL].map(s=>{const t=document.createElement('template');t.innerHTML=auBtn(s.dataset.au);const b=t.content.firstChild;s.replaceWith(b);return b});auPaint();auCheck(B).catch(()=>{})}
-  const H=$('hits');if(H.firstChild&&!H.querySelector('.auR')&&auVoice())for(const a of H.querySelectorAll('article')){const b=a.querySelector('.bkb');b?.insertAdjacentHTML('afterend',auRd(b.dataset.bk))}
+  const H=$('hits');if(H.firstChild&&!H.querySelector('.auR'))for(const a of H.querySelectorAll('article')){const b=a.querySelector('.bkb');if(b&&(auVoice()||auKeys(b.dataset.bk).length))b.insertAdjacentHTML('afterend',auRd(b.dataset.bk))}
   if(auNow&&!(auNow.say?[...document.querySelectorAll('.auR')].some(b=>b.dataset.ar===auNow.at&&auSee(b)):auOn(auNow.n)))auStop()} // its button has left the screen
 /* a clip that never came onto this device is named, not offered */
 async function auCheck(B){
@@ -12203,7 +12219,24 @@ function auText(h){
 const auParts=t=>{const o=[];for(const s of t.match(/[^.?!]+(?:[.?!](?!\s|$)[^.?!]*)*[.?!]*\s*/g)||[t]){const l=o.length-1;if(l>=0&&(o[l]+s).length<=180)o[l]+=s;else if(s.length<=180)o.push(s);else o.push(...(s.match(/.{1,180}(?:\s|$)|\S{1,180}/g)||[s]))}return o.filter(x=>/[\p{L}\d]/u.test(x))}, // short pieces, because some phones break off in a long one
  auWords=e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('button,.mut,.auS').forEach(x=>x.remove());return auText(c.innerHTML)},
  auSrc=b=>b.closest('#fc')?$('fc').querySelector(G?.shown?'.a':'.q'):b.closest('article,.mkV');
-function auSay(text,at){
+/* the recorded voice. A file is named after the words it says, so a card whose words change goes back to the device's voice until it is recorded again */
+const AUREC=0; // 1 once www/snd/v holds the recordings
+const auAt=()=>at(),auWeb=AUREC&&/(^|\.)github\.io$|^localhost$/.test(location.hostname),auGot=new Map(),auMiss=new Map(),
+ auKey=t=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+  a=Math.imul(a^a>>>16,2246822507);a^=Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507);b^=Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(16).padStart(14,'0')},
+ auKeys=at=>{if(!auWeb)return[];const s=at==='fc'?G&&!D&&auAt():null,c=CM.get(at==='fc'?s?.[0]==='c'?s[1]:'':at);return!c||c.u?[]:(at==='fc'?[G.shown?c.b:c.f]:[c.f,c.b]).map(h=>auText(h)).filter(Boolean).map(auKey)},
+ auFile=k=>{let p=auGot.get(k);if(!p){const x=new AbortController(),t=setTimeout(()=>x.abort(),6000);p=fetch(`snd/v/${k}.mp3`,{signal:x.signal}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{auGot.delete(k);auMiss.set(k,Date.now());return null}).finally(()=>clearTimeout(t));auGot.set(k,p);if(auGot.size>8)auGot.delete(auGot.keys().next().value)}return p};
+addEventListener('online',()=>auMiss.clear());
+async function auHear(K,text,at){
+  const m=auStart({say:1,rec:1,at}),on=()=>auNow===m,F=K.map(auFile),c=await auCtx(1500);let ok=!!c;
+  for(const f of F){let u=null;const b=ok&&await f;if(!on())return;if(b)try{u=await auDec(c,b.slice(0))}catch(e){}if(!on())return;
+    if(!u||c!==ac||c.state!=='running'){ok=false;break}
+    const s=c.createBufferSource(),g=c.createGain();s.buffer=u;s.connect(g);g.connect(c.destination);m.len=u.duration;m.t1=performance.now();let w=0;m.bad=()=>auPos(m)>m.len+1.5||c.state!=='running'&&++w>3;
+    await new Promise(y=>{s.onended=y;m.off=()=>{s.onended=null;g.gain.setTargetAtTime(0,c.currentTime,.012);s.stop(c.currentTime+.07);y()};s.start()});if(!on())return}
+  if(ok){auStop(true);return}
+  const sh=m.sh;if(auVoice()){auSay(text,at,1);if(auNow)auNow.sh=sh}else{auStop();toast('The voice could not be loaded. Check your internet')}}
+function auSay(text,at,own){ // own: use the device's voice
+  const K=own?[]:auKeys(at);if(K.length&&!(auVoice()&&K.some(k=>Date.now()-(auMiss.get(k)||0)<6e4))){auHear(K,text,at);if(at==='fc'&&!G.shown){const c=CM.get(auAt()[1]);if(c)auFile(auKey(auText(c.b)))}return}
   const v=auVoice(),y=window.speechSynthesis;if(!v||!text){auStop();if(v)toast('There are no words on this card to read');return}const had=y.speaking||y.pending,m=auStart({say:1,at}),on=()=>auNow===m,L=m.L=auParts(text).map(t=>Object.assign(new SpeechSynthesisUtterance(t),{voice:v,lang:v.lang.replace('_','-'),onerror(){if(on())auStop()}}));
   m.off=()=>y.cancel();L[L.length-1].onend=()=>{if(on())auStop(true)};m.bad=()=>m.t1&&performance.now()-m.t1>1500&&!y.speaking&&!y.pending;
   const go=()=>{if(!on())return;m.t1=performance.now();for(const u of L)y.speak(u)};if(had)setTimeout(go,80);else go()}
@@ -12211,7 +12244,7 @@ function auSay(text,at){
 /* ---- on the card in a review ---- */
 function auSeen(){
   const s=G&&!D&&!$('ses').hidden?at():null,id=s?.[0]==='c'&&s[1]||'',f=id&&$('fc'),key=id?[id,G.shown?1:0,G.cnt||0,G.i].join():'';
-  if(f){const P=f.querySelector('.pic');if(P&&!P.querySelector('.auR')&&auVoice()&&auWords(f.querySelector(G.shown?'.a':'.q')))P.insertAdjacentHTML('beforeend',auRd('fc'));if(auNow)auPaint();
+  if(f){const P=f.querySelector('.pic');if(P&&!P.querySelector('.auR')&&(auVoice()||auKeys('fc').length)&&auWords(f.querySelector(G.shown?'.a':'.q')))P.insertAdjacentHTML('beforeend',auRd('fc'));if(auNow)auPaint();
     if(f.querySelector('.auR,.auS,.auB'))for(const a of['role','tabindex','aria-label'])f.removeAttribute(a)} // a button cannot hold buttons. "Show answer" below does the same
   if(key===AUC.key)return;AUC.key=key;if(auNow&&(auNow.say||id!==AUC.id||!auOn(auNow.n)))auStop();if(id!==AUC.id){AUC.at=null;if(AUC.buf?.u.length>15e5)AUC.buf=null}AUC.id=id;
   if(key&&AUC.auto&&!document.hidden){const c=CM.get(id),L=auNames(G.shown?c.b:c.f);if(L.length)setTimeout(()=>{if(AUC.key===key&&!document.hidden&&!$('sheet').open)auRow(L,id)},G.shown?60:280)}}
@@ -13134,7 +13167,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-fr],[data-
 Object.assign(act,{pals(){palView();soGet(0);soTick()},room:()=>roomCfg(''),async rmmake(){const to=rmTo,c=newCode();rmTo='';await toRoom(c,1);if(to&&D?.code===c)rInv(to)},rmagain(){const c=D.code,o=D.own;toRoom(c,o)},gfgo(){$('sheet').close();location.hash='store'},
   async rmshare(){const c=D.code,t=OWN?`Play me in a 1v1 on Ward Rush. Room ${c}`:`Join my Ward Rush 1v1 room. Open the game, tap 1v1, Custom room, and enter ${c}`,url=SITE+'#room='+c;try{if(navigator.share){await navigator.share(OWN?{text:t,url}:{text:t});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(OWN?t+' '+url:t);toast('Copied. Paste it in a message')}catch(e){toast(`Tell your friend the code ${c}`)}}});
 /* a room link opens the room */
-function roomLink(){const c=location.hash.match(/^#room=([A-Za-z0-9]{6})$/)?.[1]?.toUpperCase();if(!c)return;history.replaceState(null,'','#play');if(CODE.test(c)){rmGuest=1;const w=setInterval(()=>{if($('boot')||won.length)return;clearInterval(w);toRoom(c,0)},300)}}
+function roomLink(){const c=location.hash.match(/^#room=([A-Za-z0-9]{6})$/)?.[1]?.toUpperCase();if(!c)return;history.replaceState(null,'','#play');if(CODE.test(c)){rmGuest=1;const w=setInterval(()=>{if($('boot')||gtOn()||won.length)return;clearInterval(w);toRoom(c,0)},300)}}
 addEventListener('hashchange',roomLink);let rmGuest=0;
 {const lv_=leave;leave=function(){lv_.apply(this,arguments);if(rmGuest){rmGuest=0;setTimeout(()=>addGuide(()=>{}),900)}}}
 roomLink();
@@ -13408,7 +13441,7 @@ keepAll();setTimeout(()=>{ready=1},1500)}
 {const n=won.length;award();if(won.length>1)won=won.slice(-1);save()} // progress from before badges existed: celebrate only the top one
 connect();dress();
 const hot=window.claude?.hot;
-const start=d=>{if(d?.q)$('find').value=d.q;roll();show();if(d?.G?.steps?.every(([k,i])=>!i||(k==='q'?QM:CM).has(i))){G=d.G;again=d.again||[];if(G.end&&d.at)G.end+=Date.now()-d.at;draw()}boot(!!d,()=>{setTimeout(ceremony,300);idStart()});if(NAT)$('where').textContent='on this phone'};
+const start=d=>{if(d?.q)$('find').value=d.q;roll();show();if(d?.G?.steps?.every(([k,i])=>!i||(k==='q'?QM:CM).has(i))){G=d.G;again=d.again||[];if(G.end&&d.at)G.end+=Date.now()-d.at;draw()}if(!A?.t)gtSee(1);boot(!!d,()=>{setTimeout(ceremony,300);idStart()});if(NAT)$('where').textContent='on this phone'};
 hot?.snapshot?.(()=>({G,again,q:$('find').value,at:Date.now()}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
