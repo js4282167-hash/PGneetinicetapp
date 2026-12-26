@@ -8023,10 +8023,10 @@ function cardView(id){
 function flip(){
   if(!G||at()[0]!=='c'||!at()[1]||G.shown)return;G.shown=true;sound('flip');buzz('cardFlip');
   const a=$('fc');if(still.matches||!a.animate){draw();return}
-  a.animate([{transform:'perspective(1200px) rotateY(0)'},{transform:'perspective(1200px) rotateY(90deg)'}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(!G||!$('fc')||!G.shown)return;draw();$('fc').animate([{transform:'perspective(1200px) rotateY(-90deg)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})};
+  a.animate([{transform:'perspective(1200px) rotateY(0)'},{transform:'perspective(1200px) rotateY(90deg)'}],{duration:130,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(!G||!$('fc')||!G.shown)return;draw();$('fc')?.animate([{transform:'perspective(1200px) rotateY(-90deg)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})};
 }
 function rate(g){
-  const id=at()[1];if(!G||at()[0]!=='c'||!id||!G.shown)return;
+  if(!G)return;const id=at()[1];if(at()[0]!=='c'||!id||!G.shown)return;
   roll();const prev=S.c[id]?{...S.c[id]}:null,wasNew=!prev,r=ivl(id,g),d=today();
   S.c[id]={iv:r.iv,ef:r.ef,due:d+r.d};if(wasNew)S.newDone++;S.log[d]=(S.log[d]||0)+1;
   if(G.mode==='cards'){G.cnt=(G.cnt||0)+1;if(g===0&&!again.includes(id))again.push(id)}else G.rated[id]=g;
@@ -8048,7 +8048,7 @@ function mark(id,ok){
   S.qlog[t]=(S.qlog[t]||0)+1;S.tot.ans++;if(ok)S.tot.ok++;hmMark(ok);if(ok&&!rep)evPoint();return rep; // true if it was already answered right today, which earns only 2 XP
 }
 function answer(o){
-  const id=at()[1];if(!G||at()[0]!=='q'||G.pick!==null)return;
+  if(!G)return;const id=at()[1];if(at()[0]!=='q'||G.pick!==null)return;
   roll();G.pick=o;const ok=o===0;G.res[id]=ok;const rep=mark(id,ok);if(!rep&&!isH(id))G.fr=(G.fr||0)+1;
   G.combo=ok?G.combo+1:0;G.top=Math.max(G.top,G.combo);S.best.combo=Math.max(S.best.combo,G.combo);
   const rd=red(),pts=ok?rep?2:(G.mode==='sprint'?8:10+Math.min(G.combo-1,5)*2)*(rd||isBoost(id)&&G.mode!=='mix'?2:1):0;
@@ -8124,7 +8124,7 @@ const act={calm(){if(moving)return;G.steps.splice(G.i,1);step()},red:takeRed,bac
 document.addEventListener('click',e=>{
   if(e.target===$('sheet')){$('sheet').close();return}
   const t=e.target.closest('button,#tabs a,#fc');if(!t)return;
-  if(t.id==='fc'){if(!drag.moved)flip();return}
+  if(t.id==='fc'){if(performance.now()-drag.tap<400){if(hapTap)buzz('cardFlip')}else if(!drag.moved)flip();return} // on iPhone the tick can only come from the click
   if(!t.dataset.g&&t.dataset.a!=='flip'&&!t.matches(hapQuiet))buzz('tap');
   if(t.dataset.h){S.hap=+t.dataset.h>0;S.hs=+t.dataset.h||S.hs;save();buzz('ok');if($('hsS'))$('hsS').innerHTML=hseg();$('hsB').innerHTML=hseg();$('hap').checked=S.hap}
   else if(t.dataset.r){const[k,v]=t.dataset.r.split(':');S.dr[k]=+v;save();t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
@@ -8162,18 +8162,22 @@ document.addEventListener('keydown',e=>{
   else if((e.key===' '||e.key==='Enter')&&!on){e.preventDefault();if(k==='c')flip();else if(k==='b'||k==='x'||(k==='q'&&G.pick!==null))k==='x'?act.back():next()}
 });
 /* swipe a flipped card; drag a sheet down */
-const drag={on:0,moved:false};
+const drag={on:0,moved:false,tap:-1e9,p:null};
+/* a tap turns the card when the finger lifts. It does not wait for the click, because iPhones often send none for something that is not a button */
 document.addEventListener('pointerdown',e=>{
-  drag.moved=false;const f=e.target.closest('#fc');
+  drag.moved=false;const f=e.target.closest('#fc');drag.p=f&&f.dataset.tap!==undefined&&e.isPrimary&&!e.button&&!e.target.closest('button,a,input')?{i:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),f}:null;
   if(f&&G?.shown)Object.assign(drag,{on:1,x:e.clientX,y:e.clientY,d:0});
 });
 document.addEventListener('pointermove',e=>{
   if(drag.on===1&&$('fc')){drag.d=e.clientX-drag.x;if(Math.abs(drag.d)>8)drag.moved=true;$('fc').style.transform=`translateX(${drag.d}px) rotate(${drag.d/22}deg)`;const a=Math.min(1,Math.abs(drag.d)/90);document.querySelector('.stamp.l').style.opacity=drag.d<0?a:0;document.querySelector('.stamp.r').style.opacity=drag.d>0?a:0}
 });
 const drop=e=>{
-  const o=drag.on,d=drag.d;drag.on=0;
+  const o=drag.on,d=drag.d,p=drag.p;drag.on=0;drag.p=null;
+  if(p&&e.type==='pointerup'&&p.i===e.pointerId&&G&&!G.shown&&$('fc')===p.f&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<14&&performance.now()-p.t<700){drag.tap=performance.now();drag.x=e.clientX;drag.y=e.clientY;flip();return}
   if(o===1&&$('fc')){if(e.type==='pointerup'&&Math.abs(d)>90)rate(d<0?0:2);else{springBack($('fc'),d);document.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}}
 };
+// the click that belongs to that tap must not press something on the answer side that is now under the finger
+addEventListener('click',e=>{if(e.isTrusted&&performance.now()-drag.tap<400&&e.target!==hapL&&e.target.closest?.('#fc')&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<20&&G?.shown&&e.target.closest('button,a,img,.occ')){e.preventDefault();e.stopImmediatePropagation()}},true);
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 addEventListener('hashchange',()=>{if(!backStop())show()});
 document.addEventListener('visibilitychange',()=>{ // the sprint clock pauses while the app is in the background
@@ -8243,7 +8247,7 @@ function feel(v){
 if(hapTap){
   hapS.type='checkbox';hapS.setAttribute('switch','');hapS.tabIndex=-1;hapS.disabled=true;hapS.style.cssText='position:absolute;width:1px;height:1px;margin:0;visibility:hidden';
   hapL.setAttribute('aria-hidden','true');hapL.append(hapS);
-  let n=0,held=null,home=null; // the number of this touch, a button that had to be given position:relative, and the open dialog or the page
+  let n=0,tx=0,ty=0,held=null,home=null; // the number of this touch, a button that had to be given position:relative, and the open dialog or the page
   const on=(t,f,capture=true)=>addEventListener(t,f,{capture,passive:true}),free=()=>{if(held){held.style.position='';held=null}},
     off=()=>{hapHit=false;hapS.disabled=true;hapL.remove();free()},later=ms=>{const k=n;setTimeout(()=>{if(k===n)off()},ms)};
   on('touchstart',e=>{
@@ -8252,9 +8256,10 @@ if(hapTap){
     if(c.type==='checkbox'&&c!==hapS&&c.id!=='hap'){c.toggleAttribute('switch',!!S.hap);if(!S.hap)c.setAttribute('role','switch')}
     // no label in: anything while haptics are off, a second finger, disabled or quiet buttons, forms, and buttons inside a link, label or summary
     if(!b||e.touches.length>1||!(S.hap||b.dataset.h>0)||b.form||b.matches(':disabled,[aria-disabled=true],'+hapQuiet)||b.parentElement.closest('a,label,summary')){off();return}
-    hapS.disabled=!own;if(hapL.parentNode===b)return;
+    hapS.disabled=!own;tx=e.touches[0].clientX;ty=e.touches[0].clientY;if(hapL.parentNode===b){hapL.style.pointerEvents='';return}
     free();home=b.closest('dialog')||document.body;if(getComputedStyle(b).position==='static'){held=b;b.style.position='relative'}
     hapL.style.cssText='-webkit-user-select:none;user-select:none;position:absolute;inset:0;z-index:9;margin:0;padding:0;opacity:0;border-radius:inherit;touch-action:inherit';b.append(hapL)});
+  on('touchmove',e=>{const q=e.touches[0];if(q&&Math.hypot(q.clientX-tx,q.clientY-ty)>12)hapL.style.pointerEvents='none'}); // no tap any more. The label must not lie over the buttons of a card for the next one
   on('touchend',()=>later(500));on('touchcancel',()=>later(0)); // no click came: a scroll, a drag or a long press
   // the switch's own click is nobody else's business
   for(const t of['click','input','change']){hapS.addEventListener(t,e=>e.stopPropagation());on(t,e=>{if(e.target===hapS)e.stopImmediatePropagation();else if(t==='click'&&e.isTrusted){hapHit=e.target===hapL;later(60)}})}
@@ -10718,8 +10723,23 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-dk],
   else if(d.dky){DK.list=DK.list.filter(y=>y.id!==d.dky);plug();save();if(!DK.mem)try{await idbDo('decks','readwrite',s=>s.delete(d.dky));await idbDo('media','readwrite',s=>s.delete(IDBKeyRange.bound(d.dky+'/',d.dky+'/\uffff')))}catch(x){}deckSheet();if(!G&&!D)show();toast('Deck removed')}
   else if(d.nq){S.noq=[...new Set([...(S.noq||[]),d.nq])];save();if(d.nq[0]==='k')keepCases();const i=QS.findIndex(q=>q.id===d.nq);if(i>=0)QS.splice(i,1);t.replaceWith(Object.assign(document.createElement('p'),{className:'mut',textContent:'You will not see this question again. The card stays.'}))}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='mineS'){S.mine=t.checked?1:0;save()}else if(t.dataset.dk1){const x=DK.list.find(y=>y.id===t.dataset.dk1);x.off=t.checked?0:1;plug();save();if(!DK.mem)idbDo('decks','readwrite',s=>s.put(x,x.id)).catch(()=>{});if(!G&&!D)show()}});
+/* A photo from a camera or a scan takes 50 MB of memory once it is open, and an iPhone closes a page that takes too much. So big ones are made smaller, to about
+   2 million points, before a card shows them. The deck keeps its own picture. The last few are remembered, so turning a card does not do it again */
+const picBig=new Map();
+function picPx(v){ // points in a PNG or JPEG, read from its first bytes. 0: something else
+  if(v.byteLength>24&&v.getUint32(0)===0x89504e47)return v.getUint32(16)*v.getUint32(20);if(v.byteLength<4||v.getUint16(0)!==0xffd8)return 0;
+  for(let i=2;i+9<v.byteLength;){if(v.getUint8(i)!==255)return 1e9;const m=v.getUint8(i+1);if(m===255){i++;continue}if(m>=0xc0&&m<=0xcf&&m!==0xc4&&m!==0xc8&&m!==0xcc)return v.getUint16(i+5)*v.getUint16(i+7);i+=2+v.getUint16(i+2)}return 1e9} // 1e9: not found, so open it and see
+async function picFit(d,n,b){ // the small copy is kept beside the picture, under a name no picture can have, and goes when the deck goes
+  const k=d+'/\u0001'+n;if(!b||/svg|gif/.test(b.type))return b;if(picBig.has(k))return picBig.get(k);let u='',m=null;
+  const done=r=>{picBig.set(k,r);if(picBig.size>8)picBig.delete(picBig.keys().next().value);return r};
+  try{const px=picPx(new DataView(await b.slice(0,131072).arrayBuffer()));if(px?px<24e5:b.size<4e5)return b;const z=await idbDo('media','readonly',s=>s.get(k));if(z?.of===b.size)return done(z.b);
+    try{m=await createImageBitmap(b)}catch(e){u=URL.createObjectURL(b);m=new Image();m.src=u;await m.decode()}
+    const W=m.naturalWidth||m.width,H=m.naturalHeight||m.height,s=Math.sqrt(2e6/(W*H));if(!(s<.95))return b;
+    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*s));c.height=Math.max(1,Math.round(H*s));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,0,0,c.width,c.height);m.close?.();m=null;const r=await new Promise(y=>c.toBlob(y,b.type==='image/jpeg'?'image/jpeg':'image/png',.88));c.width=c.height=0;
+    if(!r)return b;idbDo('media','readwrite',s=>s.put({of:b.size,b:r},k)).catch(()=>{});return done(r)}catch(e){return b}finally{m?.close?.();if(u)URL.revokeObjectURL(u)}}
 /* pictures in cards are fetched from the device when a card shows them */
-async function dpics(){for(const i of document.querySelectorAll('img[data-m]:not([src])')){const n=i.dataset.m;i.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';let b=null;if(!DK.mem)for(const d of DK.list){try{b=await idbDo('media','readonly',s=>s.get(d.id+'/'+n))}catch(e){}if(b)break}
+async function dpics(){for(const i of document.querySelectorAll('img[data-m]:not([src])')){const n=i.dataset.m;i.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';let b=null;if(!DK.mem)for(const d of DK.list){try{b=await idbDo('media','readonly',s=>s.get(d.id+'/'+n))}catch(e){}if(b){if(i.isConnected)b=await picFit(d.id,n,b);break}}
+  if(!i.isConnected)continue;
   if(!b){i.replaceWith(Object.assign(document.createElement('span'),{className:'mut',textContent:DK.busy?'(picture still loading)':'(picture missing)'}));continue}const f=new FileReader();f.onload=()=>{i.src=f.result};f.readAsDataURL(b)}}
 let dq=0;new MutationObserver(()=>{if(!dq){dq=1;queueMicrotask(()=>{dq=0;dpics()})}}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const i=e.target.closest?.('.occ,img.dimg');if(!i||!G||i.closest('#sheet')||i.closest('#fc')&&!G.shown)return;e.stopPropagation();sheet(`<div class="dzoom">${i.outerHTML}</div><button class="soft" data-a="hide">Close</button>`)},true);
@@ -11310,13 +11330,14 @@ document.addEventListener('input',e=>{if(e.target.id==='uqN'){UQ.n=+e.target.val
 document.addEventListener('change',e=>{if(e.target.id==='uqF')uqSheet(e.target.value)});
 const home1=home;home=function(){home1();const n=CARDS.filter(c=>c.u).length,k=okCases().length;$('uqS').textContent=n?`${pl_(n,'card')}${k?`, ${pl_(k,'saved case')}`:''}. Clinical cases with graphs and labs`:'Turn your own Anki deck into clinical cases'};
 const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$('ses').querySelector('.hud>b');if(b)b.textContent=G.set.name;const m=$('ses').querySelector('.hud .mut');if(m&&!G.cap){const c=cnts(G.set.ids);m.textContent=`${c.d} due, ${c.n} new`}}};
-/* App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
+/* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
+   App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='2.5.1',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
-const newerV=(a,b)=>{const x=String(a).split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
+const VER='0.2.5',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
-  try{const r=await fetch((NAT?HOME:'')+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return'off';const j=await r.json();UP.at=Date.now();UP.v=/^\d+(\.\d+){1,2}$/.test(j?.v)&&newerV(j.v,VER)?j.v:'';upPaint();return UP.v?'new':'same'}catch(e){return'off'}}
+  try{const r=await fetch((NAT?HOME:'')+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return'off';const j=await r.json();UP.at=Date.now();const v=j?.n||j?.v;UP.v=/^\d+(\.\d+){1,2}$/.test(v)&&newerV(v,VER)?v:'';upPaint();return UP.v?'new':'same'}catch(e){return'off'}}
 async function upGo(){ // progress is saved first, then the newest page is fetched past every cache
   save();$('sheet').close();toast('Updating');if(NAT){return}
   try{const c=await caches.open('wardrush'),r=await fetch('./',{cache:'reload'});if(!r.ok)throw 0;await c.put('./',r);await(await navigator.serviceWorker?.getRegistration())?.update()}catch(e){if(!navigator.onLine){toast('No internet. Try again later');return}}
@@ -12095,14 +12116,14 @@ Object.assign(act,{mkhome(){mkHome()},mkname(){mkName()},mkedit(){mkName(mkD())}
    Nothing here leaves the device: a voice that works over the internet is never used. One sound at a time: auStop() ends whatever is sounding, auStart() begins with it */
 const AUMAX=5*2**20,AUSEC=120, // the biggest clip that is kept, in bytes, and the longest recording, in seconds
  AUTY={mp3:'audio/mpeg',m4a:'audio/mp4',m4b:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',oga:'audio/ogg',spx:'audio/ogg',opus:'audio/ogg; codecs=opus',wav:'audio/wav',flac:'audio/flac',weba:'audio/webm',aif:'audio/aiff',aiff:'audio/aiff',caf:'audio/x-caf','3gp':'audio/3gpp',amr:'audio/amr'}, // what counts as a sound in an imported deck. Videos are left out
- AUI={play:'M8 5l11 7-11 7z',stop:'M7 7h10v10H7z',hold:'M8 6v12M16 6v12',wave:'M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4',mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',file:'M6 3h8l4 4v14H6zM14 3v4h4',read:'M3 18L8 6l5 12M4.700 14h6.600M16 9.500a4 4 0 0 1 0 5M18.700 7a8 8 0 0 1 0 10'},
+ AUI={play:'M8 5l11 7-11 7z',stop:'M7 7h10v10H7z',hold:'M8 6v12M16 6v12',wave:'M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4',mic:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',file:'M6 3h8l4 4v14H6zM14 3v4h4',read:'M11.500 5.500L7.300 9H4.500a1 1 0 0 0 -1 1v4a1 1 0 0 0 1 1h2.800l4.200 3.500zM15 9.300a3.800 3.800 0 0 1 0 5.400M17.700 6.600a7.600 7.600 0 0 1 0 10.800'},
  AUIOS=!NAT&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),
  AUC={auto:0,buf:null,at:null,el:null,iv:0,id:'',key:'',dr:null,pn:'',msg:'',nomic:0,vo:null,vt:-1e9,hu:0}; // auto: the switch in Settings. at: where a long clip was paused. dr, pn, msg: the editor's draft, the open sound row and its message
 try{AUC.auto=localStorage.getItem('wr-autosnd')==='1'?1:0}catch(e){}
 let auNow=null,auRec=null; // what is sounding, and the recording under way
 Object.defineProperty(AU,'busy',{get:()=>!!(auRec||auNow?.say)}); // the microphone or the voice has the phone's sound: music.js then does not wake the app's own
 document.head.append(Object.assign(document.createElement('style'),{textContent:`.auB{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;width:fit-content;min-height:46px;margin:12px 0;padding:0 18px 0 14px;font-size:16px;font-weight:650;line-height:1.2;text-align:start;color:inherit;background:color-mix(in srgb,currentColor 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}.auB>*{position:relative}.auB>i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0 50%;background:color-mix(in srgb,currentColor 20%,transparent)}.auB .i{width:21px;height:21px;fill:currentColor}.auB time{font-size:14px;font-weight:500;color:inherit;opacity:.8;font-variant-numeric:tabular-nums}.mkV .auB,.occ+.auB{margin-inline:auto}@media(max-height:480px){.face br:has(+.auB){display:none}.face .auB{display:inline-flex;margin:0 0 0 10px;vertical-align:middle}.face .auB:first-child{margin-left:0}}.face .auB:first-child,#hits .auB:first-child{margin-top:4px}
-.auR{width:44px;min-height:44px;padding:0;flex:none;display:grid;place-items:center;color:inherit}.auR.on .i{fill:currentColor}.pic .auR{margin-inline-start:auto;background:rgba(22,12,38,.8);color:#fff}#hits .auR{float:right;margin:-7px -6px 0 0;border:0!important;box-shadow:none!important;background:none!important}.mkV .auR{margin:-8px -8px 0 auto}
+.auR{width:44px;min-height:44px;padding:0;flex:none;display:grid;place-items:center;color:inherit}.auR.on .i{fill:currentColor}.pic .auR{margin-inline-start:auto;background:rgba(22,12,38,.8);color:#fff}#fc .pic .auR~button{margin-inline-start:8px}.auR .i{width:23px;height:23px}#hits .auR{float:right;margin:-7px -6px 0 0;border:0!important;box-shadow:none!important;background:none!important}.mkV .auR{margin:-8px -8px 0 auto}
 .auE.mkT .auB{margin:0;background:var(--ctl,var(--fill));box-shadow:var(--rim);font-size:15px;min-height:44px}.mkT [data-ax][aria-expanded=true]{box-shadow:inset 0 0 0 2px currentColor}.auG{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:22px;background:var(--well);box-shadow:var(--wellr)}.auG canvas{flex:1;min-width:0;height:44px;color:var(--hot)}.auG b{font-size:19px;font-variant-numeric:tabular-nums;min-width:44px;text-align:end}.auG .auSt{width:52px;min-height:52px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%;background:#d3263f;color:#fff;box-shadow:none}.auG .auSt .i{fill:currentColor}p.auE{margin:0}`}));
 
 /* ---- marks and buttons ---- */
