@@ -50,6 +50,7 @@ th:first-child,td:first-child{text-align:left;padding-left:0}th:last-child,td:la
 <p class="mut">Only players with an ID are counted. People who play without one can't be seen here. "Online" means the app reached the server in the last 10 minutes. You are not counted in it. "Playing" means the player earned XP that day. Days follow Indian time. The page updates every 30 seconds while it is open.</p>
 </div></main>
 <script src="../config.js"></script><script>
+if(WR.home&&!location.href.startsWith(WR.home))location.replace(WR.home+'dash/');
 const $=i=>document.getElementById(i),KEY='wr-dash',nf=n=>(+n||0).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 let T='',own=0,R=null,k='p',tm=0,busy=0;
 const rd=x=>{try{return JSON.parse(localStorage.getItem(x))}catch(e){}};

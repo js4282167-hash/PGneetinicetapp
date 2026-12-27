@@ -2,9 +2,9 @@
 const C='wardrush',ROOT=new URL('./',self.location).href;let slow=0; // when the network was last too slow: other files then wait only a moment
 // The page is only saved once all its parts (a/...) are saved, so the saved copy always opens offline. Parts older than the version before are dropped then
 const parts=t=>[...new Set(t.match(/\ba\/[a-z]+-[0-9a-f]{10}\.(?:js|webp)/g)||[])].map(u=>ROOT+u);
-async function keepPage(r){const c=await caches.open(C),P=parts(await r.clone().text()),was=await c.match(ROOT),Q=was?parts(await was.text()):[];for(const u of P)if(!await c.match(u)){const x=await fetch(u);if(!x.ok)throw Error('part');await c.put(u,x)}
+async function keepPage(r){const c=await caches.open(C),P=parts(await r.clone().text()),was=await c.match(ROOT),Q=was?parts(await was.text()):[];await Promise.all(P.map(async u=>{if(!await c.match(u)){const x=await fetch(u);if(!x.ok)throw Error('part');await c.put(u,x)}}))
   await c.put(ROOT,r);for(const k of await c.keys()){const a=k.url;if(a.startsWith(ROOT+'a/')&&!P.includes(a)&&!Q.includes(a)||a.startsWith(ROOT+'?')||a.startsWith(ROOT+'index.html'))await c.delete(k)}}
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all([c.addAll(['config.js','manifest.webmanifest','icon-180.png','three.min.js']),fetch(ROOT).then(r=>{if(!r.ok)throw Error('page');return keepPage(r)})])))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all([c.addAll(['config.js','manifest.webmanifest','icon-180.png','three.min.js','super.json']),fetch(ROOT).then(r=>{if(!r.ok)throw Error('page');return keepPage(r)})])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('/version.json'))return; // the version check must never come from the saved copy
   // sounds and parts carry their version in the name, so the saved copy is always right and nobody waits for the network
