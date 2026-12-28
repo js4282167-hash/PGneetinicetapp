@@ -15,3 +15,8 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
   if(e.request.cache==='reload'||e.request.cache==='no-store'){e.respondWith(net.catch(async x=>await old()||Promise.reject(x)));return} // the Update button wants the new page, however slow
   e.respondWith(new Promise((y,n)=>{let done=0;const t=setTimeout(async()=>{const r=await old();if(r&&!done){done=1;slow=Date.now();y(r)}},Date.now()-slow<3e4?250:2500);
     net.then(r=>{clearTimeout(t);if(!done){done=1;y(r)}},async x=>{clearTimeout(t);const r=await old();if(!done){done=1;r?y(r):n(x)}})}))});
+// Reminders. The server sends {k kind, h title, t text, u what to open}. A tap opens the app there, or brings it forward
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}const s=(v,n)=>String(v||'').slice(0,n);
+  e.waitUntil(self.registration.showNotification(s(d.h,80)||'Ward Rush',{body:s(d.t,200),icon:'icon-192.png',badge:'icon-192.png',tag:'wr-'+(s(d.k,12)||'day'),data:{u:s(d.u,40)}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=String(e.notification.data?.u||''),to=ROOT+(/^[a-z]+(:[\w.-]{1,30})?$/i.test(u)?'#n='+u:'');
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{const c=L.find(c=>c.url.startsWith(ROOT)&&!c.url.startsWith(ROOT+'dash'));if(c){c.postMessage({wr:'n',u});return c.focus()}return self.clients.openWindow(to)}))});
