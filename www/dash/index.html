@@ -72,6 +72,8 @@ dialog ul{list-style:none;margin:10px 0;padding:0}dialog li{display:flex;justify
 @media(min-width:900px){.live{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;height:466px}.live>*{margin:0;min-height:0}.stage{display:flex;flex-direction:column}.on_{padding:24px 26px 0;grid-template-columns:1fr 150px}.cap{width:150px;height:198px;margin-top:-26px}#on{font-size:8rem}#on.md{font-size:6rem;height:8rem}.whoB{padding:14px 26px 0;flex:1}#old{min-height:1.45em}.sp div{padding:16px 26px 20px}.feed{padding:20px 20px 0}#fd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto}#mo{display:none}.card{padding:22px 24px}.calm{margin:30px 0 14px}.calm div{padding:0 28px}}
 @media(prefers-reduced-motion:no-preference){.r>i>b{transition:transform .7s cubic-bezier(.25,1,.3,1)}.cap .bd{animation:drop .6s cubic-bezier(.3,0,.5,1) backwards}#who .nw{animation:pop .35s cubic-bezier(.2,.9,.3,1) backwards}.stage[data-t="1"] .b{animation:tr1 1.1s ease-out}.stage[data-t="0"] .b{animation:tr0 1.1s ease-out}.busy svg{animation:sp .8s linear infinite}}
 @keyframes drop{from{transform:translateY(-62px);opacity:0}30%{opacity:1}}@keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes tr1{from{stroke-dashoffset:1}}@keyframes tr0{from{stroke-dashoffset:1}}@keyframes sp{to{transform:rotate(1turn)}}
+#mc>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0}#mc{list-style:none;margin:0;padding:0}#mc b{font-weight:650}#mc span{font-variant-numeric:tabular-nums;white-space:nowrap}#mc span b{font-weight:750}#mc i{grid-column:1/-1;height:8px;border-radius:4px;background:linear-gradient(var(--hot),var(--hot)) 0/var(--w) 100% no-repeat,var(--btn)}#mc small{grid-column:1/-1}#mc .no{display:block;padding:18px 0;color:var(--mut)}#ma{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+@media(min-width:900px){#mc>li{grid-template-columns:210px 1fr 250px;align-items:center;gap:0 16px}#mc i{grid-column:2;grid-row:1}#mc span{grid-column:3}#mc small{grid-column:1/-1}}
 </style></head><body><main>
 <form id="lg" class="card" hidden><div class="top" style="margin:0"><img src="../icon-192.png" alt=""><div><h1>Ward Rush players</h1><small>Log in with your admin player ID</small></div></div>
 <label>Player ID<input id="u" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="14" required></label>
@@ -92,6 +94,7 @@ dialog ul{list-style:none;margin:10px 0;padding:0}dialog li{display:flex;justify
 <section class="card"><div class="hd"><div><h2 id="ct"></h2><small id="cs"></small></div><div class="seg" role="group" aria-label="What the chart shows"><button data-k="p" aria-pressed="true">Playing</button><button data-k="n" aria-pressed="false">New IDs</button><button data-k="s" aria-pressed="false">XP spent</button></div></div>
 <div id="ch"><svg id="sv" role="img"></svg><div id="tip" hidden></div></div>
 <details><summary>Show as a table</summary><div class="tw"><table><thead><tr><th>Day</th><th>Playing</th><th>New IDs</th><th>XP spent</th></tr></thead><tbody id="dt"></tbody></table></div></details></section>
+<section class="card" id="md" hidden><div class="hd"><div><h2>What people play</h2><small id="ms"></small></div></div><ul id="mc"></ul><p class="mut" id="ma"></p></section>
 <section class="card"><div class="hd"><h2>Players</h2><input id="q" type="search" placeholder="Search player IDs" aria-label="Search player IDs" autocapitalize="off" spellcheck="false"></div>
 <div class="tw"><table><thead><tr><th>Player</th><th class="w">Last active</th><th>XP today</th><th>Spent, all time</th><th class="w">XP, 7 days</th><th class="w">Days played of 30</th><th class="w">Joined</th></tr></thead><tbody id="pl"></tbody></table></div><p class="mut" id="pn"></p></section>
 <div class="end"><p class="mut">The capsule holds one bead for each player who is online. Only players with an ID are counted, and you are not. XP spent today, in the last 7 days and the purchases count from the day the live view was switched on. "All time" goes back to each player's first day. Your own purchases are in the list but not in the sums. "Playing" means the player earned XP that day. Days follow Indian time. The top part looks for news every 2 seconds while the page is open, the rest every minute.</p><button id="out" hidden>Log out</button></div>
@@ -107,7 +110,7 @@ const rd=x=>{try{return JSON.parse(localStorage.getItem(x))}catch(e){}};
 async function call(f,a,ms=15e3){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);let s=0;
   try{const r=await fetch(WR.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:WR.key},body:JSON.stringify(a),signal:c.signal});s=r.status;return r.ok&&await r.json()||{error:'net',s}}catch(e){return{error:'net',s}}finally{clearTimeout(t)}}
 const E={wrong:'Wrong player ID or password.',locked:'Too many wrong tries. Wait 15 minutes.',net:"Can't reach the server. Try again.",admin:'This player ID is not an admin.',session:'You were logged out. Log in again.'};
-function ask(m){clearTimeout(tm);clearTimeout(lt);T='';R=L=seen=null;lf=lok=0;$('st').dataset.m='wait';$('sg').textContent='Connecting';$('fd').innerHTML='';whoK='';whoS.clear();if($('dg').open)$('dg').close();$('db').hidden=true;$('lg').hidden=false;$('le').textContent=m||''}
+function ask(m){clearTimeout(tm);clearTimeout(lt);T='';R=L=seen=null;lf=lok=0;$('st').dataset.m='wait';$('sg').textContent='Connecting';$('fd').innerHTML='';whoK='';whoS.clear();M=null;mAt=0;$('md').hidden=true;if($('dg').open)$('dg').close();$('db').hidden=true;$('lg').hidden=false;$('le').textContent=m||''}
 const drop=e=>{if(own)try{localStorage.removeItem(KEY)}catch(x){}ask(own?E[e]||E.net:'')};
 const ago=t=>{const m=Math.max(0,(Date.now()+skew-Date.parse(t))/6e4);return m<1?'just now':m<60?Math.floor(m)+' min ago':m<1440?Math.floor(m/60)+' h ago':m<2880?'1 day ago':Math.floor(m/1440)+' days ago'};
 const dn=(d,o)=>new Date(d.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'short',...o}),hm=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
@@ -117,7 +120,7 @@ async function load(){
   if(busy||!T)return;busy=1;$('re').classList.add('busy');clearTimeout(tm);const t=T,r=await call('wr_admin_stats',{p_token:t});busy=0;$('re').classList.remove('busy');if(t!==T)return T?load():0;
   if(r.error){if(r.error==='net'){if(!R){$('db').hidden=true;$('lg').hidden=false;$('le').textContent=E.net}else $('up').textContent=`Players and chart from ${hm(R.at)}`;tm=setTimeout(tick,3e4);return}
     return drop(r.error)}
-  const first=!R;R=r;R.at=Date.now();skew=Date.parse(r.now)-R.at||0;$('lg').hidden=true;$('db').hidden=false;$('out').hidden=!own;draw();tm=setTimeout(tick,6e4);
+  const first=!R;R=r;R.at=Date.now();skew=Date.parse(r.now)-R.at||0;$('lg').hidden=true;$('db').hidden=false;$('out').hidden=!own;draw();modes();tm=setTimeout(tick,6e4);
   if(first)live();else if(!L)plain()}
 const tick=()=>document.hidden?tm=setTimeout(tick,6e4):load();
 function draw(){
@@ -181,6 +184,14 @@ function feed(F){const u=$('fd'),key=F?F.length?'l':'e':'o';
 const moT=()=>{const a=$('fd').classList.contains('all');$('mo').textContent=a?'Show the newest 6':`Show all ${rows.size}`;$('mo').setAttribute('aria-expanded',a)};
 $('mo').onclick=()=>{$('fd').classList.toggle('all');moT()};$('dc').onclick=()=>$('dg').close();$('dg').onclick=e=>{if(e.target===$('dg'))$('dg').close()};
 
+/* ---- what people play, from the saves: every 5 minutes and with Refresh. Sorted by players, because a match, a card and a question are not the same size ---- */
+let M=null,mAt=0,mB=0;const MN=[['v','1v1','match','matches'],['r','Rounds and quizzes','round','rounds'],['k','Flash cards','card','cards'],['p','PYTs','question','questions'],['x','Picture questions','question','questions'],['b','Special question bank','question','questions'],['c','Campaign','ward cleared','wards cleared'],['s','Sprint'],['e','Super Test'],['m','Mock exams'],['d','Study plan']];
+async function modes(now){if(mB||!T||!now&&Date.now()-mAt<29e4)return;mB=1;const t=T,r=await call('wr_admin_modes',{p_token:t});mB=0;if(t!==T||r.error)return;mAt=Date.now();M=r;mdraw()}
+function mdraw(){$('md').hidden=!M;if(!M)return;const g=k=>M.m[k]||{n:0,u:0},P=M.p||1,L=MN.map(([k,t,a,b])=>({k,t,u:+g(k==='c'?'c1':k).u,n:+g(k).n,a,b})).sort((a,b)=>b.u-a.u||b.n-a.n),v=+g('vw').n;
+  $('ms').textContent=`Since the first day. Bars show how many of your ${pl(M.p,'player')} tried it`;
+  $('mc').innerHTML=L.map(x=>`<li><b>${x.t}</b><span><b>${nf(x.u)}</b> <small>${x.u===1?'player':'players'}${x.a&&x.u?`, ${nf(x.n)} ${x.n===1?x.a:x.b}`:''}</small></span><i style="--w:${x.u?Math.max(1,x.u/P*100):0}%"></i>${x.k==='v'&&x.u?`<small>${nf(v)} won against a real person, ${pl(M.rk,'ranked result')}</small>`:''}</li>`).join('');
+  $('ma').textContent=`${nf(g('all').u)} of ${pl(M.p,'player')} finished at least one round. In the last 7 days: ${pl(g('q7').n,'question')} answered and ${pl(g('k7').n,'card')} reviewed. PYT and picture questions also count when they come up in other rounds.`}
+
 function list(){const q=$('q').value.trim().toLowerCase(),l=R.list.filter(x=>x.n.toLowerCase().includes(q)),W=L&&new Set(L.who.map(x=>x.n)),on=x=>!x.me&&(W?W.has(x.n):x.on);
   $('pl').innerHTML=l.map(x=>{const a=on(x)?'<span class="on">Online</span>':ago(x.last);return`<tr><td><b>${esc(x.n)}</b>${x.me?' <small>you</small>':x.hid?' <small>hidden</small>':''}<small class="un">${a}</small></td><td class="w">${a}</td><td>${nf(x.x)}</td><td class="${x.s?'gd':'mut'}">${nx(x.s)}</td><td class="w">${nf(x.w)}</td><td class="w">${x.k}</td><td class="w">${dn(new Date(Date.parse(x.made)+198e5).toISOString(),{year:'numeric'})}</td></tr>`}).join('');
   $('pn').textContent=!l.length?'No player ID matches.':R.all>R.list.length?`The ${R.list.length} most recent players of ${nf(R.all)}.`:''}
@@ -200,7 +211,7 @@ const off=()=>{$('tip').hidden=true;for(const p of $('sv').querySelectorAll('pat
 $('sv').addEventListener('pointermove',tip);$('sv').addEventListener('pointerdown',tip);$('sv').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});addEventListener('pointerdown',e=>{if(!$('ch').contains(e.target))off()});
 for(const b of document.querySelectorAll('[data-k]'))b.onclick=()=>{k=b.dataset.k;for(const x of document.querySelectorAll('[data-k]'))x.setAttribute('aria-pressed',x===b);chart()};
 let rw=innerWidth;addEventListener('resize',()=>{if(!R||rw===innerWidth)return;rw=innerWidth;chart();if(whoK){whoK='';L?who(L):plain()}});
-$('q').oninput=list;$('re').onclick=()=>{load();live()};
+$('q').oninput=list;$('re').onclick=()=>{load();live();modes(1)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(lt);return}shown=Date.now();if(L&&shown-lok>5e3)sign('wait');load();live()});
 addEventListener('offline',()=>{if(R)sign('lost')});addEventListener('online',()=>{load();live()});
 $('out').onclick=()=>{call('wr_leave',{p_token:T});try{localStorage.removeItem(KEY)}catch(e){}ask()};
