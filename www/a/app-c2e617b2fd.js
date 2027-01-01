@@ -1432,7 +1432,7 @@ function pair(){
   else if(k!=='c'&&now-D.since>7e3){D.ban[L[0]]=now+15e3;D.since=now}
 }
 function fight(peer,q){
-  const live=!!peer;const K=live?D.k:'',PD=D||{};q=q||boostIn(shuf(choose(999).filter(i=>QM.get(i).o.length===4)).slice(0,S.dr.n));if(!q.length){noQ();return}const R=K==='r'?duelR(q.length):PD.r&&live?PD.r:{...rules(q.length),e:''};if(!live){nick();pub({st:null})}
+  const live=!!peer;const K=live?D.k:'',PD=D||{};q=q||boostIn(shuf(choose(999).filter(i=>{const x=QM.get(i);return x.o.length===4&&!x.f})).slice(0,S.dr.n));if(!q.length){noQ();return}const R=K==='r'?duelR(q.length):PD.r&&live?PD.r:{...rules(q.length),e:''};if(!live){nick();pub({st:null})}
   played('duel');const rk=live?peer.presence.hk:pick1(['',...ITEMS.filter(i=>i.cat==='hit'&&vis(i)).map(i=>i.id)]);
   D={phase:'vs',live,k:K,e:R.e,hz:HURTS[R.e]||8,code:PD.code,own:PD.own,ro:K==='r'?{r:Math.max(100,Math.min(4e3,Math.round(+peer.presence.rr)||800))}:null,rk:typeof rk==='string'&&IT.get(rk)?.cat==='hit'?rk:'',id:PD.id,peer:peer?.peer,rn:live?esc(peer.presence.n)||'Rival':'Computer',rl:live?Math.max(1,Math.floor(+peer.presence.l)||1):level().l,pay:0,rt:live&&IT.get(peer.presence.tt)?.cat==='title'?peer.presence.tt:'',rp:live?pfSpec(peer.presence.pf)?.id||'':pick1(Object.keys(PFB)),rm:live&&typeof peer.presence.wm==='string'&&medal(peer.presence.wm)?peer.presence.wm:'',q,qt:R.s*1e3,hp:R.h,i:0,me:[],op:[],hm:R.h,ho:R.h,t0:Date.now(),n:4,gone:0,miss:0};
   if(D.rk&&IT.get(D.rk).ev){peek.add(IT.get(D.rk).ev);evCss()}
@@ -4049,7 +4049,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.9.1',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.9.3',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -4095,35 +4095,93 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-lk]');if(t
 lightMQ.addEventListener?.('change',()=>setLook());new MutationObserver(()=>setLook()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 const draw2=draw;draw=function(){draw2();lookSes()};const setv0=setv;setv=function(){setv0();lookSeg();colSeg()};
 setLook();
-/* Liquid glass tab bar: five tabs in a capsule and Settings on its own. It always stays in full view: it never shrinks, hides or moves for a screen measurement */
+/* Liquid tab bar: the maths of the neck behind the drop and of the bridge to Settings (by Drawing Bro). All lengths in px from the bar's left edge, y from the bar's middle. No DOM here. */
+const LQ=(()=>{
+const S=x=>(x=Math.max(0,Math.min(1,x)))*x*(3-2*x),rad=Math.PI/180,f1=x=>x.toFixed(1),mix=(a,b,k)=>a+(b-a)*k;
+/* W bar width, H bar height */
+const geo=(W,H=62)=>{const R=H/2,tw=(W-H-10-8)/5,cx=i=>i<5?4+tw*(i+.5):W-R;return{W,H,R,tw,cx,c1:W-H-10-R,c2:W-R,mid:W-H-5,half:(H+10)/2,h:H-8}};
+/* shape of the drop: a,b = half width and height of its round end (an ellipse), e = x distance from its middle to that end's centre */
+const drop=(g,X,v,l,j=0)=>{const q=Math.min(.36,Math.abs(v/g.tw)*.024),k=S((X-g.c1)/(g.c2-g.c1)),sw=mix(1,g.h/g.tw,k),sx=(1+q+l*.17+j)*sw,sy=1-q*.55+l*.36-j*1.2,r=Math.min(g.tw,g.h)/2;return{sx,sy,a:r*sx,b:g.h/2*sy,e:(g.tw/2-r)*sx,hw:g.tw/2*sx,hh:g.h/2*sy}};
+/* how far the neck reaches before it snaps */
+const snapAt=(g,D)=>Math.min(2.3*g.tw,.96*D);
+/* NECK. s = way made from the old tab, L = snap length, dir = +1/-1, O = old tab's middle, X = drop's middle. Returns {fill,line} with x measured from the drop's middle, so the svg can ride with the drop */
+function neck(g,d,X,O,dir,s,L,u){ // u = seconds since the snap, or <0 while it holds
+  const p=Math.min(1,s/L),T=(x,y)=>f1(dir*x)+' '+f1(y); // drawn as if the drop goes right; dir flips it
+  const xb=-s-.14*g.h,cx=-d.e,r0=Math.min(mix(.27*g.h,.13*g.h,p),cx-d.a-xb+3); // tail bead: radius and centre; cx = centre of the drop's rear end
+  const fi=mix(72,20,S(p*1.15))*(u<0?1:.45+.55*(1-S(u/.12)))*rad,P2=[cx-d.a*Math.cos(fi),d.b*Math.sin(fi)],t2=[-d.a*Math.sin(fi),-d.b*Math.cos(fi)],n2=Math.hypot(...t2),arc=`A${f1(d.a)} ${f1(d.b)} 0 0 ${dir>0?1:0} `;
+  // from the lower root round the drop's own edge back to the upper root: no double layer of glass
+  const side=(y,pts)=>pts.map(([x,q])=>T(x,q*y)).join(' ');
+  if(u<0){const ps=mix(98,38,p)*rad,P1=[xb+r0*Math.cos(ps),r0*Math.sin(ps)],gap=P2[0]-P1[0];if(r0<2||gap<1)return null;
+    const w=Math.max(.7,.2*g.h*Math.pow(1-p,.67)),W_=[P1[0]+gap*.36,Math.min(w,P1[1]*.96,P2[1]*.96)],k1=gap*.36*.55,k2=gap*.64*.55;
+    const A=[P1[0]+Math.sin(ps)*k1,P1[1]-Math.cos(ps)*k1],B=[P2[0]+t2[0]/n2*k2,P2[1]+t2[1]/n2*k2];A[1]=Math.max(A[1],W_[1]);B[1]=Math.max(B[1],W_[1]);
+    const o=y=>`C${side(y,[[B[0],B[1]],[W_[0]+gap*.64*.45,W_[1]],W_])} C${side(y,[[W_[0]-gap*.36*.45,W_[1]],A,P1])}`,back=y=>`C${side(y,[A,[W_[0]-gap*.36*.45,W_[1]],W_])} C${side(y,[[W_[0]+gap*.64*.45,W_[1]],B,P2])}`;
+    const line=`M${T(P2[0],-P2[1])} ${o(-1)} A${f1(r0)} ${f1(r0)} 0 1 ${dir>0?0:1} ${T(P1[0],P1[1])} ${back(1)}`;return{line,fill:line+arc+T(P2[0],-P2[1])+'Z',w:W_[1]}}
+  // snapped: the drop's end runs back into the drop, the bead dries up where it was
+  const k=1-S(u/.12),c=1-S(u/.1);let line='',fill='';const G=Math.max(0,cx-d.a-(-L-.14*g.h+.13*g.h)),l1=.64*G*k*k;
+  if(l1>.8){const tip=cx-d.a-l1,m=l1*.5;line=`M${T(P2[0],-P2[1])} C${T(P2[0]+t2[0]/n2*m,-P2[1]-t2[1]/n2*m)} ${T(tip,-3.2)} ${T(tip,0)} C${T(tip,3.2)} ${T(P2[0]+t2[0]/n2*m,P2[1]+t2[1]/n2*m)} ${T(P2[0],P2[1])}`;fill=line+arc+T(P2[0],-P2[1])+'Z'}
+  const r=.13*g.h*c;if(r>.5&&xb+r<cx-d.a){const q=.36*G*Math.pow(c,3),b=`M${T(xb,-r)} A${f1(r)} ${f1(r)} 0 0 ${dir>0?0:1} ${T(xb,r)} C${T(xb+r*1.1,r)} ${T(xb+r*.9+q*.5,.8)} ${T(xb+r+q,0)} C${T(xb+r*.9+q*.5,-.8)} ${T(xb+r*1.1,-r)} ${T(xb,-r)}Z`;line+=b;fill+=b}
+  return line?{line,fill,w:0}:null}
+/* BRIDGE. m 0..1 how open; u seconds since it broke (<0: never) */
+function bridge(g,m,u){const R=g.R,{c1,c2}=g,P=(x,y)=>f1(x)+' '+f1(y);
+  if(m>0){const al=mix(14,52,m)*rad,w=Math.max(.7,.71*R*m),x1=c1+R*Math.cos(al),x2=c2-R*Math.cos(al),y=R*Math.sin(al),L=x2-x1,k=L*.3,t=[Math.sin(al)*k,Math.cos(al)*k],mx=g.mid,h=L*.2;
+    const o=s=>`M${P(x1,s*y)} C${P(x1+t[0],s*Math.max(w,y-t[1]))} ${P(mx-h,s*w)} ${P(mx,s*w)} C${P(mx+h,s*w)} ${P(x2-t[0],s*Math.max(w,y-t[1]))} ${P(x2,s*y)}`;
+    return{top:o(-1),bot:o(1),fill:`${o(-1)} A${R} ${R} 0 0 0 ${P(x2,y)} ${o(1).split(' C').slice(1).length?`C${P(x2-t[0],Math.max(w,y-t[1]))} ${P(mx+h,w)} ${P(mx,w)} C${P(mx-h,w)} ${P(x1+t[0],Math.max(w,y-t[1]))} ${P(x1,y)}`:''} A${R} ${R} 0 0 0 ${P(x1,-y)}Z`}}
+  if(u>=0&&u<.12){const k=1-S(u/.12),al=14*rad,y=R*Math.sin(al),l=5*k,nub=(c,s)=>{const x=c+s*R*Math.cos(al),e=c+s*(R+l);return`M${P(x,-y)} C${P(x+s*1.5,-y*.5)} ${P(e,-1.6)} ${P(e,0)} C${P(e,1.6)} ${P(x+s*1.5,y*.5)} ${P(x,y)}`};const a=nub(c1,1),b=nub(c2,-1);return{top:a+b,bot:'',fill:a+`A${R} ${R} 0 0 0 ${P(c1+R*Math.cos(al),-y)}Z`+b+`A${R} ${R} 0 0 1 ${P(c2-R*Math.cos(al),-y)}Z`}}
+  return null}
+/* one step of the bridge: opens with the drop, thins like honey once the drop is clear: rem falls evenly, width = rem^(2/3) */
+const bStep=(g,b,X,dt,on=true)=>{const t=!on?0:S((g.half-3-Math.abs(X-g.mid))/(g.half*.4));if(t>b.m){b.m+=(t-b.m)*(1-Math.exp(-dt/.02));b.u=-1}else if(b.m>0){b.m=Math.max(t,Math.pow(Math.max(0,Math.pow(b.m,1.5)-dt/.17),2/3));if(b.m<.04&&!t){b.m=0;b.u=0}}else if(b.u>=0&&b.u<1)b.u+=dt};
+return{S,geo,drop,snapAt,neck,bridge,bStep}})();
+/* Liquid glass tab bar: five tabs in a capsule and Settings in a round glass of its own. One drop serves all six. It always stays in full view: it never shrinks, hides or moves for a screen measurement */
 /* busy_: a finger is down, a page scrolls or changes. For that moment nothing else competes for the picture: the background stands still and no pictures are drawn (smooth.js) */
 let busyT=-1e9,busyI=0;const busy_=()=>{busyT=performance.now();if(!busyI){document.documentElement.classList.add('mvg');busyI=setInterval(()=>{if(performance.now()-busyT>320){clearInterval(busyI);busyI=0;document.documentElement.classList.remove('mvg')}},120)}};
-const TB=['play','cards','news','store','me'];
-const paintBar=()=>{const v=TB.indexOf(view),c=$('tbC');if(v>=0){c.dataset.c=v;if(!c.classList.contains('sl')&&tbGo.to()!==v)tbGo(v)}c.classList.toggle('off',v<0);
+const TB=['play','cards','news','store','me','setup']; // the sixth, Settings, has its own round glass
+const paintBar=()=>{const v=TB.indexOf(view),c=$('tbC');if(v>=0){c.dataset.c=v;if(!c.classList.contains('sl')&&tbGo.to()!==v)tbGo(v)}tbGo.fit();c.classList.toggle('off',v<0);
   c.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('cur',i===+(c.dataset.c||0)))};
 const showT=show;show=function(){const v=view,h=$('tabs').hidden;showT();if(G||D)return;$('topF').classList.toggle('on',$(view).scrollTop>8);paintBar()};
-for(const v of[...TB,'setup'])$(v).addEventListener('scroll',()=>$('topF').classList.toggle('on',$(v).scrollTop>8),{passive:true});
+for(const v of TB)$(v).addEventListener('scroll',()=>$('topF').classList.toggle('on',$(v).scrollTop>8),{passive:true});
 /* The glass drop under the tabs. At rest it is a flat pill. When it moves it rises out of the bar as a clear lens: it stretches with its speed, shows the tabs under it larger and in colour, and bends them at its edge.
    The lens holds two copies of the tabs, moved the opposite way so they stand still while the lens passes. The plain tabs are cut out where the lens is, by two windows left and right of it.
    Everything is one spring worked out ahead and handed to the browser, so it glides on evenly even while the next page is being built. A tap moves it at once and the page follows a moment later */
-const tbGo=(()=>{const c=$('tbC'),p=$('tbP'),K=430,C=30,w=Math.sqrt(K),z=C/2/w,d=w*Math.sqrt(1-z*z);let m={to:-1,x:1,v:0,a:null},ready=0; // the first call only puts it in place
-  const row=()=>`<span class="tbR">${[...c.querySelectorAll('a')].map((a,i)=>`<span style="--i:${i}">${a.querySelector('svg').outerHTML}<span>${a.querySelector('span').textContent}</span></span>`).join('')}</span>`;
-  p.innerHTML=`<i class="tbZ"></i><i class="tbL"><i class="tbM">${row()}</i><i class="tbE">${row()}</i></i>`;p.setAttribute('aria-hidden','true');p.insertAdjacentHTML('afterend',`<i class="tbW" aria-hidden="true">${row()}</i><i class="tbW" aria-hidden="true">${row()}</i>`);
-  const W2=c.querySelectorAll('.tbW'),E=[p,p.querySelector('.tbZ'),p.querySelector('.tbL'),p.querySelector('.tbM .tbR'),p.querySelector('.tbE .tbR'),W2[0],W2[0].firstChild,W2[1],W2[1].firstChild],n4=x=>+x.toFixed(4);
-  /* x place in tabs, v speed, l how far the lens is lifted (0 to 1), j a last wobble. Gives the style of each of the nine parts */
-  const at_=(x,v,l,j=0)=>{const q=Math.min(.36,Math.abs(v)*.024),sx=1+q+l*.17+j,sy=1-q*.55+l*.36-j*1.2,m1=1+l*.17,h=.5*sx,a=(x+.5-h-5)*20,b=(x+.5+h)*20,T=t=>({transform:t});
-    return[T(`translateX(${n4(x*100)}%) scale(${n4(sx)},${n4(sy)})`),{opacity:n4(1-l)},{opacity:n4(Math.min(1,l*1.6))},T(`scale(${n4(m1/sx)},${n4(m1/sy)}) translateX(${n4(-x*20)}%)`),T(`scale(${n4(.62/sx)},${n4(1.17/sy)}) translateX(${n4(-x*20)}%)`),
-      T(`translateX(${n4(a)}%)`),T(`translateX(${n4(-a)}%)`),T(`translateX(${n4(b)}%)`),T(`translateX(${n4(-b)}%)`)]};
-  const put=S_=>E.forEach((e,i)=>Object.assign(e.style,S_[i])),lift=o=>c.classList.toggle('lf',o),stop=()=>{m.a?.forEach(a=>a.cancel());m.a=null};
+const tbGo=(()=>{const c=$('tbC'),p=$('tbP'),K=430,C=30,w=Math.sqrt(K),z=C/2/w,d=w*Math.sqrt(1-z*z);let m={i:-1,to:-1,x:1,v:0,a:null},ready=0,g=LQ.geo(350),xs=5.333; // the first call only puts it in place
+  const row=()=>`<span class="tbR">${[...c.querySelectorAll('a')].map((a,i)=>`<span style="--i:${i<5?i:'var(--xs)'}">${a.querySelector('svg').outerHTML}<span>${a.querySelector('span')?.textContent||''}</span></span>`).join('')}</span>`;
+  p.innerHTML=`<i class="tbZ"></i><i class="tbL"><i class="tbM">${row()}</i><i class="tbE">${row()}</i><i class="tbX"></i></i>`;p.setAttribute('aria-hidden','true');
+  p.insertAdjacentHTML('beforebegin','<svg class="tbN" aria-hidden="true"><g><path class="nf"/><path class="nl"/></g></svg>');p.insertAdjacentHTML('afterend',`<i class="tbW" aria-hidden="true">${row()}</i><i class="tbW" aria-hidden="true">${row()}</i><i class="tbO" aria-hidden="true"></i>`);
+  const W2=c.querySelectorAll('.tbW'),q_=s=>p.querySelector(s),N_=c.querySelector('.tbN'),ring=c.querySelector('.tbO'),H7=100/7,E=[p,q_('.tbZ'),q_('.tbX'),q_('.tbM .tbR'),q_('.tbE'),q_('.tbE .tbR'),W2[0],W2[0].firstChild,W2[1],W2[1].firstChild,N_],n4=x=>+x.toFixed(4);
+  /* the bar's measures. Settings lies a little further off than a sixth tab would: xs is its place in tabs */
+  const size=()=>{const W=$('tabs').offsetWidth,H=c.offsetHeight;if(W&&(W!==g.W||H!==g.H||!ready)){g=LQ.geo(W,H);xs=(g.cx(5)-4)/g.tw-.5;c.style.setProperty('--xs',n4(xs));N_.firstChild.setAttribute('transform',`translate(${g.tw/2} ${g.h/2})`);$('tbB').querySelector('.tbY>g').setAttribute('transform',`translate(0 ${H/2})`)}},pos=i=>i<5?i:xs,mid=x=>4+g.tw*(x+.5);
+  /* x place in tabs, v speed, l how far the lens is lifted (0 to 1), j a last wobble. Gives the style of each part */
+  const at_=(x,v,l,j=0)=>{const{sx,sy}=LQ.drop(g,mid(x),v*g.tw,l,j),m1=1+l*.17,h=.5*sx,a=(x+.5-h-7)*H7,b=(x+.5+h)*H7,T=t=>({transform:t}),o=n4(Math.min(1,l*1.6));
+    return[T(`translateX(${n4(x*100)}%) scale(${n4(sx)},${n4(sy)})`),{opacity:n4(1-l)},{opacity:o},T(`scale(${n4(m1/sx)},${n4(m1/sy)}) translateX(${n4(-x*20)}%)`),{opacity:o},T(`scale(${n4(.62/sx)},${n4(1.17/sy)}) translateX(${n4(-x*20)}%)`),
+      T(`translateX(${n4(a)}%)`),T(`translateX(${n4(-a)}%)`),T(`translateX(${n4(b)}%)`),T(`translateX(${n4(-b)}%)`),T(`translateX(${n4(x*100)}%)`)]};
+  const put=S_=>E.forEach((e,i)=>Object.assign(e.style,S_[i])),lift=o=>c.classList.toggle('lf',o),stop=()=>{m.a?.forEach(a=>a.cancel());m.a=null;m.q?.forEach(a=>a.cancel());m.q=null};
   const at=t=>{const e=Math.exp(-z*w*t),c=Math.cos(d*t),s=Math.sin(d*t);return[m.to+e*(m.x*c+(m.v+z*w*m.x)/d*s),e*(m.v*c-(z*w*m.v+w*w*m.x)/d*s)]};
-  const now=()=>m.a?at((m.a[0].currentTime||0)/1e3):[m.to+m.x,m.v],lNow=()=>m.a?m.L((m.a[0].currentTime||0)/1e3):0,ez=x=>(x=Math.max(0,Math.min(1,x)))*x*(3-2*x);
-  const go=(n,from,v,l)=>{const l0=l??lNow(),c0=now(),x0=from??c0[0],v0=v??c0[1];stop();m={to:n,x:x0-n,v:v0,a:null};put(at_(n,0,0));
-    if(!ready||still.matches||!p.animate||Math.abs(m.x)+Math.abs(m.v)<.002&&!l0){m.x=m.v=0;ready=1;lift(0);return}
-    let N=0;for(let i=1;i<70;i++){const[x,v]=at(i/60);if(Math.abs(x-n)>.012||Math.abs(v)>.25)N=i}const t1=Math.max(.1,N/60-.07),D=.24,far=Math.min(1,Math.abs(m.x));
+  const tm=()=>(m.a[0].currentTime||0)/1e3,now=()=>m.a?at(tm()):[m.to+m.x,m.v],lNow=()=>m.a?m.L(tm()):0,ez=LQ.S,plain=()=>still.matches||document.documentElement.classList.contains('calm');
+  /* the liquid itself: a neck that trails the drop until it snaps, and a bridge between the two glasses. Two small drawings, made anew for each picture only while something flows */
+  const Y=$('tbB').querySelector('.tbY'),P=s=>$('tbB').querySelector(s),[nf,nl,bb,bf,bt,bo]=['.nf','.nl','.bb','.bf','.bt','.bo'].map(P),rims=[...$('tbB').querySelectorAll('.rmB')];let Q={n:null,b:{m:0,u:-1},arm:0,t:0},raf=0;
+  const dry=()=>{Q.n=null;Q.b={m:0,u:-1};paint(m.to,0,0)};
+  const paint=(x,v,l)=>{const X=mid(x),n=Q.n,k=n&&LQ.neck(g,LQ.drop(g,X,v*g.tw,l),X,n.O,n.dir,Math.max(0,n.dir*(X-n.O)),n.L,n.u),b=LQ.bridge(g,Q.b.m,Q.b.u),s=(e,d)=>{if(e.d_!==d)e.setAttribute('d',e.d_=d)};
+    s(nf,k?k.fill:'');s(nl,k?k.line:'');s(bb,b?b.fill:'');s(bf,b?b.fill:'');s(bt,b?b.top:'');s(bo,b?b.bot:'');const o=n4(1-LQ.S(Q.b.m/.3));for(const r of rims)if(r.o_!==o)r.style.opacity=r.o_=o};
+  const flow=(x,v,l,dt,drag)=>{const X=mid(x),n=Q.n;if(n){if(n.u>=0)n.u+=dt;else if(n.dir*(X-n.O)>=n.L)n.u=0;else if(drag&&n.dir*(X-n.O)<-2)n.dir*=-1;if(n.u>.13)Q.n=null}
+    LQ.bStep(g,Q.b,X,dt,!plain()&&(drag?X>g.c1+.12*g.half:!!(Q.arm&&m.a)));paint(x,v,l);return!!(Q.n||Q.b.m>0||Q.b.u>=0&&Q.b.u<.13)};
+  const tick=t=>{raf=0;if(m.hold)return;const[x,v]=now(),dt=Math.min(.1,Math.max(0,(t-Q.t)/1e3));Q.t=t;if(flow(x,v,lNow(),dt)||m.a)raf=requestAnimationFrame(tick)};
+  /* the tab it lands on: the icon gives a little, a ring runs out */
+  const land=(i,tl)=>{const o={duration:280,delay:tl*1e3},I=[q_('.tbM .tbR'),q_('.tbE .tbR')].map(r=>r.children[i].querySelector('svg'));ring.style.left=n4(g.cx(i)-27)+'px';const k=Math.min(1,(i===5?54:g.tw)/54);
+    return[...I.map(e=>e.animate([['none',0],['translateY(1.5px) scale(.86)',.214],['translateY(-2px) scale(1.13)',.5],['translateY(.4px) scale(.98)',.75],['none',1]].map(([transform,offset])=>({transform,offset,easing:'ease-in-out'})),o)),
+      ring.animate([{transform:`scale(${.42*k})`,opacity:0},{transform:`scale(${.66*k})`,opacity:.74,offset:.13},{transform:`scale(${1.05*k})`,opacity:.42,offset:.5},{transform:`scale(${1.14*k})`,opacity:0}],{...o,duration:260})]};
+  const go=(n,from,v,l)=>{size();const l0=l??lNow(),c0=now(),x0=from??c0[0],v0=v??c0[1],to=pos(n),held=m.hold;stop();m={i:n,to,x:x0-to,v:v0,a:null};put(at_(to,0,0));
+    if(!ready||still.matches||!p.animate||Math.abs(m.x)+Math.abs(m.v)<.002&&!l0){m.x=m.v=0;ready=1;lift(0);dry();return}
+    let N=0,nl=0;const far=Math.min(1,Math.abs(m.x));for(let i=1;i<90;i++){const[x,v]=at(i/60),e=Math.abs(x-to);if(e>.012||Math.abs(v)>.25)N=i;if(!nl&&e<.04*Math.abs(m.x)+1/g.tw)nl=i}const t1=Math.max(.1,N/60-.07),D=Math.max(.16,Math.min(.24,.5-t1));
     m.L=t=>(l0+(1-l0)*ez(t/.09))*(1-ez((t-t1)/D));const F=E.map(()=>[]),n_=Math.ceil((t1+D)*60);
-    for(let i=0;i<=n_;i++){const t=i/60,[x,v]=at(t),u=t-t1,j=u>0?.075*far*Math.exp(-u*11)*Math.sin(u*30)*(1-i/n_):0;at_(i===n_?n:x,i===n_?0:v,m.L(t),j).forEach((s,k)=>F[k].push(s))}
-    lift(1);const A=m.a=E.map((e,i)=>e.animate(F[i],{duration:n_*1e3/60}));A[0].onfinish=()=>{if(m.a===A){m.a=null;m.x=m.v=0;lift(0)}}};
-  go.to=()=>m.to;go.now=now;go.up=lNow;go.hold=(x,v,l)=>{stop();m={to:x,x:0,v,a:null};if(still.matches)l=0;lift(l>0);put(at_(x,v,l))};return go})();
+    for(let i=0;i<=n_;i++){const t=i/60,[x,v]=at(t),u=t-t1,j=u>0?.075*far*Math.exp(-u*11)*Math.sin(u*30)*(1-i/n_):0;at_(i===n_?to:x,i===n_?0:v,m.L(t),j).forEach((s,k)=>F[k].push(s))}
+    lift(1);const A=m.a=E.map((e,i)=>e.animate(F[i],{duration:n_*1e3/60}));A[0].onfinish=()=>{if(m.a===A){m.a=null;m.x=m.v=0;lift(0);const q=pos(m.i);if(q!==m.to){m.to=q;put(at_(q,0,0));dry()}}};
+    if(plain()){dry();return}
+    const X=mid(x0),L=Math.abs(m.x)*g.tw;Q.arm=n===5||X>g.c1+.3*g.half;if(Q.n){if(Q.n.u<0)Q.n.u=0}else if(!held&&l0<.3&&L>.5*g.tw&&!(Q.arm&&L<g.half*2+2))Q.n={O:X,dir:Math.sign(to-x0),L:LQ.snapAt(g,L),u:-1};
+    if(far>.5||held)m.q=land(n,Math.min(nl/60,(n_/60)-.28));Q.t=performance.now();raf||=requestAnimationFrame(tick)};
+  /* under a finger: the same liquid, hung from the tab where the finger went down */
+  go.to=()=>m.i;go.now=now;go.up=lNow;go.max=()=>xs;go.tab=x=>x>(4+xs)/2?5:Math.max(0,Math.min(4,Math.round(x)));
+  go.hold=(x,v,l,dt=.016)=>{const was=m.hold?m.to:now()[0];if(!m.hold&&!plain()&&!Q.n&&l<.4)Q.n={O:mid(was),dir:Math.sign(x-was)||1,L:1.2*g.tw,u:-1};stop();m={i:-1,to:x,x:0,v,a:null,hold:1};if(still.matches)l=0;lift(l>0);put(at_(x,v,l));if(plain())dry();else flow(x,v,l,dt,1)};
+  /* turned phone, or a bar that was hidden when it was first placed */
+  go.fit=()=>{const o=xs;size();if(o!==xs&&!m.a&&!m.hold&&ready&&m.i>=0){m.to=pos(m.i);put(at_(m.to,0,0));dry()}};addEventListener('resize',()=>go.fit());return go})();
 /* the page after the drop: one picture with the drop on its way comes first */
 const tbNav=h=>{busy_();requestAnimationFrame(()=>setTimeout(()=>{if(location.hash!==h)location.hash=h;else paintBar()},0))};
 /* tabs: tap one, or hold and slide along the capsule */
@@ -4131,13 +4189,13 @@ const tbNav=h=>{busy_();requestAnimationFrame(()=>setTimeout(()=>{if(location.ha
   const end=()=>{c.classList.remove('sl');cancelAnimationFrame(raf);clearTimeout(rest);raf=0;s=null;A.forEach(a=>a.classList.remove('hov'))};
   c.addEventListener('click',e=>{if(skip){skip=0;e.preventDefault();e.stopPropagation();return}const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if(a.hash==='#'+view){$(view).scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
     const i=A.indexOf(a);c.classList.remove('off');tbGo(i);A.forEach((b,j)=>b.classList.toggle('cur',j===i));tbNav(a.hash)},true);
-  c.addEventListener('pointerdown',e=>{skip=0;const r=c.getBoundingClientRect();s={x:e.clientX,m:0,i:-1,l:r.left+4,w:(r.width-8)/5,g:0,p:0,v:0,h:0,t:0};clearTimeout(rest);rest=setTimeout(()=>s&&grab(e),170)});
+  c.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;skip=0;const r=c.getBoundingClientRect();s={x:e.clientX,m:0,i:-1,l:r.left+4,w:(r.width-r.height-18)/5,g:0,p:0,v:0,h:0,t:0};clearTimeout(rest);rest=setTimeout(()=>s&&grab(e),170)});
   const grab=e=>{if(s.m)return;s.m=1;clearTimeout(rest);busy_();try{c.setPointerCapture(e.pointerId)}catch(x){}s.h=tbGo.up();[s.p,s.v]=tbGo.now();c.classList.remove('off');c.classList.add('sl');aim(e.clientX);raf=requestAnimationFrame(step)};
-  const aim=X=>{const x=(X-s.l)/s.w,i=Math.max(0,Math.min(4,Math.floor(x)));s.g=Math.max(-.08,Math.min(4.08,x-.5));if(i!==s.i){if(s.i>=0)buzz('detent');s.i=i;A.forEach((a,j)=>a.classList.toggle('hov',j===i))}};
+  const aim=X=>{const x=(X-s.l)/s.w,i=tbGo.tab(x-.5);s.g=Math.max(-.08,Math.min(tbGo.max()+.08,x-.5));if(i!==s.i){if(s.i>=0)buzz('detent');s.i=i;A.forEach((a,j)=>a.classList.toggle('hov',j===i))}};
   /* the drop hangs on the finger by a short, stiff spring: no delay to feel, no shaking either */
-  const step=t=>{if(!s?.m)return;raf=requestAnimationFrame(step);let dt=Math.min(.034,(t-(s.t||t-16))/1e3);s.t=t;for(;dt>0;dt-=.004){const h=Math.min(dt,.004);s.v+=((s.g-s.p)*1500-s.v*70)*h;s.p+=s.v*h}s.h+=(1-s.h)*.22;tbGo.hold(s.p,s.v,s.h)};
-  c.addEventListener('pointermove',e=>{if(!s)return;if(!s.m&&Math.abs(e.clientX-s.x)<9)return;if(!s.m)grab(e);else aim(e.clientX)});
-  c.addEventListener('pointerup',e=>{const q=s;end();if(q?.m){skip=1;setTimeout(()=>skip=0,60);const a=A[q.i];tbGo(q.i,q.p,q.v,q.h);A.forEach((b,j)=>b.classList.toggle('cur',j===q.i));if(a.hash==='#'+view&&Math.abs(e.clientX-q.x)<9)$(view).scrollTo({top:0,behavior:still.matches?'auto':'smooth'});tbNav(a.hash)}});
+  const step=t=>{if(!s?.m)return;raf=requestAnimationFrame(step);let dt=Math.min(.034,(t-(s.t||t-16))/1e3);const d0=dt;s.t=t;for(;dt>0;dt-=.004){const h=Math.min(dt,.004);s.v+=((s.g-s.p)*1500-s.v*70)*h;s.p+=s.v*h}s.h+=(1-s.h)*.22;tbGo.hold(s.p,s.v,s.h,d0)};
+  c.addEventListener('pointermove',e=>{if(!e.isPrimary)return;if(!s)return;if(!s.m&&Math.abs(e.clientX-s.x)<9)return;if(!s.m)grab(e);else aim(e.clientX)});
+  c.addEventListener('pointerup',e=>{if(!e.isPrimary)return;const q=s;end();if(q?.m){skip=1;setTimeout(()=>skip=0,60);const a=A[q.i];tbGo(q.i,q.p,q.v,q.h);A.forEach((b,j)=>b.classList.toggle('cur',j===q.i));if(a.hash==='#'+view&&Math.abs(e.clientX-q.x)<9)$(view).scrollTo({top:0,behavior:still.matches?'auto':'smooth'});tbNav(a.hash)}});
   c.addEventListener('pointercancel',()=>{const q=s;end();if(q?.m){const v=TB.indexOf(view);tbGo(Math.max(0,v),q.p,q.v,q.h)}paintBar()});c.addEventListener('dragstart',e=>e.preventDefault());}
 /* Full screen. iOS gives an installed web app a screen that is short by the clock area until the page itself is as tall as the phone.
    So the page is set to the phone's height once, and everything is placed from the top by that fixed number. Never measure and correct in a loop here: the correction changes the measurement and the bar shakes */
@@ -4311,7 +4369,7 @@ function quizView(q){
   const p=G.pick,done=p!==null,st=setAt(),wait=st&&st[0]<st[1],y=done?whyOf(q):{q:q.q},lv=done&&G.lv0?.[0]===q.id?G.lv0[1]:(G.lv0=[q.id,lvOf(q)])[1],fig=!done?'':FIG[q.id]?figure(q.id):wait?`<p class="mut sm">The names of all parts come after the last case on this picture.</p>`:FIG[q.f]?.[8]?figure(q.f+'L'):'',src=done?source(q.id):'';
   const more=done?`${p<0?'<p><b>Time is up.</b></p>':''}${y.w?`<p>${y.w}</p>`:''}${fig}${src}${q.u?'':rpB(q.id)}${q.u?`<p class="mut sm">Made from your card.</p><button class="soft" data-nq="${q.id}">Bad question? Remove it</button>`:''}`:'';
   const say=done?`<h3 class="vh">${p<0?'Time is up. ':''}${p===0?'Correct':'Answer: '+q.o[0]}</h3>`:'',row=(o,i)=>`<label class="opt ${!done?'':o===0?'ok':o===p?'no':'off'}"><input type="checkbox" switch data-o="${o}" ${done?'disabled':''}><i>${done&&o===0?TICK:p===o?'✕':LET[i]}</i><span>${q.o[o]}</span>${done&&p===o?`<small>${o?'Your answer':['Correct','Nailed it','Spot on'][G.i%3]}</small>`:''}</label>`;
-  return`<div class="arena qz ${done?'dn':''}"><div class="qi"><span>${q.s||''}</span>${lv===null?'':`<small class="lv l${lv}">${LV[lv]}</small>`}<span>${qNo(q.id)}</span></div><div class="qq">${y.q}</div>${st?`<p class="stN">Same picture: case ${st[0]} of ${st[1]}</p>`:''}${q.f?qPic(q.f,done&&!wait):''}${G.order.map((o,i)=>done&&o===0?`<section class="rt ${more?'glass':'bare'}">${row(o,i)}<div class="why" role="status">${say}${more}</div></section>`:row(o,i)).join('')}${done&&p!==0&&!isH(q.id)&&!q.sp?'<p class="qb">This one comes back in your next rounds.</p>':''}</div>${done?'<div class="ft"><button class="go" data-a="next">Continue</button></div>':''}`;
+  return`<div class="arena qz ${done?'dn':''}"><div class="qS"><div class="qi"><span>${q.s||''}</span>${lv===null?'':`<small class="lv l${lv}">${LV[lv]}</small>`}<span>${qNo(q.id)}</span></div><div class="qq">${y.q}</div></div>${st?`<p class="stN">Same picture: case ${st[0]} of ${st[1]}</p>`:''}${q.f?qPic(q.f,done&&!wait):''}${G.order.map((o,i)=>done&&o===0?`<section class="rt ${more?'glass':'bare'}">${row(o,i)}<div class="why" role="status">${say}${more}</div></section>`:row(o,i)).join('')}${done&&p!==0&&!isH(q.id)&&!q.sp?'<p class="qb">This one comes back in your next rounds.</p>':''}</div>${done?'<div class="ft"><button class="go" data-a="next">Continue</button></div>':''}`;
 }
 /* ---- Study planner ----
    Three questions, then a plan up to the exam. S.pl keeps only the answers, the weak and strong marks, changes to single days, own tasks and which subjects were really
@@ -6315,6 +6373,8 @@ gdWait();
    Newest first. The build stops if the first entry is not the version in update.js, so every update needs its own lines here. Settings shows it again */
 /* a third value: 1 needs the server, 2 also needs notifications */
 const WN=[
+ ['0.9.3',[['A 1v1 face-off with depth','Your side now stands in front and throws its shadow on your rival.'],['Easier to read questions','Each question has its own solid panel, and the option under your finger comes forward. Calm look stays flat.'],['Fixed','Matches against the computer no longer ask about a picture that is not shown.']]],
+ ['0.9.2',[['Happy New Year','2,027 XP, three New Year capsules and a Stat Dose for every player, until 10 January.'],['Liquid navigation','The glass drop in the bar now stretches and snaps like water, and flows across to Settings. Hold it and slide to any tab.'],['Fixed','The icon of a tab no longer blinks when the drop arrives.']]],
  ['0.9.1',[['A shorter start','New players begin with 3 quick questions, and their first capsule opens right after.'],['Warm-up match','Your first 1v1 against the computer is 5 questions with 25 seconds each, and it goes easy on you.'],['Less in the way','Guides, the look chooser and Code Red wait until a new player has finished a round or two.']]],
  ['0.9.0',[['A thank you, and a gift','For everyone who plays while the app is still being tested: 5,000 XP and five Loading Doses, with arenas and titles to show in 1v1.'],['128 new picture questions','Mostly in the subjects that had the fewest: Psychiatry, Biochemistry, Dermatology, Forensic Medicine, Anaesthesia, Radiology, Ophthalmology and PSM.'],['Updates by itself','When a new version is out, the app fetches it while you are on Play and not doing anything. Your progress is saved first.',0],['Daily spin','One free spin a day for XP or a capsule. Come back each day and the odds of a better prize go up.'],['Practise what you missed','After a round, tap a question to read why, or practise exactly those again.'],['Weak subjects, sooner','Stats shows an early look after 3 answers in a subject.'],['Week review','Stats sets your last 7 days beside the 7 before.'],['Easier Store','Capsules left over from an event are back in view, and you can buy one more while you still have some to open.']]],
  ['0.8.0',[['How it works, on every tab','A short guide opens the first time you visit a tab. The ? beside the title shows it again.'],['XP and the Store, explained','How you earn XP, what it does, and every way to win a capsule. Tap your XP in the Store to see it at any time.'],['Study plan','Easier to find on Play, with a guide of its own. Once you have a plan, today\'s part stands under Up next.'],['Discover, one feature a day','After your first round, the app shows you one thing you have not tried yet. Each new one gives 30 XP, and all 20 a Booster Dose.'],['Ways to an item','A locked skin now tells you how to win it and takes you there. If a capsule costs too much, you see how many rounds are missing.'],['Fixed: rounds that stuck on a flash card','Some mixed rounds stopped at a card and only the X helped. That is gone.'],['Where your XP came from','The end of a round shows how much came from answers, cards and bonuses.']]],
@@ -6374,7 +6434,7 @@ Object.assign(act,{daOpen:()=>daShow(),gfcap(){lootK().length?act.capL():$('shee
 /* never on top of the look, the guide, the login page, the news or a round. The update gift comes first and is enough for one opening; the row on Play stays */
 let daNo=0;const daAsk=v=>{try{if(v)localStorage.setItem('wr-da',v);return+localStorage.getItem('wr-da')||0}catch(e){return daNo?today():0}};
 setInterval(()=>{if(!gdFree()||won.length||busyId||gtOn()||API&&!A?.t||A?.pend||$('play').hidden||$('gd')||gdKey()!=='x'||wnKey()!==VER||API&&performance.now()<6e3&&!(A.at>performance.timeOrigin))return;
-  if(upDue()){daNo=1;upGive()}else if(!daNo&&hiDue()){daNo=1;hiGive()}else if(!daNo&&!(S.nv===1&&S.tot.rounds<2)&&daDue()&&daAsk()!==today()){daAsk(today());daShow()}},700);
+  if(upDue()){daNo=1;upGive()}else if(!daNo&&nyDue()){daNo=1;nyGive()}else if(!daNo&&hiDue()){daNo=1;hiGive()}else if(!daNo&&!(S.nv===1&&S.tot.rounds<2)&&daDue()&&daAsk()!==today()){daAsk(today());daShow()}},700);
 document.head.append(Object.assign(document.createElement('style'),{textContent:`.gfC{display:flex;flex-wrap:wrap;align-items:start;justify-content:center;gap:10px 14px}.gfC span{display:grid;align-content:start;justify-items:center;gap:2px;width:84px;text-align:center}.gfC img{width:64px;height:64px}.gfC small{color:var(--mut);line-height:1.2}
 .rw>.daI{width:44px;height:44px;flex:none!important;display:grid!important;place-items:center;border-radius:14px;background:linear-gradient(145deg,#ff5c8a,#a3164f);color:#fff}.daI .i{width:24px;height:24px;margin:0}
 .daG{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.daG li{min-width:0;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:4px;padding:8px 4px;min-height:112px;border-radius:18px;background:var(--well);box-shadow:var(--wellr);text-align:center}.daG li:last-child{grid-column:span 2}.daG small{color:var(--mut);font-weight:650;line-height:1.15;min-height:1.15em}
@@ -7573,6 +7633,37 @@ const fill9=fill;let on=0,at=0,sv=0;fill=function(){if(on)return;on=1;const wait
     if(!/^bx|^box/.test(k)){const m=medal(k);if(!EMB3.has(m.k)){await prep(m);if(performance.now()-busyT<340){wait();return}}}
     on=0;at=performance.now()+20;fill9();clearTimeout(sv);sv=setTimeout(keep,1500)};wait()};
 keepAll();setTimeout(()=>{ready=1},1500)}
+/* Depth, by Drawing Bro: one light from the upper left, near things are lighter, lie over far things and throw a longer shadow.
+   Only styles: nothing here runs during a match, and there is no live blur. Text keeps its size and never tilts.
+   Calm look and Reduce Motion keep the flat screens of 0.9.2 */
+document.addEventListener('touchstart',()=>{},{passive:true}); // Safari shows a pressed option only when the page listens for touches
+document.head.append(Object.assign(document.createElement('style'),{textContent:`.qS{display:flex;flex-direction:column;gap:10px}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm){--spP:linear-gradient(155deg,#ffffff33,#ffffff0d 46%,#ffffff17),rgb(var(--c3a2759));--spR:inset 1.3px 1.7px 1px -.6px #ffffffb8,inset 0 0 0 .8px #ffffff2e,inset -1.5px -3px 2px -1px rgb(var(--shd)/.6);--spN:5px 14px 26px -10px rgb(var(--shd)/.8);--spF:8px 18px 24px -8px rgb(var(--shd)/.85);--spO:#ffffff24}
+html[data-look=light]:not(.calm) #ses:not(.dark):not(.boss){--spP:linear-gradient(155deg,#fff,#fffc 60%,#fff9),rgb(var(--cfbe0ec));--spR:inset 1.3px 1.7px 1px -.6px #fff,0 0 0 .6px rgb(var(--c4b1a50)/.16);--spN:4px 12px 24px -12px rgb(var(--c5a1a4a)/.42);--spF:6px 14px 22px -9px rgb(var(--c5a1a4a)/.5);--spO:#fff0}
+html:not(.calm) #ses.boss{--spP:linear-gradient(155deg,#ffcdd24d,#ffcdd214 46%,#ffcdd224),#4a0c18;--spR:inset 1.3px 1.7px 1px -.6px #ffd9dcc0,inset 0 0 0 .8px #ffb4bc38}
+/* the question stands on its own solid panel, the options a step behind it */
+html:not(.calm) #ses>.qz>.qS{position:relative;z-index:1;padding:14px 14px 15px;border-radius:26px;background:var(--spP);box-shadow:var(--spR),var(--spN)}
+html:not(.calm) #ses>.qz>.qS .qq{padding-bottom:0}
+html:not(.calm) #ses>.qz>.opt{margin-inline:7px}
+html:not(.calm) #ses>.qz.dn>.qS{box-shadow:var(--spR)}
+html:not(.calm) #ses>.qz.dn>.rt{position:relative;z-index:2;box-shadow:0 0 0 2px #1f9d63,var(--spF)!important}
+/* 1v1: the same panel */
+html:not(.calm) #ses>.arena:not(.qz)>.qq.glass{position:relative;z-index:1;background:var(--spP)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--spR),var(--spN)}
+html:not(.calm) #ses>.arena:not(.qz)>.opt{margin-inline:7px}html:not(.calm) #ses>.arena:not(.qz){--spN:0 14px 22px -14px rgb(var(--shd)/.9);--spF:0 16px 20px -12px rgb(var(--shd)/.9)}
+/* the option under the finger comes forward */
+html:not(.calm) #ses>.arena>.opt:not(.ok,.no,.off,.mine,.stk_):active{transform:translate(-1px,-3px) scale(1.025);z-index:3;background:var(--obg,var(--spP));filter:brightness(1.18);box-shadow:var(--osh,var(--spR)),var(--spF)}
+html[data-look=light]:not(.calm) #ses:not(.dark):not(.boss)>.arena>.opt:active{filter:none}
+/* 1v1 face-off: your side is nearer, lit, and throws its shadow on the rival's side. Works over every arena */
+html:not(.calm) .face0{--spA:#ffffff3d;--spB:#ffffff1a}
+html:not(.calm) body[data-arena=std] .face0{--spA:#3f74ffd9;--spB:#e0323fa6}
+html:not(.calm) .face0::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 50.2%,#0009 50.3%,#0000 66%),radial-gradient(72% 40% at 22% 25%,var(--spA),transparent 76%),radial-gradient(62% 34% at 80% 64%,var(--spB),transparent 76%),linear-gradient(115deg,#0000 50.1%,#00000047 50.2%)}
+html:not(.calm) .face0 .pf.vsp{filter:none;width:min(150px,38vw,19svh);margin-bottom:10px;box-shadow:16px 24px 30px -2px #000000b3,4px 7px 10px #0006}
+html:not(.calm) .face0 .r .pf.vsp{width:min(108px,28vw,14svh);margin-bottom:8px;box-shadow:6px 9px 12px -1px #0009}
+html:not(.calm) .face0 .big:has(.mdl,.rkB) .pf.vsp{width:min(112px,30vw,12.5svh)}html:not(.calm) .face0 .r.big:has(.mdl,.rkB) .pf.vsp{width:min(84px,23vw,9.5svh)}
+@media(max-height:640px){html:not(.calm) .face0 .pf.vsp.vsp{width:84px;margin-bottom:5px}html:not(.calm) .face0 .r .pf.vsp.vsp{width:64px;margin-bottom:5px}html:not(.calm) .face0 .l.big:has(.mdl,.rkB) .pf.vsp.vsp{width:58px;margin-bottom:5px}html:not(.calm) .face0 .r.big:has(.mdl,.rkB) .pf.vsp.vsp{width:50px;margin-bottom:4px}}
+html:not(.calm) .face0 .vs{text-shadow:0 1px 0 color-mix(in srgb,var(--vsc) 84%,#000),1px 2px 0 color-mix(in srgb,var(--vsc) 74%,#000),1px 3px 0 color-mix(in srgb,var(--vsc) 64%,#000),2px 4px 0 color-mix(in srgb,var(--vsc) 55%,#000),2px 5px 0 color-mix(in srgb,var(--vsc) 47%,#000),3px 6px 0 color-mix(in srgb,var(--vsc) 40%,#000),16px 26px 20px #000000a6}
+}`}));
 /* ---- Move with my phone ----
    On from the start. An iPhone wants a yes first, and only after a tap: one short sheet asks for it after the first round (tltHi). After a restart the iPhone may ask again, so that is done once a day at most. One value for each direction, -1 to 1, measured from how the phone is held; that resting position drifts along within about 3 seconds.
    Full at 20 degrees, nothing under 1.5, eased over 150 ms. It moves ready-made layers only, on Play, at the end of a round, on the medal page and at the capsule. Never during a question, in calm look, or with Reduce Motion */
@@ -7898,8 +7989,13 @@ const HIG='hi-090',hiX=5e3,hiC={a:5};
 function hiDue(){return !upHas(HIG)&&!(S.nv===1&&S.tot.rounds<2)}
 function hiGive(){take(HIG,hiX,hiC);(S.gf||=[]).push(HIG);save();show();
   ugShow(hiX,{...hiC},'This is yours to keep. Loading Doses hold arenas and titles for 1v1, where two players get the same questions.',{h:'Thank you for testing Ward Rush',top:'<p class="hiT">Ward Rush is made by one person: me. On 30 December, more than 80 new players joined in a single day, and seeing that felt so good. This is a test version, and every fault you report helps me improve it. Thank you for being here.<b>Dat_damn_guy</b></p>',b:'<button class="go" data-a="hiGo">Try a 1v1</button><button class="soft" data-a="ugCap">Open your capsules</button>'})}
+/* ---- New Year 2027: once for each player, until 10 January. It comes before the thank you, which can wait for the next opening ---- */
+const NYG='ny-27',nyOn=()=>{const d=new Date();return d.getFullYear()===2027&&!d.getMonth()&&d.getDate()<11};
+function nyDue(){return nyOn()&&!upHas(NYG)&&!(S.nv===1&&S.tot.rounds<2)}
+function nyGive(){const c={'ev:newyear-2027':3,r:1};take(NYG,2027,c);(S.gf||=[]).push(NYG);save();show();
+  ugShow(2027,{...c},'Yours to keep. The New Year capsules hold the skins of this event.',{h:'Happy New Year 2027',top:'<p class="hiT">Studying for this exam takes a lot out of anyone. I hope 2027 brings you closer to the seat you want, with time for sleep, good food and the people you love. Thank you for being here.<b>Dat_damn_guy</b></p>',b:'<button class="go" data-a="ugCap">Open your capsules</button>'});$('ug')?.classList.add('ny')}
 Object.assign(act,{hiGo(){ugOff();lobby()}});
-document.head.append(Object.assign(document.createElement('style'),{textContent:`.fgN{display:block;padding:18px 16px;font-style:normal;text-align:center}.eWy .fig{margin:0 0 10px}.hiT{line-height:1.5;padding:16px 18px;border-radius:22px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2b;text-align:left}.hiT b{display:block;margin-top:8px;color:#ffd35e}.hi .ugB{grid-template-columns:1.15fr 1fr}.hi .ugB>*{grid-column:1/3}.hi .ugX{grid-column:1!important;align-self:center;font-size:clamp(27px,8.4vw,36px);white-space:nowrap}.hi .ugC{grid-column:2!important}.hi .mut{display:none}@media(max-height:620px){.hiT{padding:10px 14px;font-size:15px;line-height:1.35}.hiT b{margin-top:4px}.hi .ugB>p:not(.ugX,.hiT){font-size:15px;line-height:1.35}#ug.hi .go,#ug.hi .soft{min-height:46px;padding-block:8px}#ug.hi h2{font-size:21px}}@media(max-height:480px){.hi .ugB{width:min(440px,100%)!important}.hi .ugB>p:not(.mut){display:block}.hi .ugB>.go,.hi .ugB>.soft{grid-column:1/3}}`}));
+document.head.append(Object.assign(document.createElement('style'),{textContent:`.fgN{display:block;padding:18px 16px;font-style:normal;text-align:center}.eWy .fig{margin:0 0 10px}.hiT{line-height:1.5;padding:16px 18px;border-radius:22px;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff2b;text-align:left}.hiT b{display:block;margin-top:8px;color:#ffd35e}.hi .ugB{grid-template-columns:1.15fr 1fr}.hi .ugB>*{grid-column:1/3}.hi .ugX{grid-column:1!important;align-self:center;font-size:clamp(27px,8.4vw,36px);white-space:nowrap}.hi .ugC{grid-column:2!important}.hi .mut{display:none}#ug.ny :is(.ugX,.ugC){grid-column:1/3!important;justify-self:center}#ug.ny .ugC{flex-wrap:nowrap;align-items:start}#ug.ny .ugC>span{align-content:start}@media(max-height:620px){#ug.ny .ugC{zoom:.72}}@media(max-height:620px){.hiT{padding:10px 14px;font-size:15px;line-height:1.35}.hiT b{margin-top:4px}.hi .ugB>p:not(.ugX,.hiT){font-size:15px;line-height:1.35}#ug.hi .go,#ug.hi .soft{min-height:46px;padding-block:8px}#ug.hi h2{font-size:21px}}@media(max-height:480px){.hi .ugB{width:min(440px,100%)!important}.hi .ugB>p:not(.mut){display:block}.hi .ugB>.go,.hi .ugB>.soft{grid-column:1/3}}`}));
 /* ---- The first minutes of a new player ----
    Three easy questions without cards, one big button on Play until a round is finished, the starting capsule and the recovery code right after it, and a gentle first match against the computer.
    fr0 is true until the first round or match is over. Someone who studies cards without a round has found their own way and gets the usual Play */
