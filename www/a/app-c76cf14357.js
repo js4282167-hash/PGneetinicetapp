@@ -1432,7 +1432,7 @@ function pair(){
   else if(k!=='c'&&now-D.since>7e3){D.ban[L[0]]=now+15e3;D.since=now}
 }
 function fight(peer,q){
-  const live=!!peer;const K=live?D.k:'',PD=D||{};q=q||boostIn(shuf(choose(999).filter(i=>QM.get(i).o.length===4)).slice(0,S.dr.n));if(!q.length){noQ();return}const R=K==='r'?duelR(q.length):PD.r&&live?PD.r:{...rules(q.length),e:''};if(!live){nick();pub({st:null})}
+  const live=!!peer;const K=live?D.k:'',PD=D||{};q=q||boostIn(shuf(choose(999).filter(i=>{const x=QM.get(i);return x.o.length===4&&!x.f})).slice(0,S.dr.n));if(!q.length){noQ();return}const R=K==='r'?duelR(q.length):PD.r&&live?PD.r:{...rules(q.length),e:''};if(!live){nick();pub({st:null})}
   played('duel');const rk=live?peer.presence.hk:pick1(['',...ITEMS.filter(i=>i.cat==='hit'&&vis(i)).map(i=>i.id)]);
   D={phase:'vs',live,k:K,e:R.e,hz:HURTS[R.e]||8,code:PD.code,own:PD.own,ro:K==='r'?{r:Math.max(100,Math.min(4e3,Math.round(+peer.presence.rr)||800))}:null,rk:typeof rk==='string'&&IT.get(rk)?.cat==='hit'?rk:'',id:PD.id,peer:peer?.peer,rn:live?esc(peer.presence.n)||'Rival':'Computer',rl:live?Math.max(1,Math.floor(+peer.presence.l)||1):level().l,pay:0,rt:live&&IT.get(peer.presence.tt)?.cat==='title'?peer.presence.tt:'',rp:live?pfSpec(peer.presence.pf)?.id||'':pick1(Object.keys(PFB)),rm:live&&typeof peer.presence.wm==='string'&&medal(peer.presence.wm)?peer.presence.wm:'',q,qt:R.s*1e3,hp:R.h,i:0,me:[],op:[],hm:R.h,ho:R.h,t0:Date.now(),n:4,gone:0,miss:0};
   if(D.rk&&IT.get(D.rk).ev){peek.add(IT.get(D.rk).ev);evCss()}
@@ -4049,7 +4049,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.9.2',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.9.4',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -4369,7 +4369,7 @@ function quizView(q){
   const p=G.pick,done=p!==null,st=setAt(),wait=st&&st[0]<st[1],y=done?whyOf(q):{q:q.q},lv=done&&G.lv0?.[0]===q.id?G.lv0[1]:(G.lv0=[q.id,lvOf(q)])[1],fig=!done?'':FIG[q.id]?figure(q.id):wait?`<p class="mut sm">The names of all parts come after the last case on this picture.</p>`:FIG[q.f]?.[8]?figure(q.f+'L'):'',src=done?source(q.id):'';
   const more=done?`${p<0?'<p><b>Time is up.</b></p>':''}${y.w?`<p>${y.w}</p>`:''}${fig}${src}${q.u?'':rpB(q.id)}${q.u?`<p class="mut sm">Made from your card.</p><button class="soft" data-nq="${q.id}">Bad question? Remove it</button>`:''}`:'';
   const say=done?`<h3 class="vh">${p<0?'Time is up. ':''}${p===0?'Correct':'Answer: '+q.o[0]}</h3>`:'',row=(o,i)=>`<label class="opt ${!done?'':o===0?'ok':o===p?'no':'off'}"><input type="checkbox" switch data-o="${o}" ${done?'disabled':''}><i>${done&&o===0?TICK:p===o?'✕':LET[i]}</i><span>${q.o[o]}</span>${done&&p===o?`<small>${o?'Your answer':['Correct','Nailed it','Spot on'][G.i%3]}</small>`:''}</label>`;
-  return`<div class="arena qz ${done?'dn':''}"><div class="qi"><span>${q.s||''}</span>${lv===null?'':`<small class="lv l${lv}">${LV[lv]}</small>`}<span>${qNo(q.id)}</span></div><div class="qq">${y.q}</div>${st?`<p class="stN">Same picture: case ${st[0]} of ${st[1]}</p>`:''}${q.f?qPic(q.f,done&&!wait):''}${G.order.map((o,i)=>done&&o===0?`<section class="rt ${more?'glass':'bare'}">${row(o,i)}<div class="why" role="status">${say}${more}</div></section>`:row(o,i)).join('')}${done&&p!==0&&!isH(q.id)&&!q.sp?'<p class="qb">This one comes back in your next rounds.</p>':''}</div>${done?'<div class="ft"><button class="go" data-a="next">Continue</button></div>':''}`;
+  return`<div class="arena qz ${done?'dn':''}"><div class="qS"><div class="qi"><span>${q.s||''}</span>${lv===null?'':`<small class="lv l${lv}">${LV[lv]}</small>`}<span>${qNo(q.id)}</span></div><div class="qq">${y.q}</div></div>${st?`<p class="stN">Same picture: case ${st[0]} of ${st[1]}</p>`:''}${q.f?qPic(q.f,done&&!wait):''}${G.order.map((o,i)=>done&&o===0?`<section class="rt ${more?'glass':'bare'}">${row(o,i)}<div class="why" role="status">${say}${more}</div></section>`:row(o,i)).join('')}${done&&p!==0&&!isH(q.id)&&!q.sp?'<p class="qb">This one comes back in your next rounds.</p>':''}</div>${done?'<div class="ft"><button class="go" data-a="next">Continue</button></div>':''}`;
 }
 /* ---- Study planner ----
    Three questions, then a plan up to the exam. S.pl keeps only the answers, the weak and strong marks, changes to single days, own tasks and which subjects were really
@@ -6373,6 +6373,8 @@ gdWait();
    Newest first. The build stops if the first entry is not the version in update.js, so every update needs its own lines here. Settings shows it again */
 /* a third value: 1 needs the server, 2 also needs notifications */
 const WN=[
+ ['0.9.4',[['Play has depth too','The card with Start round and 1v1 now lies in front of the page, and 1v1 is the nearest button.'],['The face-off always fits','Long names, medals and ranks no longer push the countdown off short screens.'],['Easier to read','Bubbles and Frostbite options have a darker ground in the light look.']]],
+ ['0.9.3',[['A 1v1 face-off with depth','Your side now stands in front and throws its shadow on your rival.'],['Easier to read questions','Each question has its own solid panel, and the option under your finger comes forward. Calm look stays flat.'],['Fixed','Matches against the computer no longer ask about a picture that is not shown.']]],
  ['0.9.2',[['Happy New Year','2,027 XP, three New Year capsules and a Stat Dose for every player, until 10 January.'],['Liquid navigation','The glass drop in the bar now stretches and snaps like water, and flows across to Settings. Hold it and slide to any tab.'],['Fixed','The icon of a tab no longer blinks when the drop arrives.']]],
  ['0.9.1',[['A shorter start','New players begin with 3 quick questions, and their first capsule opens right after.'],['Warm-up match','Your first 1v1 against the computer is 5 questions with 25 seconds each, and it goes easy on you.'],['Less in the way','Guides, the look chooser and Code Red wait until a new player has finished a round or two.']]],
  ['0.9.0',[['A thank you, and a gift','For everyone who plays while the app is still being tested: 5,000 XP and five Loading Doses, with arenas and titles to show in 1v1.'],['128 new picture questions','Mostly in the subjects that had the fewest: Psychiatry, Biochemistry, Dermatology, Forensic Medicine, Anaesthesia, Radiology, Ophthalmology and PSM.'],['Updates by itself','When a new version is out, the app fetches it while you are on Play and not doing anything. Your progress is saved first.',0],['Daily spin','One free spin a day for XP or a capsule. Come back each day and the odds of a better prize go up.'],['Practise what you missed','After a round, tap a question to read why, or practise exactly those again.'],['Weak subjects, sooner','Stats shows an early look after 3 answers in a subject.'],['Week review','Stats sets your last 7 days beside the 7 before.'],['Easier Store','Capsules left over from an event are back in view, and you can buy one more while you still have some to open.']]],
@@ -7632,6 +7634,58 @@ const fill9=fill;let on=0,at=0,sv=0;fill=function(){if(on)return;on=1;const wait
     if(!/^bx|^box/.test(k)){const m=medal(k);if(!EMB3.has(m.k)){await prep(m);if(performance.now()-busyT<340){wait();return}}}
     on=0;at=performance.now()+20;fill9();clearTimeout(sv);sv=setTimeout(keep,1500)};wait()};
 keepAll();setTimeout(()=>{ready=1},1500)}
+/* Depth, by Drawing Bro: one light from the upper left, near things are lighter, lie over far things and throw a longer shadow.
+   Only styles: nothing here runs during a match, and there is no live blur. Text keeps its size and never tilts.
+   Calm look and Reduce Motion keep the flat screens of 0.9.2 */
+document.addEventListener('touchstart',()=>{},{passive:true}); // Safari shows a pressed option only when the page listens for touches
+document.head.append(Object.assign(document.createElement('style'),{textContent:`.qS{display:flex;flex-direction:column;gap:10px}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm){--spP:linear-gradient(155deg,#ffffff33,#ffffff0d 46%,#ffffff17),rgb(var(--c3a2759));--spR:inset 1.3px 1.7px 1px -.6px #ffffffb8,inset 0 0 0 .8px #ffffff2e,inset -1.5px -3px 2px -1px rgb(var(--shd)/.6);--spN:5px 14px 26px -10px rgb(var(--shd)/.8);--spF:8px 18px 24px -8px rgb(var(--shd)/.85);--spO:#ffffff24}
+html[data-look=light]:not(.calm) #ses:not(.dark):not(.boss){--spP:linear-gradient(155deg,#fff,#fffc 60%,#fff9),rgb(var(--cfbe0ec));--spR:inset 1.3px 1.7px 1px -.6px #fff,0 0 0 .6px rgb(var(--c4b1a50)/.16);--spN:4px 12px 24px -12px rgb(var(--c5a1a4a)/.42);--spF:6px 14px 22px -9px rgb(var(--c5a1a4a)/.5);--spO:#fff0}
+html:not(.calm) #ses.boss{--spP:linear-gradient(155deg,#ffcdd24d,#ffcdd214 46%,#ffcdd224),#4a0c18;--spR:inset 1.3px 1.7px 1px -.6px #ffd9dcc0,inset 0 0 0 .8px #ffb4bc38}
+/* the question stands on its own solid panel, the options a step behind it */
+html:not(.calm) #ses>.qz>.qS{position:relative;z-index:1;padding:14px 14px 15px;border-radius:26px;background:var(--spP);box-shadow:var(--spR),var(--spN)}
+html:not(.calm) #ses>.qz>.qS .qq{padding-bottom:0}
+html:not(.calm) #ses>.qz>.opt{margin-inline:7px}
+html:not(.calm) #ses>.qz.dn>.qS{box-shadow:var(--spR)}
+html:not(.calm) #ses>.qz.dn>.rt{position:relative;z-index:2;box-shadow:0 0 0 2px #1f9d63,var(--spF)!important}
+/* 1v1: the same panel */
+html:not(.calm) #ses>.arena:not(.qz)>.qq.glass{position:relative;z-index:1;background:var(--spP)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--spR),var(--spN)}
+html:not(.calm) #ses>.arena:not(.qz)>.opt{margin-inline:7px}html:not(.calm) #ses>.arena:not(.qz){--spN:0 14px 22px -14px rgb(var(--shd)/.9);--spF:0 16px 20px -12px rgb(var(--shd)/.9)}
+/* the option under the finger comes forward */
+html:not(.calm) #ses>.arena>.opt:not(.ok,.no,.off,.mine,.stk_):active{transform:translate(-1px,-3px) scale(1.025);z-index:3;background:var(--obg,var(--spP));filter:brightness(1.18);box-shadow:var(--osh,var(--spR)),var(--spF)}
+html[data-look=light]:not(.calm) #ses:not(.dark):not(.boss)>.arena>.opt:active{filter:none}
+/* 1v1 face-off: your side is nearer, lit, and throws its shadow on the rival's side. Works over every arena */
+html:not(.calm) .face0{--spA:#ffffff3d;--spB:#ffffff1a}
+html:not(.calm) body[data-arena=std] .face0{--spA:#3f74ffd9;--spB:#e0323fa6}
+html:not(.calm) .face0::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 50.2%,#0009 50.3%,#0000 66%),radial-gradient(72% 40% at 22% 25%,var(--spA),transparent 76%),radial-gradient(62% 34% at 80% 64%,var(--spB),transparent 76%),linear-gradient(115deg,#0000 50.1%,#00000047 50.2%)}
+html:not(.calm) .face0 .pf.vsp{filter:none;width:min(150px,38vw,19svh);margin-bottom:10px;box-shadow:16px 24px 30px -2px #000000b3,4px 7px 10px #0006}
+html:not(.calm) .face0 .r .pf.vsp{width:min(108px,28vw,14svh);margin-bottom:8px;box-shadow:6px 9px 12px -1px #0009}
+html:not(.calm) .face0 .big:has(.mdl,.rkB) .pf.vsp{width:min(112px,30vw,12.5svh)}html:not(.calm) .face0 .r.big:has(.mdl,.rkB) .pf.vsp{width:min(84px,23vw,9.5svh)}
+@media(max-height:640px){html:not(.calm) .face0 .pf.vsp.vsp{width:84px;margin-bottom:5px}html:not(.calm) .face0 .r .pf.vsp.vsp{width:64px;margin-bottom:5px}html:not(.calm) .face0 .l.big:has(.mdl,.rkB) .pf.vsp.vsp{width:58px;margin-bottom:5px}html:not(.calm) .face0 .r.big:has(.mdl,.rkB) .pf.vsp.vsp{width:50px;margin-bottom:4px}}
+html:not(.calm) .face0 .vs{text-shadow:0 1px 0 color-mix(in srgb,var(--vsc) 84%,#000),1px 2px 0 color-mix(in srgb,var(--vsc) 74%,#000),1px 3px 0 color-mix(in srgb,var(--vsc) 64%,#000),2px 4px 0 color-mix(in srgb,var(--vsc) 55%,#000),2px 5px 0 color-mix(in srgb,var(--vsc) 47%,#000),3px 6px 0 color-mix(in srgb,var(--vsc) 40%,#000),16px 26px 20px #000000a6}
+/* Play: the card with the two main buttons lies in front, 1v1 nearest of all. What comes next slides out from under it, the rest is further away */
+html:not(.calm) #play{--pN:linear-gradient(155deg,#ffffff38,#ffffff10 45%,#ffffff1a),rgb(var(--c3a2759)/.94);--pF:linear-gradient(165deg,#ffffff14,#ffffff06),rgb(var(--c1d0f37)/.82);--pS:0 0 0 rgb(0 0 0/0);--pR:inset 1.4px 1.8px 1px -.6px #ffffffc7,inset 0 0 0 .8px #ffffff33,inset -1.5px -3px 2px -1px rgb(var(--shd)/.6);--pD:7px 20px 30px -10px rgb(var(--shd)/.85);--pE:inset 0 0 0 .7px #ffffff24,3px 9px 16px -8px rgb(var(--shd)/.7);--pC:rgb(var(--shd)/.5)}
+html[data-look=light]:not(.calm) #play{--pN:linear-gradient(155deg,#fff,#fffc 60%,#fff9),rgb(var(--cfbe0ec));--pF:linear-gradient(165deg,#ffffffb3,#ffffff73 45%,#ffffff99);--pR:inset 1.4px 1.8px 1px -.6px #fff,0 0 0 .6px rgb(var(--c4b1a50)/.16);--pD:5px 16px 28px -12px rgb(var(--c5a1a4a)/.46);--pE:inset 0 0 0 .7px #ffffffd9,0 0 0 .6px rgb(var(--c4b1a50)/.1),3px 8px 16px -10px rgb(var(--c5a1a4a)/.36);--pC:rgb(var(--c5a1a4a)/.2)}
+html:not(.calm) #play #hero{position:relative;z-index:2}
+html:not(.calm) #play #hero>.stC{background:var(--pN)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--pR),var(--pD)!important}
+html:not(.calm) #play .go2{gap:14px}html:not(.calm) #play .go2>.go{scale:.98}html:not(.calm) #play .go2>.go.v1{scale:1.05;translate:-1px -2px;z-index:1;filter:drop-shadow(4px 9px 8px rgb(var(--shd)/.55))}
+html[data-look=light]:not(.calm) #play .go2>.go.v1{filter:drop-shadow(3px 7px 7px rgb(var(--c5a1a4a)/.4))}
+html:not(.calm) #play .upN{position:relative;z-index:1;background:var(--pF)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--pE)!important}
+html:not(.calm) #play #ptC{background:var(--pF)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--pE)!important}
+html:not(.calm) #play #dayW::before{content:"";position:absolute;z-index:1;top:6px;left:50%;height:min(31svh,250px);aspect-ratio:1;translate:calc(-50% + 9px) 15px;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--shd)/.38) 45%,transparent)}
+html[data-look=light]:not(.calm) #play #dayW::before{background:radial-gradient(closest-side,rgb(var(--c5a1a4a)/.2) 45%,transparent)}
+@media(max-width:759px){html:not(.calm) #play #hero>.stC{margin-inline:-4px}html:not(.calm) #play #hero+.upN{margin:-38px 8px 0;padding-top:38px;border-radius:0 0 26px 26px;background:linear-gradient(180deg,var(--pC) 18px,transparent 52px),var(--pF)!important}html:not(.calm) #play #hero+#cmBn{margin-inline:5px;width:auto}}
+@media(min-width:760px){html:not(.calm) #play #dayW::before{height:min(38svh,320px)}}@media(max-height:620px){html:not(.calm) #play #dayW::before{height:26svh}}
+}`}));
+/* The face-off always fits. Long names get smaller until they fit their side. If it is still too tall for the screen, both sides take only the height
+   they need, then everything shrinks a little, then the medals go, then titles and the answer effect. Measured once when the screen opens and when the phone turns */
+document.head.append(Object.assign(document.createElement('style'),{textContent:`.face0 .big{min-width:0;overflow-wrap:anywhere}@media(orientation:portrait){.face0.fit{--k:1;grid-template-rows:repeat(5,auto);align-content:space-between}}@supports(zoom:1){.face0.fit>:is(.big,.vs,.cnt){zoom:var(--k)}.face0.fit small{font-size:max(16px,calc(14px/var(--k)))}}.face0.f1 .mdl{display:none}.face0.f2 :is(.ttl,.rsk){display:none}`}));
+function vsFit(){const f=document.querySelector('#ses>.face0'),s=$('ses');if(!f)return;f.className='face0';f.style.removeProperty('--k');
+  for(const b of f.querySelectorAll('.big')){b.style.fontSize='';b.style.overflowWrap='normal';const c=b.clientWidth,w=b.scrollWidth;if(w>c+1)b.style.fontSize=Math.max(20,Math.floor(parseFloat(getComputedStyle(b).fontSize)*c/w*.98))+'px';b.style.overflowWrap=''}
+  const pad=parseFloat(getComputedStyle(s).paddingBottom),over=()=>f.offsetTop+f.offsetHeight>s.clientHeight-pad+1;
+  for(const[c,k]of[['',1],['',.92],['',.84],['',.76],['f1',.84],['f1',.76],['f1 f2',.84],['f1 f2',.72],['f1 f2',.6]]){if(!over())return;f.className='face0 fit '+c;f.style.setProperty('--k',k)}}
+{const v0=dview;dview=function(){v0();if(D?.phase==='vs')vsFit()}}addEventListener('resize',()=>{if(D?.phase==='vs')vsFit()});
 /* ---- Move with my phone ----
    On from the start. An iPhone wants a yes first, and only after a tap: one short sheet asks for it after the first round (tltHi). After a restart the iPhone may ask again, so that is done once a day at most. One value for each direction, -1 to 1, measured from how the phone is held; that resting position drifts along within about 3 seconds.
    Full at 20 degrees, nothing under 1.5, eased over 150 ms. It moves ready-made layers only, on Play, at the end of a round, on the medal page and at the capsule. Never during a question, in calm look, or with Reduce Motion */
