@@ -362,7 +362,9 @@ const RANK=['Intern','Junior resident','Senior resident','Assistant professor','
 const rank=l=>RANK[Math.min(RANK.length-1,Math.floor((l-1)/3))];
 const GOAL=20,did=d=>(S.log[d]||0)+(S.qlog[d]||0);
 function streak(){let k=did(today())?today():today()-1,n=0;while(did(k)>0){n++;k--}return n}
-const BADGE=[['1','First round','Finish a round',()=>S.tot.rounds>=1],['5x','On a roll','5 right in a row',()=>S.best.combo>=5],['10x','Unstoppable','10 right in a row',()=>S.best.combo>=10],['5/5','Clean sweep','Every answer right in a round',()=>S.tot.sweep>=1],['3d','Warmed up','3-day streak',()=>streak()>=3],['7d','Full week','7-day streak',()=>streak()>=7],['50','Half century','Answer 50 questions',()=>S.tot.ans>=50],['90s','Fast hands','10 right in a sprint',()=>S.best.sprint>=10],['107','Bookmarked','Try all 107 bookmark questions',()=>QS.every(q=>!q.bm||S.q[q.id])],['19','All-rounder','Answer in all 19 subjects',()=>new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size===names.length],['200','Double ton','200 right answers',()=>S.tot.ok>=200],['All','Whole bank','Try every question',()=>!sbN&&QS.every(q=>S.q[q.id])],['W1','First win','Win a 1v1 duel',()=>S.duel.w>=1],['W10','Champion','Win 10 duels',()=>S.duel.w>=10],['2x','Code Red','Get 4 of 5 in a Code Red round',()=>S.tot.red>=1],['Live','Giant slayer','Beat a real person live',()=>S.duel.live>=1],['red5','Flatline','Get 5 of 5 in a Code Red',()=>S.tot.red5>=1],['red10','Code breaker','Clear 10 Code Reds',()=>S.tot.red>=10],['30d','Thirty nights','Keep a 30-day streak',()=>streak()>=30],['W25','Warlord','Win 25 duels',()=>S.duel.w>=25]];
+const BADGE=[['1','First round','Finish a round',()=>S.tot.rounds>=1],['5x','On a roll','5 right in a row',()=>S.best.combo>=5],['10x','Unstoppable','10 right in a row',()=>S.best.combo>=10],['5/5','Clean sweep','Every answer right in a round',()=>S.tot.sweep>=1],['3d','Warmed up','3-day streak',()=>streak()>=3],['7d','Full week','7-day streak',()=>streak()>=7],['50','Half century','Answer 50 questions',()=>S.tot.ans>=50],['90s','Fast hands','10 right in a sprint',()=>S.best.sprint>=10],['107','Bookmarked','Try all 107 bookmark questions',()=>QS.every(q=>!q.bm||S.q[q.id])],['19','All-rounder','Answer in all 19 subjects',()=>new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size===names.length],['200','Double ton','200 right answers',()=>S.tot.ok>=200],['All','Whole bank','Try every question',()=>!sbN&&QS.every(q=>S.q[q.id])],['W1','First win','Win a 1v1 duel',()=>S.duel.w>=1],['W10','Champion','Win 10 duels',()=>S.duel.w>=10],['2x','Code Red','Get 4 of 5 in a Code Red round',()=>S.tot.red>=1],['Live','Giant slayer','Beat a real person live',()=>S.duel.live>=1],['red5','Flatline','Get 5 of 5 in a Code Red',()=>S.tot.red5>=1],['red10','Code breaker','Clear 10 Code Reds',()=>S.tot.red>=10],['30d','Thirty nights','Keep a 30-day streak',()=>streak()>=30],['W25','Warlord','Win 25 duels',()=>S.duel.w>=25],['LH','Liquid Heart','Finish 10 1v1s, win or lose',()=>duels()>=10]];
+/* every 1v1 that was finished: won, lost or drawn, against a person or the computer */
+const duels=()=>['w','l','d'].reduce((a,k)=>a+(+S.duel?.[k]||0),0);
 let toasts=[],tt=0;
 const TICK='<svg class="tkD" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5.500 12.500l4.300 4.300L18.500 7.500"/></svg>';
 /* messages: the newest lies in front, up to two older ones wait behind it, and all leave together. Each stays in front for at least 1.5 seconds */
@@ -821,8 +823,12 @@ float fil=bw(a,.5,.28,.09+.5*k)*bw(y,.02,.6,.2+.3*k)*(.42+.3*y);
 float sd=bw(abs(a),1.66,.2,.05+.3*k)*bw(y,.0,.8,.1+.2*k)*(2.5-1.2*k);
 float top=smoothstep(.5-.2*k,.68,y)*smoothstep(1.02,.86-.2*k,y)*(1.9-.8*k);float low=smoothstep(-.6,-.86,y)*.35;
 return vec3(.012,.011,.017)+k*vec3(.10)+vec3(1.,.985,.955)*(key+top+thin)+vec3(.93,.965,1.03)*(fil+sd)+vec3(.8,.85,1.)*low;}
+#ifdef LQ
+float o2(vec2 p){return length(p)-.96;}
+#else
 float o2(vec2 p){float a=atan(p.x,p.y),r=length(p);if(Q.x>0.){float k=6.28318/Q.x;return cos(mod(a+k*.5,k)-k*.5)*r-.9984*cos(k*.5);}
 float am=Q.z*mix(clamp(4./(Q.z*Q.y*Q.y+.01),.3,1.),1.,smoothstep(.72,.95,r)),g=am*Q.y*sin(Q.y*a)/max(r,.62);return (r-(.96+am*cos(Q.y*a)))/sqrt(1.+g*g);}
+#endif
 float dq(float r){r=r*2.-1.;return .04*r/(1.02-abs(r));}
 vec4 em(vec2 p){vec2 u=p/1.5+.5;if(u.x<.004||u.x>.996||u.y<.004||u.y>.996)return vec4(.06,0.,0.,0.);vec4 t=texture2D(T,vec2(u.x,1.-u.y));return vec4(dq(t.r),t.g*2.-1.,1.-t.b*2.,0.);}
 float ex(float d,float b,float c){return max(max(d,b),(d+b+c)*.7071);}
@@ -847,12 +853,27 @@ float f(vec3 p){p*=K;float m=body(p);if(Q.w>.5)m=min(m,stud(p));if(Q.w>1.5)m=min
 #endif
 vec3 roll(vec2 g,float x,float b,float c,float s){float u=clamp((b-x)/c*.42+.5,0.,1.);u=u*u*(3.-2.*u);return normalize(vec3(g*(1.-u),s*u)+1e-5);}
 vec2 grd(vec2 p){vec2 e=vec2(.003,0.);return normalize(vec2(o2(p+e.xy)-o2(p-e.xy),o2(p+e.yx)-o2(p-e.yx))+1e-6);}
-#ifndef MY
+#if !defined(MY)&&!defined(LQ)
 // the start-up logo: W.x 1 = the W is white steel inside its gold ring, W.y how far a pulse of light has run along the W, W.z how strong it is
 vec2 wl=vec2(9.,0.);void sg(vec2 p,vec2 a,vec2 b,float s,float l){vec2 q=p-a,v=b-a;float h=clamp(dot(q,v)/dot(v,v),0.,1.),d=length(q-v*h);if(d<wl.x)wl=vec2(d,(s+l*h)/199.5);}
 void WL(vec2 p){wl=vec2(9.,0.);p=vec2(p.x,-p.y)/.0125+60.;sg(p,vec2(24,58),vec2(32,58),0.,8.);sg(p,vec2(32,58),vec2(44,88),8.,32.3);sg(p,vec2(44,88),vec2(57,52),40.3,38.3);sg(p,vec2(57,52),vec2(70,88),78.6,38.3);sg(p,vec2(70,88),vec2(99,20),116.9,73.9);wl.x*=.0125;}
 #endif
+#ifdef LQ
+/* Liquid Heart: a cell of crimson liquid behind thick clear glass. a is the point on the front of the cell, z where the bent line of sight meets its back. W.x is how far the surface leans, W.y how rough it is, X.z the time */
+float lev(vec3 q,vec3 U){float x=dot(q.xy,vec2(U.y,-U.x));return dot(q,U)-.43-W.y*(.030*sin(x*7.+X.z*5.)+.016*sin(x*13.-X.z*7.));}
+vec3 lup(){return M*normalize(vec3(W.x,1.,0.));}
+vec3 cell(vec3 a,vec3 v,vec3 N,vec3 b){vec3 U=lup(),r=refract(v,normalize(vec3(a.xy*.30,1.)),.75);vec3 z=a+r*(.34/max(-r.z,.35));float w=.008+2./R.y,f0=lev(a,U),f1=lev(z,U),i0=smoothstep(w,-w,f0),i1=smoothstep(w,-w,f1),wet=max(i0,i1);
+vec3 L=M*normalize(vec3(-.45,.65,.6));float rr=length(z.xy)/.74,ga=smoothstep(.3,1.,rr)*smoothstep(-.15,1.,dot(normalize(z.xy+1e-4),-normalize(L.xy+1e-4)));float T_=X.z;
+float ca=sin(z.x*9.+T_*.7+sin(z.y*8.-T_*.6))+sin(z.y*11.-T_*.5+sin(z.x*6.+T_*.8));ca=pow(clamp(.5+.25*ca,0.,1.),3.);
+vec3 hot=vec3(1.,.10,.20),l=b*mix(.60,.13,smoothstep(0.,1.,rr*.75+.2*dot(z.xy,-L.xy)));l+=hot*(ga*ga*.62+ca*.13)+vec3(1.,.30,.16)*ga*ga*ga*ga*.30;l=mix(l,mix(vec3(1.,.28,.42),vec3(1.),.25)*.75,abs(i0-i1)*.62);
+for(int i=0;i<7;i++){float j=float(i);vec2 g=vec2(sin(j*2.4+1.)*.54,mix(-.66,.38,fract(j*.37+T_*.05)));vec2 q=a.xy+r.xy/max(-r.z,.35)*.12-(U.xy*g.y+vec2(U.y,-U.x)*g.x);float k=.013+.014*fract(j*.61),e=length(q)/k;l+=vec3(1.,.55,.66)*smoothstep(1.15+w/k,1.,e)*(.05+.6*smoothstep(.4,1.,e))+vec3(1.)*smoothstep(.45,.1,length(q/k-vec2(-.32,.38)))*.7;}
+vec3 c=mix(vec3(.085,.020,.045)+lit(reflect(v*M,N),.9)*.05,l,wet);c+=vec3(1.,.74,.80)*(exp(-f0*f0/(w*w))*.85+exp(-f1*f1/(w*w*.6))*.30);return c;}
+#endif
 void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=M*vec3(0,0,5.2),v=M*normalize(vec3(u*.245,-1.));float t=3.75,m=9.,d,g=0.,g2=0.;
+#ifdef LQ
+// a round coin: go straight to the ball around it and leave the spots beside it alone
+{float b=dot(o,v),h=b*b-dot(o,o)+1.02;if(h<0.){gl_FragColor=vec4(0);return;}t=-b-sqrt(h);vec3 i=1./(abs(v)+1e-5);float s=(abs(o.z)-.24)*i.z;t=max(t,s);}
+#endif
 for(int i=0;i<64;i++){vec3 q=o+v*t;d=f(q);m=min(m,d/t);
 #ifdef MY
 float h=min(ringA(q*K),ringB(q*K))/K,h2=shard(q*K)/K;g+=.010/(1.+h*h*1400.)*step(.0008,d);g2+=.012/(1.+h2*h2*1100.)*step(.0008,d);
@@ -885,7 +906,14 @@ else if(length(vec2(e+RW+.016,z-FL-.022))-.02<min(min(dr,df),de)+.0015){n=normal
 else if(dr<=min(df,de)){n=roll(e>-RW*.5?G:-G,x,z-TH,.024,s);float px=1.5/R.y,w=max(.0055,px),u1=-e,u2=1.;
 if(abs(n.z)>.5){float tl=u1<.075?.62*(1.-u1/.0375):.5*(1.-(u1-.075)/.045);tl*=1.-smoothstep(.0,.03,.016-u1)*.3;n=normalize(n+vec3(G*tl,0.));float h=(u1-.075)/w;ao=1.-.72*exp(-h*h)*min(1.,.0085/w);if(Q.w>.5)ao*=.3+.7*smoothstep(-.004,.024,dstd);rough=.09;}
 else{float zc=z<.062?p.z/.062:(z-.1135)/.0515*s;n=normalize(n+vec3(0,0,zc*zc*zc*.75));float h=(z-.062)/w;ao=1.-.75*exp(-h*h)*min(1.,.0085/w);rough=.06;}}
-else if(de<=df){n=roll(q.yz,q.x,z-FL-EM,.013,s);n=normalize(n+vec3(q.yz*.55*exp(q.x/.03)*smoothstep(-.112,-.05,q.x),0.)*step(.5,abs(n.z)));rough=.22;ao=.55+.45*smoothstep(FL,FL+EM,z);}
+else if(de<=df){
+#ifdef LQ
+// the heart is a smooth cushion worked out by formula. The distance picture is too coarse for so large a flat of gold
+vec2 h_=vec2(p.x/.477,(p.y+.075)/.355);float h2=h_.x*h_.x+.012,hy=h_.y-.8*sqrt(sqrt(h2));vec2 hg=vec2((2.*h_.x-.8*hy*h_.x*pow(h2,-.75))/.477,2.*hy/.355);n=roll(normalize(hg+1e-5),q.x,z-FL-EM,.016,s);n=normalize(n+vec3(hg*.09,0.)*step(.3,abs(n.z)));rough=.22;ao=.55+.45*smoothstep(FL,FL+EM,z);
+#else
+n=roll(q.yz,q.x,z-FL-EM,.013,s);n=normalize(n+vec3(q.yz*.55*exp(q.x/.03)*smoothstep(-.112,-.05,q.x),0.)*step(.5,abs(n.z)));rough=.22;ao=.55+.45*smoothstep(FL,FL+EM,z);
+#endif
+}
 else{n=vec3(0,0,s);mat_=s>0.?1.:6.;}
 float fl=smoothstep(.75,.97,abs(n.z));n=normalize(n+vec3(p.xy*.36,0.)*fl);if(Y.w==1.)rough*=.35;
 vec3 N=n*M;float nv=max(dot(N,V),0.),fr=pow(1.-nv,5.);vec3 rf=reflect(-V,N),lA=pow(A,vec3(1.8)),lB=pow(B,vec3(1.66))*.93,lC=pow(C,vec3(2.));
@@ -893,7 +921,7 @@ vec3 rb=.5+.5*cos(6.283*(nv*1.1+p.x*.35+p.y*.3+vec3(0.,.33,.67)));
 #ifdef MY
 lA=mix(lA,lB,.10);
 #endif
-#ifndef MY
+#if !defined(MY)&&!defined(LQ)
 if(W.x>.5&&p.z>0.){WL(p.xy);if(mat_<.5&&de<=min(dr,df)+.0005&&wl.x<.066)lA=vec3(.80,.83,.90);}
 #endif
 float soft=min(.3,22./R.y);vec3 E=lit(rf,min(1.,mix(.04,rough,fl)+soft)),k0=lA;if(m>0.)E*=.55;
@@ -904,6 +932,11 @@ if(mat_<1.5){ss*=smoothstep(-.012,.018,em(p.xy+of).x);w*=1.-.5*exp(-max(q.x,0.)*
 #ifdef MY
 vec2 k=(p.xy-(M*vec3(0,0,1)).xy*-.12)*2.6;float tt=X.z*.5;for(int i=0;i<3;i++){float j=float(i)+1.;k+=vec2(sin(k.y*1.3+tt*.9+j),cos(k.x*1.5-tt*.7+j*2.))*.55;}float P=.5+.5*sin(k.x+k.y);P*=P;
 float r_=length(p.xy);en=lB;c=en*(.16+1.5*P)+mix(lB,lC,.6)*P*P*P*.55;c+=mix(lB,lC,.4)*exp(-r_*r_*7.)*.5;c*=w*(.55+.45*ss)*(.8+.35*max(dot(N,Lv),0.));c+=lit(rf,.8)*.035+fr*lC*.5;
+#elif defined(LQ)
+{vec3 b_=pow(B,vec3(1.5));b_=b_/max(b_.r,.01)*.92;c=cell(p,v,N,b_)*mix(.5,1.,ss)*(1.-.35*exp(-max(q.x,0.)*34.));
+// the thick wall of the glass: three colours bent a little differently, a bright line where it ends, and the liquid's colour inside it
+float gw=1.-smoothstep(.085,.092,wr);vec3 gn=normalize(vec3(-G*(wr-.045)*17.,1.))*M;vec3 tr=vec3(lit(refract(-V,gn,.70),.12).r,lit(refract(-V,gn,.735),.12).g,lit(refract(-V,gn,.77),.12).b);float we=smoothstep(.03,-.03,lev(p,lup()));
+vec3 gc=tr*.42+lit(reflect(-V,gn),.05)*.34+mix(vec3(.10,.05,.075),b_*.42,we);c=mix(c,gc*mix(.55,1.,ss),gw);c+=vec3(1.,.86,.90)*exp(-pow((wr-.090)*170.,2.))*.55;}
 #else
 float di=max(dot(N,Lv),0.);float sh=lit(rf,.75).g;vec3 hi=mix(en,vec3(1.),.10);
 if(Y.w==1.){float ed=smoothstep(.0,.55,-(e+RW));c=en*mix(.55,1.25,ed)*(.25+.95*di*mix(.5,1.,ss))*w;c+=lit(rf,.06)*(.05+.75*fr)+lit(rf,.5)*en*.22*w;}
@@ -926,9 +959,14 @@ if(de<9.&&de<=min(min(dr,df),min(oth,dstd))+.0005)c+=mix(lC,vec3(1.),.3)*.15;
 if(mat_==5.)c+=mix(lB,lC,.3)*.5*exp(-length(p.xy)*length(p.xy)*.9);
 #endif
 if(mat_<.5&&de<=min(min(dr,df),min(oth,dstd))+.0005){vec3 fl_=k0*pow(k0,vec3(.38))*(.10+.36*smoothstep(-.42,.4,N.y*.9+p.y*.55-p.x*.3));c=sqrt(c*c+fl_*fl_);}
+#ifdef LQ
+// the heart stands in the liquid: below the surface it takes its colour. Then the light on the dome, over everything inside the gold
+if(e<-RW&&p.z>0.&&mat_!=2.){float w=.008+2./R.y,fh=lev(p,lup());if(mat_<.5&&de<=min(dr,df)+.0005){c=mix(c,c*vec3(1.,.66,.62)+vec3(.10,.0,.012),smoothstep(w,-w,fh)*.75);c+=vec3(1.,.80,.84)*exp(-fh*fh/(w*w))*.45;}
+vec3 dn=normalize(vec3(p.xy*.62,1.))*M;float g1=smoothstep(.34,.29,length((dn.xy-vec2(-.17,.34))*vec2(.72,2.)))*smoothstep(.02,.45,dn.y);c=mix(c,vec3(1.,.97,.98),g1*.30);float gr=length(dn.xy);c+=vec3(1.,.75,.82)*smoothstep(.045,0.,abs(gr-.40))*smoothstep(.55,1.,dot(dn.xy/max(gr,.01),vec2(.6,-.8)))*.34;}
+#endif
 c+=mat_>.5&&mat_<1.5?lB*Y.y*1.1:mix(lA,vec3(1.),.4)*Y.y*(.25+E)*.8;
 if(X.x>0.){float l=dot(c,vec3(.3,.5,.2));vec3 ti=mat_>.5&&mat_<1.5||mat_==2.?mix(vec3(.05,.045,.075),lB,.13)*(.4+l*2.):vec3(.21,.2,.265)*(.10+E.g*.62);c=mix(c,ti*mix(ao,1.,.3),X.x);}
-#ifndef MY
+#if !defined(MY)&&!defined(LQ)
 if(W.z>0.&&p.z>0.){float tr=smoothstep(W.y-.62,W.y,wl.y)*step(wl.y,W.y),hd=exp(-pow((wl.y-W.y)*15.,2.)),near=exp(-wl.x*wl.x*260.);vec3 hot=mix(vec3(1.,.16,.34),vec3(1.,.93,.9),clamp(tr*tr*tr+hd,0.,1.));c+=hot*W.z*(tr*(1.-smoothstep(.045,.06,wl.x))*1.5+near*(tr*.35+hd*1.1));}
 #endif
 c=c/(1.+max(c-.72,0.)*.38);c=pow(clamp(c,0.,1.),vec3(1./2.2));}
@@ -958,10 +996,10 @@ function initGL(){
 }
 /* Four samples in a pixel, but only on edges, rims and the emblem's outline (the shader sets ED there). Flat areas and empty ground take one, so a moving medal is as clean as a still one.
    X.w = 1 turns the extra samples off, for phones that fall behind */
-const ss4=s=>{const i=s.lastIndexOf('gl_FragColor=');return s.replace(/void main\(\)\{(ED=0\.;)?/,'vec4 px1(vec2 fc){ED=0.;').replace(/gl_FragCoord/g,'fc').replace('gl_FragColor=vec4(0);return;','return vec4(0);').replace(/gl_FragColor=(.*);\n/g,'return $1;\n')+'\nvoid main(){vec2 c=gl_FragCoord.xy;vec4 a=vec4(0.);float k=0.;for(int i=0;i<4;i++){if(i==1&&(ED<.5||X.w>.5))break;a+=px1(c+(i==0?vec2(.125,.375):i==1?vec2(-.375,.125):i==2?vec2(.375,-.125):vec2(-.125,-.375)));k+=1.;}gl_FragColor=a/k;}'};
+const ss4=s=>{const i=s.lastIndexOf('gl_FragColor=');return s.replace(/void main\(\)\{(ED=0\.;)?/,'vec4 px1(vec2 fc){ED=0.;').replace(/gl_FragCoord/g,'fc').replace(/gl_FragColor=vec4\(0\);return;/g,'return vec4(0);').replace(/gl_FragColor=(.*);\n/g,'return $1;\n')+'\nvoid main(){vec2 c=gl_FragCoord.xy;vec4 a=vec4(0.);float k=0.;for(int i=0;i<4;i++){if(i==1&&(ED<.5||X.w>.5))break;a+=px1(c+(i==0?vec2(.125,.375):i==1?vec2(-.375,.125):i==2?vec2(.375,-.125):vec2(-.125,-.375)));k+=1.;}gl_FragColor=a/k;}'};
 /* compile a program the first time it is needed. false: this phone cannot, and the caller shows the flat picture */
 function useP(n,src){const{g,P}=GL;if(P[n]===undefined){const pr=g.createProgram();let ok=true;
-    for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,(n==='myth'?'#define MY\n':'')+ss4(src)]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.warn(n,g.getShaderInfoLog(h));ok=false}g.attachShader(pr,h)}
+    for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,(n==='myth'?'#define MY\n':n==='liq'?'#define LQ\n':'')+ss4(src)]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS)){console.warn(n,g.getShaderInfoLog(h));ok=false}g.attachShader(pr,h)}
     g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);ok=ok&&g.getProgramParameter(pr,g.LINK_STATUS);if(ok){const U={};for(const u of['R','M','T','T2','Q','A','B','C','X','Y','W'])U[u]=g.getUniformLocation(pr,u);P[n]={pr,U}}else P[n]=null}
   if(!P[n])return false;g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.useProgram(P[n].pr);GL.U=P[n].U;return true}
 /* one texture slot: unit 1 the raised sign, unit 2 the back lettering, unit 3 the capsule's sign. Uploaded only when it changes. Lost context: GL starts new, so these do too */
@@ -992,7 +1030,7 @@ function paint(px,yaw,pitch){const{c,g,U}=GL;if(c.width!==px||c.height!==px)c.wi
 
 
 /* set when one still picture took too long to paint: from then on one sample a pixel instead of four */
-function still_(px,yaw,pitch){const t0=performance.now();paint(px,yaw,pitch);if(GL.g.isContextLost())return'';const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GL.c,0,0,px,px);const u=c.toDataURL();if(performance.now()-t0>160&&++GL.lag>1)GL.one=1;return u}
+function still_(px,yaw,pitch){const t0=performance.now();paint(px,yaw,pitch);if(GL.g.isContextLost())return'';const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(GL.c,0,0,px,px);const u=c.toDataURL();if(performance.now()-t0>240&&++GL.lag>1)GL.one=1;return u}
 /* 3D capsules. Drawing Bro. A real two-half pill made of ordinary meshes in three.js: an enamel half, a glass half with loose beads inside, a metal seam with the sign on three
    medallions. It stands in the same studio light as the logo on the Play tab. One renderer, made once: it paints the Store pictures (kept in `shots`) and the opening.
    Sizes: the pill is CRR wide (radius) and 2*(CHH+CRR) long, its long side is Y, enamel on top */
@@ -1189,8 +1227,10 @@ MEDAL.forEach((m,i)=>m.g=i<2?0:i<6?1:2);
 const FEAT={'5x':'bolt','10x':'flame','W1':'star','W10':'crown','Live':'gem'};
 // the feats that glow
 const MYF={red5:{s:6,w:0,a:0,m:[.34,.3,.35],e:[1,.05,.16],c:[1,.72,.35],p:'skull'},red10:{s:0,w:6,a:.09,m:[.3,.26,.3],e:[.95,.02,.32],c:[1,.55,.75],p:'eye'},'30d':{s:0,w:8,a:.06,m:[1,.72,.3],e:[1,.3,.02],c:[1,.9,.4],p:'flame'},W25:{s:8,w:0,a:0,m:[.7,.76,.9],e:[.08,.3,1],c:[.5,.9,1],p:'swords'}};
+// one medal is a glass cell with liquid in it. It cannot be traded: it opens the glass logo (glass.js)
+const LQF={s:0,w:0,a:0,g:1,m:[1,.77,.3],e:[.8,.025,.1],p:'heart',liq:1};
 const GR={'10x':1,'7d':1,'19':1,'200':1,'107':1,'2x':1,Live:1,W10:2,All:2};
-const medal=k=>k.startsWith('ev:')?evMedal(k):k.startsWith('wg-')?cmMedal(k):MEDAL.find(m=>m.k===k)||(b=>b&&{k,...(MYF[k]?{...MYF[k],my:1}:{g:GR[k]||0}),n:b[1],d:b[2]+'.',...(MYF[k]||{s:GR[k]===2?8:0,w:GR[k]===2?0:20,a:.022,m:GR[k]?[1,.76,.3]:[.82,.86,.92],e:k==='W1'||k==='W10'||k==='Live'?[.75,.06,.1]:k==='2x'?[.7,.02,.08]:[.22,.13,.5]}),t:b[0]})(BADGE.find(b=>b[0]===k));
+const medal=k=>k.startsWith('ev:')?evMedal(k):k.startsWith('wg-')?cmMedal(k):MEDAL.find(m=>m.k===k)||(b=>b&&k==='LH'?{k,...LQF,n:b[1],d:b[2]+'.',t:b[0]}:b&&{k,...(MYF[k]?{...MYF[k],my:1}:{g:GR[k]||0}),n:b[1],d:b[2]+'.',...(MYF[k]||{s:GR[k]===2?8:0,w:GR[k]===2?0:20,a:.022,m:GR[k]?[1,.76,.3]:[.82,.86,.92],e:k==='W1'||k==='W10'||k==='Live'?[.75,.06,.1]:k==='2x'?[.7,.02,.08]:[.22,.13,.5]}),t:b[0]})(BADGE.find(b=>b[0]===k));
 const nextMedal=()=>MEDAL.find(m=>S.xp<m.xp&&!S.bad.includes(m.k));
 let won=[];
 function award(){
@@ -1200,15 +1240,15 @@ function award(){
 }
 const dstr=n=>new Date(n*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 /* puts one medal in the program. o: lock 0 to 1 (unlit to lit), sw light swing, fl flash, t time for mythics */
-function md3(m,o={}){const L=GL.md;if(!L)return;const{g,U}=GL;g.uniform4f(U.X,o.lock??L.lock,m.iri||0,o.t??1.5,GL.one||o.fast?1:0);g.uniform4f(U.Y,o.sw||0,o.fl||0,(m.g||0)>1?1.17:1,2)}
-function load(m,lock=!holds(m.k)){if(!useP(m.my?'myth':'medal',G_MEDAL))return false;const{g,U}=GL,got=S.bad.includes(m.k)?S.got[m.k]||0:undefined,ln=got===undefined?['NOT EARNED','YET']:['EARNED',got?dstr(got).toUpperCase():''];
-  tex3(1,m.k,()=>emb3(m));tex3(2,m.k+got,()=>medBack(m,ln),1);g.uniform1i(U.T,1);g.uniform1i(U.T2,2);g.uniform4f(U.Q,m.s,m.w,m.a,m.my?1:m.g||0);g.uniform3fv(U.A,m.m);g.uniform3fv(U.B,m.e);g.uniform3fv(U.C,m.c||[1,1,1]);g.uniform3f(U.W,0,0,0);GL.md={lock:lock?1:0};md3(m);return true}
+function md3(m,o={}){const L=GL.md;if(!L)return;const{g,U}=GL;g.uniform4f(U.X,o.lock??L.lock,m.iri||0,o.t??1.5,GL.one||o.fast?1:0);g.uniform4f(U.Y,o.sw||0,o.fl||0,(m.g||0)>1?1.17:1,2);if(m.liq)g.uniform3f(U.W,o.ls||0,o.la||0,0)}
+function load(m,lock=!holds(m.k)){if(!useP(m.my?'myth':m.liq?'liq':'medal',G_MEDAL))return false;const{g,U}=GL,got=S.bad.includes(m.k)?S.got[m.k]||0:undefined,ln=got===undefined?['NOT EARNED','YET']:['EARNED',got?dstr(got).toUpperCase():''];
+  tex3(1,m.k,()=>emb3(m));tex3(2,m.k+got,()=>medBack(m,ln),1);g.uniform1i(U.T,1);g.uniform1i(U.T2,2);g.uniform4f(U.Q,m.s,m.w,m.a,m.my?1:m.liq?0:m.g||0);g.uniform3fv(U.A,m.m);g.uniform3fv(U.B,m.e);g.uniform3fv(U.C,m.c||[1,1,1]);g.uniform3f(U.W,0,0,0);GL.md={lock:lock?1:0};md3(m);return true}
 const shots={};
 const sid=(k,f)=>k+(f||holds(k));
 function thumb(k,f){
   if($('med').open||($('box').open&&(!OB.done||$('capR'))))return'';
   if(k.startsWith('bx')||k.startsWith('box')){const s=k.startsWith('bxls'),n=s?132:k.startsWith('bxl')?640:360,c=k.slice(s?4:3),u=capShot(c,n);if(u)shots[k]=u;return u||capFlat(c,n)} // capsules, crate3d.js. bxl: the big one on top of the Store, bxls: small ones for the calendar. The flat stand-in is never kept
-  if(!initGL())return'';const id=sid(k,f);if(shots[id])return shots[id];if(!load(medal(k),!f&&!holds(k)))return'';return shots[id]=still_(340,MREST,.18)}
+  if(!initGL())return'';const id=sid(k,f);if(shots[id])return shots[id];if(!load(medal(k),!f&&!holds(k)))return'';return shots[id]=still_(480,MREST,.18)}
 const slot=(k,f)=>{const u=shots[sid(k,f)];return`<img class="mdl" data-k="${k}" ${f?'data-f1="1"':''} alt="" ${u?`src="${u}"`:''}>`};
 let filling=0,capW=0;
 /* capsule pictures wait for three.js, the medals do not */
@@ -1221,7 +1261,7 @@ function inspect(k,fresh){
   $('medT').innerHTML=`${m.my?`<p class="rar" style="--rc:rgb(${m.e.map(v=>Math.round(110+v*145))})">Mythic medal</p>`:fresh?'<p class="pill">New medal</p>':''}<h2>${m.n}</h2><p>${m.d}</p>${own?`<p class="mut">${S.got[k]?'Earned '+dstr(S.got[k]):'Earned'}${m.xp?`, ${m.xp.toLocaleString('en-IN')} XP`:''}</p>`:got?'<p class="mut">Traded away. You can buy it back in the Store.</p>':k.startsWith('ev:')?`<p class="mut">${EB.get(k.slice(3)).ids.filter(i=>S.own.includes(i)).length} of 6 skins collected</p>`:m.xp?`<div class="trk"><u style="width:${Math.min(100,S.xp/m.xp*100)}%"></u></div><p class="mut">${(m.xp-S.xp).toLocaleString('en-IN')} XP to go</p>`:'<p class="mut">Not earned yet</p>'}${own?`<button class="soft" data-wear="${k}">${S.wear===k?'Take it off':'Wear this medal'}</button>`:''}<button class="go" data-a="medal">${fresh?won.length?'Next medal':'Collect':'Done'}</button>`;
   x.classList.toggle('new',!!fresh);x.classList.toggle('my',!!m.my);x.style.setProperty('--gl',m.my?`rgba(${m.e.map(v=>Math.round(v*170))},.75)`:'#4a2a86');if(!x.open)x.showModal();x.querySelector('.go').focus({preventScroll:true});
   if(initGL()){$('stage').replaceChildren(GL.c);if(!load(m))$('stage').innerHTML='<i class="flat"></i>'}else $('stage').innerHTML='<i class="flat"></i>';
-  const e3=fresh&&!still.matches;Object.assign(V,{on:1,m,y:e3?MREST-6:MREST-1.15,p:.18,vy:e3?0:2,vp:0,h:0,s:e3?-2.2:-1.1,f:0,l:e3||!own?1:0,free:0,hold:false,t:performance.now(),mt:1.5,det:0,qt:undefined,fresh,earn:e3?.0001:0,hit:0,sharp:0,next:0});GL?.c&&(GL.c.style.transform='');if(e3)$('medT').animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:380,delay:860,easing:'cubic-bezier(.2,.9,.25,1.08)',fill:'backwards'});$('stage').setAttribute('aria-label',`${m.n} badge in 3D. Drag or use arrow keys to turn it.`);
+  const e3=fresh&&!still.matches;Object.assign(V,{on:1,m,y:e3?MREST-6:MREST-1.15,p:.18,vy:e3?0:2,vp:0,h:0,s:e3?-2.2:-1.1,f:0,l:e3||!own?1:0,free:0,hold:false,t:performance.now(),mt:1.5,det:0,qt:undefined,fresh,ls:0,lv:0,la:0,lt_:0,earn:e3?.0001:0,hit:0,sharp:0,next:0});GL?.c&&(GL.c.style.transform='');if(e3)$('medT').animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:380,delay:860,easing:'cubic-bezier(.2,.9,.25,1.08)',fill:'backwards'});$('stage').setAttribute('aria-label',`${m.n} badge in 3D. Drag or use arrow keys to turn it.`);
   if(still.matches){V.y=MREST;V.vy=V.s=0}
   if(fresh&&still.matches){sound('badge');buzz('badge')}else if(!fresh)sound('flip');
   cancelAnimationFrame(V.raf);V.raf=requestAnimationFrame(turn);
@@ -1243,9 +1283,11 @@ function turn(t){
   // one soft click for every quarter turn
   const q=Math.floor((V.y-MREST)/(Math.PI/2)+.5);if(q!==V.qt){if(V.qt!==undefined&&!V.earn){feel(.16+Math.min(1,Math.abs(V.vy)/14)*.4);ratchet(.2+Math.min(1,Math.abs(V.vy)/14)*.6)}V.qt=q}if(Math.abs(V.vy)>3)V.spun=1;
   const my=V.m.my&&!still.matches&&!V.l;if(my)V.mt+=dt;if(my&&Math.random()<18*dt)amb({c:V.m.e,w:V.m.c,p:V.m.p,yr:1},$('stage'));
+  /* the liquid leans and waves while the medal turns, comes to rest about 2 seconds later, and then the medal is one still picture again. Calm look and Reduce Motion: always level and still */
+  const lq=V.m.liq&&!V.l&&!still.matches&&!calmOn()&&(live?(V.lt_=2,true):(V.lt_-=Math.min(.5,raw_))>0);if(lq){const k=Math.min(1,V.lt_/1.2);V.lv+=(-V.ls*46-V.vy*1.5-V.lv*3.2)*dt;V.ls=Math.max(-.45,Math.min(.45,V.ls+V.lv*dt))*(live?1:1-(1-k)*.12);const e=Math.min(1,Math.abs(V.vy)*.16+Math.abs(V.lv)*.35)*k;V.la+=(e-V.la)*Math.min(1,dt*(e>V.la?9:2));if(!live)V.la*=1-(1-k)*.12;V.mt+=dt*k}else if(V.m.liq)V.ls=V.lv=V.la=0;
   // draws only while something moves. A mythic at rest drifts at 20 pictures a second, any other medal rests as one sharp still
-  if(!live&&!my&&V.sharp)return;if(!live&&my){if(t<V.next)return;V.next=t+50}
-  const px=Math.round((GL.c.clientWidth||300)*Math.min(devicePixelRatio,3)*(live||my?quality(live?raw_:0):1));V.sharp=!live&&!my;md3(V.m,{lock:V.l,sw:V.s,fl:V.f,t:V.mt,fast:live&&QL.s<.6});paint(px,V.y,V.p);if(!V.m.my)$('stage').style.setProperty('--sx',Math.max(.24,Math.abs(Math.sin(V.y-MREST+Math.PI/2))).toFixed(3));
+  if(!live&&!my&&!lq&&V.sharp)return;if(!live&&my){if(t<V.next)return;V.next=t+50}
+  const px=Math.round((GL.c.clientWidth||300)*Math.min(devicePixelRatio,/* liquid in motion: 2.25 dots, and 3 again the moment it rests */V.m.liq&&(live||lq)?2.25:3)*(live||my||lq?quality(live?raw_:0):1));V.sharp=!live&&!my&&!lq;md3(V.m,{ls:V.ls,la:V.la,lock:V.l,sw:V.s,fl:V.f,t:V.mt,fast:live&&QL.s<.6});paint(px,V.y,V.p);if(!V.m.my)$('stage').style.setProperty('--sx',Math.max(.24,Math.abs(Math.sin(V.y-MREST+Math.PI/2))).toFixed(3));
 }
 /* a new medal: a dark blank falls in turning, lands, and its colour and light flood across it. Any tap skips to the end */
 function land3(dt){const u0=V.earn+=dt,A=.62,H=$('stage').getBoundingClientRect().bottom,c=GL.c;let y=0,s=1;
@@ -1472,7 +1514,7 @@ function noTie(p=mine()?.peer||''){const n=a=>a.filter(x=>x&&x[0]===0).length,ms
   if(x!==y){const s=Math.abs(x-y)/1e3,t=s<.1?'a split second':s.toFixed(1)+' seconds';D.tb=x<y?`You answered ${t} faster in all.`:`${D.rn} answered ${t} faster in all.`;return x<y?'w':'l'}
   const t=k=>hsh(D.id+k);D.tb='Nothing separated you, so a coin toss decided it.';if(!D.live)return'w';return t(p)===t(D.peer)?p<D.peer?'w':'l':t(p)<t(D.peer)?'w':'l'}
 function over(why){
-  if(D.phase==='end')return;clearInterval(dc);D.phase='end';const r=D.res=why==='left'?'w':why==='quit'||why==='lost'?'l':D.hm>D.ho?'w':D.hm<D.ho?'l':noTie(),d=S.duel;D.why=why;d[r]++;d.run=r==='w'?d.run+1:0;if(r==='w'&&D.live)d.live++;if(D.k==='r')rkEnd(r);if(why==='quit'){save();return}
+  if(D.phase==='end')return;clearInterval(dc);D.phase='end';const r=D.res=why==='left'?'w':why==='quit'||why==='lost'?'l':D.hm>D.ho?'w':D.hm<D.ho?'l':noTie(),d=S.duel;D.why=why;d[r]++;d.run=r==='w'?d.run+1:0;if(r==='w'&&D.live)d.live++;if(D.k==='r')rkEnd(r);if(why==='quit'){award();save();return}
   const ok=D.me.filter(x=>x&&x[0]===0).length;D.xp=D.pay+(r==='w'?D.live?60:30:r==='d'?20:10);S.tot.rounds++;gain(D.xp);arenaPts(r);save();dview();
   if(r==='w'){sound('victory');buzz('badge');confetti();setTimeout(confetti,500)}else if(r==='l'){sound('defeat');buzz('crash')}else sound('win');
   if(why!=='quit')catDuel(r);
@@ -2111,7 +2153,7 @@ const mixC=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),cssC=v=>`rgb(${v.map(q=>Math.roun
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),rgbC=b=>`rgb(${b.c.map(v=>Math.round(v*255))})`;
 /* lower the drawing size when the phone falls behind, never the frame rate (the medals use this too) */
 /* if fewer pixels do not help (Low Power Mode holds the page at 30 a second), it goes back up and stays there */
-const QL={s:1,m:16,n:0,cap:0,was:0};function quality(raw){if(still.matches)return 1;if(raw>0&&raw<.2&&!QL.cap){QL.m=QL.m*.92+raw*1e3*.08;if(++QL.n>24&&QL.m>21){QL.n=0;if(QL.was&&QL.m>QL.was*.88){QL.s=Math.min(1,QL.s/.8);QL.cap=1}else if(QL.s>.52){QL.was=QL.m;QL.s*=.8;QL.m=Math.max(16,QL.m*.9)}else QL.cap=1}}return QL.s}
+const QL={s:1,w:[],cap:0,was:0};function quality(raw){if(still.matches)return 1;if(raw>0&&raw<.2&&!QL.cap){const w=QL.w;w.push(raw*1e3);if(w.length>24)w.shift();/* half of the last 24 must be late: one hiccup changes nothing */if(w.length>23&&w.filter(v=>v>20).length>11){const m=[...w].sort((a,b)=>a-b)[12];w.length=0;if(QL.was&&m>QL.was*.88){QL.s=Math.min(1,QL.s/.8);QL.cap=1}else if(QL.s>.52){QL.was=m;QL.s*=.8}else QL.cap=1}}return QL.s}
 /* sound and touch by their capsule names. Until those exist, the old ones stand in */
 const CAPOLD={capLand:'knock',capTwist:'crack',capPop:'open0',capTick:'',capStop:'knock',capWin:'prize'},capSfx=(k,n)=>sfx(SFX[k]?k:CAPOLD[k],n),capBuz=(k,n)=>{if(VIB[k]||/capTick/.test(buzz+''))buzz(k,n);else if(k!=='capTick')buzz({capPop:'crack2',capWin:n>1?'burst':'crack2'}[k]||'detent')};
 /* frosted glass is painted: fine grain, made once, and the rarity colour. A real blur would be far too slow on things that move */
@@ -2346,7 +2388,7 @@ function skin(c,id){const i=id==='std'?{id,cat:c,n:STD[c],r:-1,d:c==='cat'?BREED
   sheet(`<div class="line"><h2>${i.n}</h2>${i.r<0?'':tag(i.r)}</div><p>${i.d}</p>${demo(i)}${still.matches&&c!=='track'&&c!=='title'?'<p class="mut sm">Reduce Motion is on in your phone settings, so effects stay still. Turn it off to see them move.</p>':''}${has(i)?`<button class="go" data-eq="${c}:${id}" ${on?'disabled':''}>${on?'In use':'Use this'}</button>`:`<p class="mut">${i.how?`How to earn it: ${i.how}`:'Found in: '+from}${i.ev?` capsule${isLive(i.ev)?'':', when the event is on'}`:''}</p>`}<button class="soft" data-a="hide">Close</button>`)}
 function odds(k){const b=BOX[k],t=best_(k);sheet(`<h2>${b.n}${b.ev?' capsule':''}</h2><p>One skin in every capsule. You never get one you already own until you have all of that rarity. After that you get XP instead.</p>${b.odds.map((o,r)=>o?`<div class="odd"><div class="line">${tag(r)}<b>${o}%</b></div><p>${pool_(k,r).map(i=>`${S.own.includes(i.id)?'✓ ':''}${i.n}`).join(', ')}</p></div>`:'').join('')}<p class="mut">${anR(RAR[t]).replace('a','A')} skin is guaranteed within ${b.cap} capsules. You have opened ${S.pity[k]||0} since the last one.</p><button class="soft" data-a="hide">Close</button>`)}
 /* trading medals. Mythics stay yours */
-const worth=k=>{const m=medal(k);return!m||m.my||m.wg?0:m.xp?{x1:40,x2:80,x3:140,x4:220,x5:350,x6:500,x7:750,x8:1000,x9:1500}[k]:[100,200,400][m.g||0]};
+const worth=k=>{const m=medal(k);return!m||m.my||m.wg||m.liq?0:m.xp?{x1:40,x2:80,x3:140,x4:220,x5:350,x6:500,x7:750,x8:1000,x9:1500}[k]:[100,200,400][m.g||0]};
 function tradeSheet(){const L=[...MEDAL.map(m=>m.k),...BADGE.map(b=>b[0])].filter(k=>S.bad.includes(k)&&worth(k)).sort((a,b)=>S.sold.includes(a)-S.sold.includes(b)||worth(b)-worth(a));
   sheet(`<h2>Trade medals</h2><p>Trading a medal gives you XP to spend. Your level stays the same. You can buy a medal back for twice the price. Mythic medals can't be traded.</p>${L.length?`<div class="trd">${L.map(k=>{const s=S.sold.includes(k);return`<button data-tr="${k}" class="${s?'sold':''}">${slot(k)}<span>${medal(k).n}<small>${s?`Traded. Buy back for ${nf(worth(k)*2)} XP`:`Worth ${nf(worth(k))} XP`}</small></span></button>`}).join('')}</div>`:'<p class="mut">You have no medals to trade yet.</p>'}<button class="soft" data-a="hide">Close</button>`);fill()}
 function askTrade(k){const m=medal(k),s=S.sold.includes(k),v=worth(k)*(s?2:1);if(s&&bal()<v){toast('Not enough XP');return}
@@ -3829,20 +3871,20 @@ let M3=null;const lib3=new Promise(r=>{if(window.THREE)return r(1);let s=$('thre
 const plain3=()=>{if(!$('gl3').querySelector('canvas'))$('gl3').innerHTML=`<img src="${LOGOP}" alt="">`};
 /* host is the opening screen or the Play tab. The canvas is taller than its place so the medal can be pulled over the edges */
 function mint(host){try{
-  const T=THREE,box=$('gl3'),r=new T.WebGLRenderer({antialias:true,alpha:true}),cv=r.domElement;r.setPixelRatio(Math.min(2,devicePixelRatio))/* lowered below if needed */;r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.LinearToneMapping;
-  const s=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.z=7.3;const env=new T.Scene();env.add(new T.Mesh(new T.SphereGeometry(10,48,32),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;${G_STUDIO}void main(){vec3 c=st(normalize(v));gl_FragColor=vec4(pow(c,vec3(2.5))*1.25,1.);\n#include <encodings_fragment>\n}`})));
-  s.environment=new T.PMREMGenerator(r).fromScene(env,.012).texture;const mat=(c,m,ro)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro}),gold=mat(0xffc258,1,.15),fcv=document.createElement('canvas'),face=new T.MeshPhysicalMaterial({color:0xffffff,metalness:.1,roughness:.42,clearcoat:.8,clearcoatRoughness:.12}),wh=mat(0xf6f7fb,.94,.2),M=new T.Group();s.add(M);
-  const d=new T.Mesh(new T.CylinderGeometry(1.85,1.85,.24,160),[gold,face,face]);{fcv.width=fcv.height=512;const x=fcv.getContext('2d'),g=x.createRadialGradient(256,256,40,256,256,236);g.addColorStop(0,'#d3124f');g.addColorStop(.72,'#bd0c44');g.addColorStop(.93,'#7d0530');g.addColorStop(1,'#4a021c');x.fillStyle=g;x.fillRect(0,0,512,512);const tx=new T.CanvasTexture(fcv);tx.encoding=T.sRGBEncoding;face.map=tx}{const g=d.geometry,a=g.attributes.normal,p=g.attributes.position;for(let i=0;i<a.count;i++)if(Math.abs(a.getY(i))>.9){const v=new T.Vector3(p.getX(i)*.2,a.getY(i),p.getZ(i)*.2).normalize();a.setXYZ(i,v.x,v.y,v.z)}}d.rotation.x=Math.PI/2;M.add(d);[1.86,1.66].forEach((q,i)=>[-1,1].forEach(z=>{const t=new T.Mesh(new T.TorusGeometry(q,i?.03:.1,28,200),gold);t.position.z=z*.12;M.add(t)}));
-  const P=(x,y)=>new T.Vector3((x-60)/42,(60-y)/42,0),em=()=>{const g=new T.Group(),a=Math.atan2(39.5,19.5),b=Math.atan2(15,41.5)+Math.PI*2,ring=new T.Mesh(new T.TorusGeometry(44/42,.1,28,150,b-a),gold);ring.rotation.z=a;ring.position.copy(P(56,66));g.add(ring);
-    const p=[[24,58],[32,58],[44,88],[57,52],[70,88],[99,20]].map(v=>P(...v));p.forEach((v,i)=>{const o=new T.Mesh(new T.SphereGeometry(.105,32,24),wh);o.position.copy(v);g.add(o);if(i){const w=v.clone().sub(p[i-1]),c=new T.Mesh(new T.CylinderGeometry(.105,.105,w.length(),32),wh);c.position.copy(p[i-1]).addScaledVector(w,.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),w.normalize());g.add(c)}});g.scale.setScalar(.95);return g};
-  const f=em(),k=em();f.position.z=.17;k.position.z=-.17;k.rotation.y=Math.PI;M.add(f,k);{/* the emblem's own shadow on the enamel */const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),q=512/120;x.lineCap=x.lineJoin='round';x.shadowColor='#1c0009';x.shadowBlur=26;x.shadowOffsetX=1007;x.shadowOffsetY=12;x.translate(-1000,0);x.lineWidth=.23*42*q;x.beginPath();x.arc(56*q,66*q,42*q,-Math.atan2(15,41.5),Math.PI*2-Math.atan2(39.5,19.5));x.stroke();x.beginPath();[[24,58],[32,58],[44,88],[57,52],[70,88],[99,20]].forEach(([a,b])=>x.lineTo(a*q,b*q));x.stroke();const tx=new T.CanvasTexture(c),mt=new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.62,depthWrite:false});[1,-1].forEach(z=>{const p=new T.Mesh(new T.PlaneGeometry(120/42*.95,120/42*.95),mt);p.position.z=z*.1215;if(z<0)p.rotation.y=Math.PI;M.add(p)})}const stx=new T.CanvasTexture(starArt()),stars=[0,1,2].map(()=>{const p=new T.Sprite(new T.SpriteMaterial({map:stx,blending:T.AdditiveBlending,transparent:true,depthTest:false,depthWrite:false}));p.visible=false;s.add(p);return p}),gn=new T.Vector3(),gp=new T.Vector3(),glint3=t=>{const L=[];for(const z of[1,-1])for(let i=0;i<60;i++){const a=i/60*TAU;gn.set(Math.sin(a)*.68,Math.cos(a)*.68,z*.73).applyQuaternion(M.quaternion);if(gn.z<.15)continue;let v=0;for(const l of LAMP)v=Math.max(v,gn.x*l[0]+gn.y*l[1]+gn.z*l[2]);if(v>.955)L.push([((v-.955)/.045)**2.2*(.75+.25*Math.sin(t/90+i*1.7)),a,z])}L.sort((a,b)=>b[0]-a[0]);const O=[];for(const g of L)if(O.length<3&&!O.some(o=>Math.abs(Math.sin((o[1]-g[1])/2))<.16))O.push(g);stars.forEach((p,i)=>{const g=O[i];p.visible=!!g&&!still.matches;if(!g)return;gp.set(Math.sin(g[1])*1.9,Math.cos(g[1])*1.9,g[2]*.2).applyQuaternion(M.quaternion).multiplyScalar(M.scale.x).add(M.position);p.position.copy(gp);p.scale.setScalar((.35+.95*g[0])*M.scale.x);p.material.opacity=Math.min(1,.25+g[0])})};
+  const T=THREE,box=$('gl3'),r=new T.WebGLRenderer({antialias:true,alpha:true}),cv=r.domElement;r.setPixelRatio(Math.min(3,devicePixelRatio))/* lowered below if needed */;r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.LinearToneMapping;
+  const s=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.z=7.3;const env=new T.Scene();env.add(new T.Mesh(new T.SphereGeometry(10,48,32),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;${G_STUDIO}void main(){vec3 c=st(normalize(v));gl_FragColor=vec4(pow(c,vec3(2.5))*1.2+vec3(.050,.034,.016),1.);\n#include <encodings_fragment>\n}`})));
+  s.environment=new T.PMREMGenerator(r).fromScene(env,.03).texture;const mat=(c,m,ro)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:ro}),gold=mat(0xffc65e,1,.205),fcv=document.createElement('canvas'),face=new T.MeshPhysicalMaterial({color:0xffffff,metalness:.1,roughness:.40,clearcoat:.28,clearcoatRoughness:.16,reflectivity:.3}),wh=mat(0xfbfbfe,.9,.25),M=new T.Group(),Gd=new T.Group();/* Gd: the gold medal. The glass one is made when it is first wanted */M.add(Gd);s.add(M);
+  const d=new T.Mesh(new T.CylinderGeometry(1.85,1.85,.24,220),[gold,face,face]);{fcv.width=fcv.height=1024;const x=fcv.getContext('2d');x.scale(2,2);const g=x.createRadialGradient(256,256,40,256,256,236);g.addColorStop(0,'#d3124f');g.addColorStop(.72,'#bd0c44');g.addColorStop(.93,'#7d0530');g.addColorStop(1,'#4a021c');x.fillStyle=g;x.fillRect(0,0,512,512);/* a soft dark line where the thin ring stands on the enamel */x.strokeStyle='#2a0010';x.globalAlpha=.1;for(const w of[6,9,12,15,18,21]){x.lineWidth=w;x.beginPath();x.arc(256,256,229.7,0,7);x.stroke()}x.globalAlpha=1;const tx=new T.CanvasTexture(fcv);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;face.map=tx}{const g=d.geometry,a=g.attributes.normal,p=g.attributes.position;for(let i=0;i<a.count;i++)if(Math.abs(a.getY(i))>.9){const v=new T.Vector3(p.getX(i)*.2,a.getY(i),p.getZ(i)*.2).normalize();a.setXYZ(i,v.x,v.y,v.z)}}d.rotation.x=Math.PI/2;Gd.add(d);[1.86,1.66].forEach((q,i)=>[-1,1].forEach(z=>{const t=new T.Mesh(new T.TorusGeometry(q,i?.034:.1,i?14:26,220),gold);t.position.z=z*.12;Gd.add(t)}));
+  const P=(x,y)=>new T.Vector3((x-60)/42,(60-y)/42,0),em=(gold,wh)=>{const g=new T.Group(),a=Math.atan2(39.5,19.5),b=Math.atan2(15,41.5)+Math.PI*2,ring=new T.Mesh(new T.TorusGeometry(44/42,.1,24,150,b-a),gold);ring.rotation.z=a;ring.position.copy(P(56,66));g.add(ring);[a,b].forEach(w=>{const e=new T.Mesh(new T.SphereGeometry(.1,24,16),gold);e.position.set(ring.position.x+Math.cos(w)*44/42,ring.position.y+Math.sin(w)*44/42,0);g.add(e)});
+    const p=[[24,58],[32,58],[44,88],[57,52],[70,88],[99,20]].map(v=>P(...v));p.forEach((v,i)=>{const o=new T.Mesh(new T.SphereGeometry(.105,28,18),wh);o.position.copy(v);g.add(o);if(i){const w=v.clone().sub(p[i-1]),c=new T.Mesh(new T.CylinderGeometry(.105,.105,w.length(),28),wh);c.position.copy(p[i-1]).addScaledVector(w,.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),w.normalize());g.add(c)}});g.scale.setScalar(.95);return g};
+  const f=em(gold,wh),k=em(gold,wh);f.position.z=.17;k.position.z=-.17;k.rotation.y=Math.PI;Gd.add(f,k);let shT=null;{/* the emblem's own shadow on the enamel */const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d'),q=1024/120;x.lineCap=x.lineJoin='round';x.shadowColor='#1c0009';x.shadowBlur=44;x.shadowOffsetX=2014;x.shadowOffsetY=24;x.translate(-2000,0);x.lineWidth=.23*42*q;x.beginPath();x.arc(56*q,66*q,42*q,-Math.atan2(15,41.5),Math.PI*2-Math.atan2(39.5,19.5));x.stroke();x.beginPath();[[24,58],[32,58],[44,88],[57,52],[70,88],[99,20]].forEach(([a,b])=>x.lineTo(a*q,b*q));x.stroke();const tx=shT=new T.CanvasTexture(c),mt=new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.62,depthWrite:false});[1,-1].forEach(z=>{const p=new T.Mesh(new T.PlaneGeometry(120/42*.95,120/42*.95),mt);p.position.z=z*.1215;if(z<0)p.rotation.y=Math.PI;Gd.add(p)})}const stx=new T.CanvasTexture(starArt()),stars=[0,1,2].map(()=>{const p=new T.Sprite(new T.SpriteMaterial({map:stx,blending:T.AdditiveBlending,transparent:true,depthTest:false,depthWrite:false}));p.visible=false;p.renderOrder=9;s.add(p);return p}),gn=new T.Vector3(),gp=new T.Vector3(),glint3=t=>{const L=[];for(const z of[1,-1])for(let i=0;i<60;i++){const a=i/60*TAU;gn.set(Math.sin(a)*.68,Math.cos(a)*.68,z*.73).applyQuaternion(M.quaternion);if(gn.z<.15)continue;let v=0;for(const l of LAMP)v=Math.max(v,gn.x*l[0]+gn.y*l[1]+gn.z*l[2]);if(v>.955)L.push([((v-.955)/.045)**2.2*(.75+.25*Math.sin(t/90+i*1.7)),a,z])}L.sort((a,b)=>b[0]-a[0]);const O=[];for(const g of L)if(O.length<3&&!O.some(o=>Math.abs(Math.sin((o[1]-g[1])/2))<.16))O.push(g);stars.forEach((p,i)=>{const g=O[i];p.visible=!!g&&!still.matches;if(!g)return;gp.set(Math.sin(g[1])*1.9,Math.cos(g[1])*1.9,g[2]*.2).applyQuaternion(M.quaternion).multiplyScalar(M.scale.x).add(M.position);p.position.copy(gp);p.scale.setScalar((.35+.95*g[0])*M.scale.x);p.material.opacity=Math.min(1,.25+g[0])})};
   const at3=[[-3,1.1,-1],[3.1,1.2,-1.5],[-2.6,-1.3,.3],[2.7,-1.1,.2]],pills=at3.map((v,i)=>{const g=new T.Group();[[0xff5c98,1],[0xfff4f8,-1]].forEach(([c,j])=>{const m=mat(c,.05,.22),_=m.envMapIntensity=1.15,y=new T.Mesh(new T.CylinderGeometry(.2,.2,.36,32),m),e=new T.Mesh(new T.SphereGeometry(.2,32,24),m);y.position.y=j*.18;e.position.y=j*.36;g.add(y,e)});g.position.set(...v);g.rotation.set(i,i*2,i*1.3);s.add(g);return g});
   /* o: where the medal is, how fast it moves and turns, and how big it is */
   const o={x:0,y:0,vx:0,vy:0,wx:0,wy:.012,wz:0,z:1,vz:0,tx:0,ty:0,tz:1},pv=pills.map(()=>({x:0,y:0,vx:0,vy:0})),q=new T.Quaternion(),ax=new T.Vector3(),n=new T.Vector3(),eu=new T.Euler(0,0,0,'YXZ'),fp=new Map();
-  let u=.0184,lx=2.2,hx=99,lt3=0,held=0,turned=0,lastR=0,pt3=0,av3=16,cn3=0,pr3=Math.min(2,devicePixelRatio),spun=0,lvl=0,zl=0;const touch=new Set();
+  let was3=0,stop3=0,tries3=0,prev3=3;/* the glass is smooth, so 2.5 dots look the same as 3 and cost a third less */const top3=()=>Math.min(pr3,big?2:liq?.shown?2.5:3);let u=.0184,lx=2.2,hx=99,lt3=0,held=0,turned=0,lastR=0,pt3=0,w3=[],pr3=Math.min(3,devicePixelRatio),big=host!==box,bigT=0,liq=null,spun=0,lvl=0,zl=0;const touch=new Set();
   const ren=()=>r.render(s,cam),size=()=>{const g=box.clientWidth&&box.clientHeight?box:null,w=g?g.clientWidth:Math.min(innerWidth,640),h=g?g.clientHeight:Math.min(innerHeight*.31,250);return[w,h]};
   const fit=()=>{const[w,h]=size(),/* the picture reaches as far as the medal can be pulled, or to the edge of the screen, so its own edge never cuts the medal */b=box.getBoundingClientRect(),cx=b.width?b.left+w/2:innerWidth/2;u=4.604/h;lx=Math.max(1.2,w*u/2-1);
-    const W=2*Math.ceil(Math.max(w/2,Math.min(1.2*(lx*1.6+1.75)/u,Math.max(cx,innerWidth-cx)))),H=2*Math.ceil(4.9/u);hx=W/2<Math.max(cx,innerWidth-cx)-1?W/2*u:99;r.setSize(W,H);cv.style.margin=`${-H/2}px 0 0 ${-W/2}px`;cam.fov=2*Math.atan(H/2*u/7.3)*180/Math.PI;cam.aspect=W/H;cam.updateProjectionMatrix();ren()};
+    const W=2*Math.ceil(Math.max(w/2,Math.min(1.2*(lx*1.6+1.75)/u,Math.max(cx,innerWidth-cx)))),H=2*Math.ceil(4.9/u);/* at rest the picture only covers the medal and its pills, so it can be drawn at up to 3 dots a pixel. Pulled, thrown or in the opening it has its full reach, at 2 */const Wr=big?W:Math.min(W,2*Math.ceil(3.75/u)),Hr=big?H:Math.min(H,2*Math.ceil(2.62/u));hx=W/2<Math.max(cx,innerWidth-cx)-1?W/2*u:99;r.setPixelRatio(top3());r.setSize(Wr,Hr);cv.style.margin=`${-Hr/2}px 0 0 ${-Wr/2}px`;cam.fov=2*Math.atan(Hr/2*u/7.3)*180/Math.PI;cam.aspect=Wr/Hr;cam.updateProjectionMatrix();ren()};
   const turn=(x,y,z)=>{const a=Math.hypot(x,y,z);if(a<1e-5)return;M.quaternion.premultiply(q.setFromAxisAngle(ax.set(x/a,y/a,z/a),a)).normalize();turned+=a;const w=Math.min(1,a*(held?3.2:3));if(turned>(held?.24:.34)){turned=0;if(!M3?.boot&&(held||Math.hypot(o.wx,o.wy)>.024)){if(performance.now()-lastR>36){lastR=performance.now();feel(.14+w*.5);ratchet(.15+w*.75)}if(!held)spun=1}}};
   const rub=(v,l)=>v/(1+Math.abs(v)/l),busy=()=>held||Math.abs(o.x)+Math.abs(o.y)+Math.abs(o.vx)+Math.abs(o.vy)>.004||Math.hypot(o.wx,o.wy,o.wz)>.02||Math.abs(o.z-1)+Math.abs(o.vz)>.004;
   M.quaternion.setFromEuler(eu.set(.12,-.45,0));
@@ -3864,8 +3906,10 @@ function mint(host){try{
   hd.onpointerup=hd.onpointercancel=e=>{if(!fp.delete(e.pointerId))return;held=fp.size;if(held){grab3();return}hd.classList.remove('on');
     if(e.type==='pointerup'&&mv<8&&performance.now()-t0<300){const b=hd.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5;o.wy=(x<0?-1:1)*.3;o.wx=.1;o.vy=.13;o.vz=.05;feel(.85);ratchet(1);sound('ding');spun=1;spark(e.clientX,e.clientY,16);return}
     const v=Math.hypot(o.wx,o.wy);if(v>.34){o.wx*=.34/v;o.wy*=.34/v}if(v>.13){spark(e.clientX,e.clientY,10);feel(.8);spun=1}};
-  r.setAnimationLoop(t=>{const dt3=Math.min(3,(t-(lt3||t))/16.7)||1;lt3=t;if(!M3)return;if(!M3.boot&&(!busy()&&(still.matches||!bgm)||$('play').hidden||document.querySelector('dialog[open]')||$('play').scrollTop>420))return;if(M3.boot)M3.boot(dt3);step3(dt3,t);if(M3&&!M3.boot)glint3(t);const gq=!M3?.boot&&!held&&(tltX()||tltY())?M.quaternion.clone():null;if(gq)M.quaternion.premultiply(new T.Quaternion().setFromEuler(new T.Euler(tltY()*.14,tltX()*.24,0)));ren();if(gq)M.quaternion.copy(gq);{/* a phone that cannot keep up gets a slightly softer medal, never a jerky one */const raw=t-(pt3||t);pt3=t;if(raw>0&&raw<250){av3=av3*.94+raw*.06;if(++cn3>40&&av3>22&&pr3>1){pr3=Math.max(1,pr3*.78);r.setPixelRatio(pr3);cn3=0;av3=16}}}});
-  const me={o,M,cv,turn,size,boot:null,pp:1,home(){box.append(cv);cv.style.transform='';fit()}};M3=me;
+  r.setAnimationLoop(t=>{const dt3=Math.min(3,(t-(lt3||t))/16.7)||1;lt3=t;if(!M3)return;if(!M3.boot&&(!busy()&&!big&&!liq?.on&&(still.matches||!bgm)||$('play').hidden||document.querySelector('dialog[open]')||$('play').scrollTop>420))return;if(M3.boot)M3.boot(dt3);step3(dt3,t);if(M3&&!M3.boot){/* a new canvas costs a moment, so only when something would leave the small one. A spin never needs it */const b=Math.abs(o.x)+2.02*o.z>3.6||Math.abs(o.y)+2.02*o.z>2.45||pv.some((v,i)=>Math.abs(at3[i][0]+v.x)>3.17||Math.abs(at3[i][1]+v.y)>1.9);if(b)bigT=0;if(b&&!big){big=true;fit()}else if(!b&&big&&++bigT>45){big=false;fit()}glint3(t)}const gq=!M3?.boot&&!held&&(tltX()||tltY())?M.quaternion.clone():null;if(gq)M.quaternion.premultiply(new T.Quaternion().setFromEuler(new T.Euler(tltY()*.14,tltX()*.24,0)));liq?.step(dt3,o,!!held||busy(),cv.height);ren();if(gq)M.quaternion.copy(gq);{/* a phone that cannot keep up gets a slightly softer medal, never a jerky one */const raw=t-(pt3||t);pt3=t;if(stop3>0)stop3--;else if(raw>0&&raw<250){w3.push(raw);if(w3.length>24)w3.shift();/* half of the last 24 pictures must be late: one hiccup changes nothing */if(w3.length>23&&w3.filter(v=>v>20).length>11){const av3=[...w3].sort((a,b)=>a-b)[12];/* within half a second: 3, 2.5, 2, and only then lower. If a step brings nothing, the picture is not what holds the phone back (low power mode shows 30 pictures a second): then it takes that one step back and looks again much later, at most twice */if(was3&&av3>was3*.93){stop3=++tries3>1?1e9:900;was3=0;pr3=prev3;fit()}else if(pr3>(av3>33?1:1.56)){const now=top3();was3=av3;prev3=pr3;pr3=[2.5,2,1.56,1.25,1].find(x=>x<now-.01)||1;fit()}w3.length=0}}}});
+  /* the logo medal in gold or in liquid glass. Both live in this one picture, so a change needs no new WebGL context */
+  const glass=v=>{if(v&&!liq){const c=m=>{const k=m.clone();k.transparent=true;return k},g2=c(gold),w2=c(mat(0xffffff,.25,.22));liq=glassLogo(T,M,cam,shT,em(g2,w2),em(g2,w2),gold)}if(liq){liq.show(!!v)}Gd.visible=!v;if(M3===me){fit();liq?.step(0,o,false,cv.height);ren()}};
+  const me={o,M,cv,ren,turn,size,glass,wet:()=>!!liq?.on,boot:null,pp:1,home(){box.append(cv);cv.style.transform='';fit()}};M3=me;try{glass(lgGlass())}catch(e){console.warn(e);glass(false)}
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();r.setAnimationLoop(null);ro3.disconnect();M3=null;cv.remove();box.innerHTML=LOGO;const again=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',again);clearTimeout(tm);mint(box)}},tm=setTimeout(again,1500);document.addEventListener('visibilitychange',again)}); // phones drop 3D in the background, so make it again
   return me}catch(e){console.warn(e);M3=null;plain3()}}
 KIND.medal=(x,y,m)=>{fan(m,x,y,90,380,i=>({t:i%3?'glow':'spark',s:i%3?R_(3,9):2.5,c:['#ffe9a3','#ffc84a','#ff5c98'][i%3],life:R_(.35,.8),k:.05}));emit({t:'ring',x,y,s:20,e:120,w:4,c:'#ffc84a',life:.5})};
@@ -4049,7 +4093,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.9.4',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.9.6',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -4286,7 +4330,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-wk],[data-
 
 /* ---- Medals ---- */
 /* how far a feat is: [done, needed]. Feats that happen in one go have no count */
-const FTP={'5x':()=>[S.best.combo,5],'10x':()=>[S.best.combo,10],'3d':()=>[streak(),3],'7d':()=>[streak(),7],'30d':()=>[streak(),30],'50':()=>[S.tot.ans,50],'90s':()=>[S.best.sprint,10],'107':()=>{const b=QS.filter(q=>q.bm);return[b.filter(q=>S.q[q.id]).length,b.length]},'19':()=>[new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size,names.length],'200':()=>[S.tot.ok,200],All:()=>[QS.filter(q=>S.q[q.id]).length,QS.length],W10:()=>[S.duel.w,10],W25:()=>[S.duel.w,25],red10:()=>[S.tot.red,10]};
+const FTP={'5x':()=>[S.best.combo,5],'10x':()=>[S.best.combo,10],'3d':()=>[streak(),3],'7d':()=>[streak(),7],'30d':()=>[streak(),30],'50':()=>[S.tot.ans,50],'90s':()=>[S.best.sprint,10],'107':()=>{const b=QS.filter(q=>q.bm);return[b.filter(q=>S.q[q.id]).length,b.length]},'19':()=>[new Set(QS.filter(q=>S.q[q.id]).map(q=>q.s)).size,names.length],'200':()=>[S.tot.ok,200],All:()=>[QS.filter(q=>S.q[q.id]).length,QS.length],W10:()=>[S.duel.w,10],W25:()=>[S.duel.w,25],LH:()=>[duels(),10],red10:()=>[S.tot.red,10]};
 let mdA=0,mdL=0;
 function meMed(){
   const nm=nextMedal();$('next').hidden=!nm;if(nm){const p=[...MEDAL].reverse().find(m=>m.xp<nm.xp)?.xp||0;$('next').dataset.b=nm.k;$('next').innerHTML=`${slot(nm.k,1)}<span><span class="mut">Next medal</span><b>${nm.n}</b><span class="mut">${nm.d}</span><span class="trk"><u style="width:${Math.max(3,(S.xp-p)/(nm.xp-p)*100)}%"></u></span><strong>${nf(nm.xp-S.xp)} XP to go</strong></span>`}
@@ -6373,6 +6417,8 @@ gdWait();
    Newest first. The build stops if the first entry is not the version in update.js, so every update needs its own lines here. Settings shows it again */
 /* a third value: 1 needs the server, 2 also needs notifications */
 const WN=[
+ ['0.9.6',[['A new medal: Liquid Heart','Finish 10 1v1s, win or lose. Matches you have already played count, also those against the computer.'],['A glass logo','Liquid Heart also unlocks a liquid glass medal for Play. Choose it in Settings, under Look.'],['Sharper medals','The gold medal on Play has cleaner edges, and your medals in Stats are sharper.']]],
+ ['0.9.5',[['Reviews and ideas','Rate the app, ask for a feature or report a problem. It goes straight to the person who makes Ward Rush, and the answer comes back to you. It is in Settings.',1]]],
  ['0.9.4',[['Play has depth too','The card with Start round and 1v1 now lies in front of the page, and 1v1 is the nearest button.'],['The face-off always fits','Long names, medals and ranks no longer push the countdown off short screens.'],['Easier to read','Bubbles and Frostbite options have a darker ground in the light look.']]],
  ['0.9.3',[['A 1v1 face-off with depth','Your side now stands in front and throws its shadow on your rival.'],['Easier to read questions','Each question has its own solid panel, and the option under your finger comes forward. Calm look stays flat.'],['Fixed','Matches against the computer no longer ask about a picture that is not shown.']]],
  ['0.9.2',[['Happy New Year','2,027 XP, three New Year capsules and a Stat Dose for every player, until 10 January.'],['Liquid navigation','The glass drop in the bar now stretches and snaps like water, and flows across to Settings. Hold it and slide to any tab.'],['Fixed','The icon of a tab no longer blinks when the drop arrives.']]],
@@ -6390,8 +6436,8 @@ const WN=[
 ];
 const wnKey=v=>{try{if(v===undefined)return localStorage.getItem('wr-new');localStorage.setItem('wr-new',v)}catch(e){return v===undefined?wnKey.m:0}finally{if(v!==undefined)wnKey.m=v}};
 const wnN=v=>String(v||'0').split('.').reduce((a,x)=>a*1000+(+x||0),0);
-function wnShow(all){const old=wnN(wnKey()||'0.5.1'),L=all?WN:WN.filter(w=>wnN(w[0])>old).slice(0,3);wnKey(VER);if(!L.length)return;
-  sheet(`<h2>What's new</h2>${L.map(([v,a])=>`<h3 class="wnV">Version ${v}</h3><ul class="wnL">${a.filter(z=>!z[2]||API&&(z[2]<2||puCan()||puHint())).map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>`).join('')}<button class="go" data-a="hide">${all?'Close':'Continue'}</button>`)}
+function wnShow(all){const old=wnN(wnKey()||'0.5.1'),can=z=>!z[2]||API&&(z[2]<2||puCan()||puHint()),L=(all?WN:WN.filter(w=>wnN(w[0])>old).slice(0,3)).map(([v,a])=>[v,a.filter(can)]).filter(w=>w[1].length);wnKey(VER);if(!L.length)return;
+  sheet(`<h2>What's new</h2>${L.map(([v,a])=>`<h3 class="wnV">Version ${v}</h3><ul class="wnL">${a.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>`).join('')}<button class="go" data-a="hide">${all?'Close':'Continue'}</button>`)}
 /* never on top of the look, the guide, the login page or a round. If one of them came first, it waits for the next opening */
 {let t=0;const k=wnKey(),player=gdKey()!==null||!blank();if(!player)wnKey(VER);else if(k!==VER&&gdKey()==='x')t=setInterval(()=>{if(!gdFree()||gtOn()||API&&!A?.t||$('play').hidden||$('gd'))return;clearInterval(t);wnShow()},500)}
 act.wnA=()=>wnShow(1);
@@ -7391,6 +7437,83 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .calm #ses .lv{background:none!important;color:var(--mut)!important;padding:0}
 .calm #ses .hud.glass{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .calm #kitty.shy:not(.held){opacity:0;pointer-events:none}.calm #kitty:not(.held) .kit{scale:.72;transform-origin:100% 100%}`}));
+/* Liquid glass for the logo medal on Play. Players who own Liquid Heart can choose it under Settings, Look. Off unless they turn it on.
+   Drawing Bro. Two small shaders on the three.js that is already here: no second picture of the page, no blur, no new library.
+   The body is a lens. Each line of sight is bent once where it enters, and how far it runs through the liquid comes from two formulas.
+   Saved on this device only, like Look: a version that does not know the key never reads it and shows gold */
+const LGK='wr-lgm',lgOwn=()=>S.bad.includes('LH'),lgGlass=()=>{try{return lgOwn()&&localStorage.getItem(LGK)==='1'}catch(e){return false}};
+const GLASS_V='varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const GLASS_H=`precision highp float;
+#define LV .98
+varying vec3 p,n;uniform vec3 C,U,A_,L;uniform mat3 W;uniform float t,am,lt;uniform sampler2D E,S;
+// the studio comes from a small picture (glassEnv) and is not worked out again for every dot
+vec3 env(vec3 r){r=W*r;r*=inversesqrt(dot(r,r));vec3 c=texture2D(S,vec2(r.z*inversesqrt(r.x*r.x+r.z*r.z+1e-6),r.y)*.5+.5).rgb;c*=c;return c*c*12.;}
+vec4 outp(vec3 c,float a){c=c/(1.+max(c-.8,0.)*.45);return vec4(pow(clamp(c,0.,1.),vec3(1./2.2))*a,a);}
+`;
+/* the lens, drawn twice: first the liquid and the back wall, then the logo, then (FRONT) the thin film of liquid and the light on the glass before it. So the logo stands inside.
+   U is up, seen from the medal. am: how rough the surface is. lt: 1 in the light look, where the glass is darker so it stands out */
+const GLASS_LENS=GLASS_H+`const vec3 I=vec3(1.52,1.52,.27);
+float lev(vec3 q){float x=dot(q,A_);return dot(q,U)-LV-am*(.055*sin(x*3.1+t*3.3)+.03*sin(x*5.7-t*4.6+1.));}
+void main(){vec3 N=normalize(n),v=normalize(p-C);float nv=clamp(-dot(N,v),0.,1.),fr=.04+.96*pow(1.-nv,5.);vec3 r=refract(v,N,.76);
+vec3 o=p/I,d=r/I;float A=dot(d,d),B=dot(o,d),D=B*B-A*(dot(o,o)-1.);
+#ifdef FRONT
+vec3 c=vec3(0.);float a=0.;if(D>0.){vec3 x0=p+r*max((-B-sqrt(D))/A,0.);float f0=lev(x0),w=fwidth(f0)+.006,k=smoothstep(0.,.05,D);a=.15*smoothstep(w,-w,f0)*k;c=vec3(.72,.01,.12)*a;float ln=exp(-pow(f0/(w+.008),2.))*.62*k;c+=vec3(1.,.80,.87)*ln;a=max(a,ln*.85);}
+vec3 wn=normalize(W*N);float g1=smoothstep(.34,.30,length((wn.xy-vec2(-.20,.36))*vec2(.72,1.9)))*smoothstep(.02,.5,wn.y)*.34,gr=length(wn.xy),g2=smoothstep(.05,0.,abs(gr-.50))*smoothstep(.55,1.,dot(wn.xy/max(gr,1e-3),vec2(.6,-.8)))*.45;
+vec3 h=env(reflect(v,N))*fr+vec3(1.,.96,.98)*g1+vec3(1.,.72,.80)*g2;float ha=clamp(max(h.r,max(h.g,h.b)),0.,1.);
+// light lies on top: its own colour, as thick as it is bright
+vec4 f=outp(a>0.?c/max(a,.001):vec3(0.),a),g=outp(h/max(ha,.001),ha);gl_FragColor=g+f*(1.-g.a);
+#else
+float k=smoothstep(0.,.05,D);vec3 c=mix(vec3(.60,.33,.45),vec3(.34,.11,.22),lt)*(.30+.5*env(r).g);float a=mix(.36,.58,lt);
+if(D>0.){float q=sqrt(D),t0=max((-B-q)/A,0.),t1=(-B+q)/A;vec3 x0=p+r*t0,x1=p+r*t1;float f0=lev(x0),f1=lev(x1),w=fwidth(f0)+.006,df=f1-f0,s=clamp(-f0/(abs(df)<1e-4?1e-4:df),0.,1.),way=(t1-t0)*(f0<0.?(f1<0.?1.:s):(f1<0.?1.-s:0.));
+ float in0=smoothstep(w,-w,f0),in1=smoothstep(w,-w,f1),wet=max(in0,in1),rr=length(x1.xy)/1.52,gather=smoothstep(.25,1.,rr)*smoothstep(-.15,1.,dot(normalize(x1.xy+1e-4),-normalize(L.xy+1e-4)));
+ float ca=sin(x1.x*5.+t*.7+sin(x1.y*4.-t*.6))+sin(x1.y*6.-t*.5+sin(x1.x*3.+t*.8));ca=pow(clamp(.5+.25*ca,0.,1.),3.);
+ vec3 l=mix(vec3(.66,.004,.105),vec3(.20,.002,.05),clamp(way*.75+.25*rr*rr-.14*dot(x1.xy,L.xy),0.,1.));l+=vec3(1.,.13,.26)*(gather*gather*.62+ca*.17*(1.-rr*.5))+vec3(1.,.30,.16)*pow(gather,5.)*.45;l*=.72+.28*smoothstep(-1.5,.7,dot(x0,U));
+ // the logo's shadow on the liquid behind it
+ float z=p.z>0.?1.:-1.;vec2 h=x0.xy-L.xy/max(abs(L.z),.5)*.10;l*=1.-.62*texture2D(E,vec2(h.x*z,h.y)/2.714+.5).a;
+ l=mix(l,mix(vec3(1.,.28,.45),vec3(1.,.75,.83),.35)*(.55+.5*env(reflect(r,U)).g),abs(in0-in1)*.62);
+ float ln=exp(-pow(f1/(w+.007),2.))*.35;c=mix(c,l,wet*k);a=mix(a,.97,wet*k);c+=vec3(1.,.80,.87)*ln*k;a=max(a,ln*k);
+ vec3 wall=mix(vec3(1.,.55,.68),vec3(.52,.12,.26),lt)*(.25+.6*env(r).g);c=mix(wall+vec3(.25,.03,.065)*gather,c,k);a=mix(mix(.55,.8,lt),a,k);}
+else{c=mix(vec3(1.,.62,.74),vec3(.52,.12,.26),lt)*(.22+.7*env(r).g);a=mix(.5,.8,lt);}
+gl_FragColor=outp(c,a);
+#endif
+}`;
+/* the thick clear rim: three colours bent a little differently, bright where it turns away, with the liquid's colour inside */
+const GLASS_RIM=GLASS_H+`void main(){vec3 N=normalize(n),v=normalize(p-C);float nv=clamp(-dot(N,v),0.,1.),fr=.05+.95*pow(1.-nv,4.);vec3 e=vec3(env(refract(v,N,.70)).r,env(refract(v,N,.735)).g,env(refract(v,N,.77)).b),rf=env(reflect(v,N));
+vec2 R=normalize(p.xy);float inn=smoothstep(.1,1.,-dot(N.xy,R)),far=smoothstep(-.2,1.,dot(R,-normalize(L.xy+1e-4))),wet=smoothstep(.06,-.06,dot(p,U)-LV);
+vec3 c=pow(e,vec3(1.25))*vec3(1.,.90,.95)*.95+vec3(.055,.025,.05);c=mix(c,c*vec3(.55,.24,.36)+vec3(.060,.004,.022),lt);c=mix(c,vec3(.80,.012,.12)*(.22+1.25*far),wet*(.12+.62*inn));c+=vec3(1.,.30,.24)*far*far*far*.45*wet*(1.-.5*lt);c*=.40+.75*smoothstep(.0,.6,nv);
+c+=rf*(.16+fr*1.3);float ed=smoothstep(.26,.10,nv);c+=vec3(1.,.93,.96)*ed*mix(.42,.10,lt);gl_FragColor=outp(c,clamp(mix(.50,.80,lt)+.5*ed+fr*.3+dot(rf,vec3(.33))*.25+wet*inn*.3,0.,1.));}`;
+/* the seven bubbles are seven small dots, so the liquid need not look for them in every spot */
+const GLASS_BV='attribute float s;uniform float px;varying float z;void main(){vec4 q=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*q;gl_PointSize=s*px/-q.z;z=step(.001,s);}';
+const GLASS_BF='precision mediump float;varying float z;void main(){vec2 q=(gl_PointCoord-.5)*2.3;float e=length(q);if(e>1.15||z<.5)discard;vec3 c=vec3(1.,.62,.72)*smoothstep(1.15,1.,e)*(smoothstep(.45,1.,e)*.5+.05)+vec3(.7)*smoothstep(.42,.15,length(q-vec2(.35,-.4)));gl_FragColor=vec4(sqrt(c)*.62,0.);}';
+/* the light of G_STUDIO as a picture: across = how far to the front, up = height. Kept as a fourth root, so the bright lamps fit in 8 bits */
+function glassEnv(T){const w=256,h=128,d=new Uint8Array(w*h*4),k=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=Math.acos(Math.max(-1,Math.min(1,(i+.5)/w*2-1))),y=(j+.5)/h*2-1,
+  f=k(1.2,.72,a)*k(-.95,.05,y)*k(.95,.35,y)*(.62+.3*k(.2,.8,a)+.2*y),u=k(.4,.62,y)*k(.99,.8,y)*k(2.3,1.1,a)*1.5+k(.1,.03,Math.abs(a-1.62))*k(-.75,-.35,y)*k(.8,.5,y)*2.1,l=k(-.55,-.8,y)*k(-1,-.86,y)*.3,o=(j*w+i)*4;
+  [.055+.95*f+u+.9*l,.055+.975*f+.99*u+.95*l,.066+1.04*f+.97*u+1.05*l].forEach((v,c)=>d[o+c]=Math.round(255*Math.min(1,(Math.max(0,v)**2.2*1.15/12)**.25)));d[o+3]=255}
+  const t=new T.DataTexture(d,w,h,T.RGBAFormat);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t}
+/* builds the glass medal inside the medal's own group. fa and bk are the logo for the front and for the back. Both stand in the middle of the glass, and only the one that faces you is shown */
+function glassLogo(T,M,cam,shTex,fa,bk,gold){const G_=new T.Group(),U={C:{value:new T.Vector3()},U:{value:new T.Vector3(0,1,0)},W:{value:new T.Matrix3()},t:{value:0},am:{value:0},lt:{value:0},E:{value:shTex},A_:{value:new T.Vector3(1,0,0)},L:{value:new T.Vector3()},S:{value:glassEnv(T)}},
+  mt=(f,d)=>new T.ShaderMaterial({vertexShader:GLASS_V,fragmentShader:f,uniforms:U,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,depthWrite:d,extensions:{derivatives:true}}),g=new T.SphereGeometry(1,72,40);g.rotateX(Math.PI/2);g.scale(1.68,1.68,.36);
+  {const p=g.attributes.position,n=g.attributes.normal,v=new T.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i)/2.8224,p.getY(i)/2.8224,p.getZ(i)/.1296).normalize();n.setXYZ(i,v.x,v.y,v.z)}}
+  [[g,mt(GLASS_LENS,false)],0,[g,mt('#define FRONT\n'+GLASS_LENS,false)],[new T.TorusGeometry(1.76,.185,28,160),mt(GLASS_RIM,true)]].forEach((x,i)=>{if(!x)return;const m=new T.Mesh(...x);m.renderOrder=i+1;G_.add(m)});
+  G_.add(new T.Mesh(new T.TorusGeometry(1.93,.05,14,200),gold));bk.rotation.y=Math.PI;for(const e of[fa,bk]){e.traverse(o=>{o.renderOrder=2});G_.add(e)}M.add(G_);
+  const bp=new Float32Array(21),bs=new Float32Array(7),bg=new T.BufferGeometry(),bu={px:{value:1}};bg.setAttribute('position',new T.BufferAttribute(bp,3));bg.setAttribute('s',new T.BufferAttribute(bs,1));
+  {const m=new T.Points(bg,new T.ShaderMaterial({vertexShader:GLASS_BV,fragmentShader:GLASS_BF,uniforms:bu,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor}));m.frustumCulled=false;m.renderOrder=1.5;G_.add(m)}
+  const rt=new T.Vector3(),fr_=x=>x-Math.floor(x),bub=h=>{const u=U.U.value,t=U.t.value;rt.set(u.y,-u.x,0).normalize();for(let j=0;j<7;j++){const a=-1.3+2.23*fr_(j*.37+t*(.035+.012*(j%3))),b=-(Math.sin(j*2.4)*1.02+.04*Math.sin(t*1.3+j)),x=u.x*a+rt.x*b,y=u.y*a+rt.y*b,z=u.z*a+.05*Math.sin(j*5);bp.set([x,y,z],j*3);bs[j]=(x*x+y*y)/2.31+z*z/.073>.86?0:.022+.020*fr_(j*.61)}bg.attributes.position.needsUpdate=bg.attributes.s.needsUpdate=true;bu.px.value=h*1.15*cam.projectionMatrix.elements[5]*M.scale.x};
+  const m4=new T.Matrix4(),q=new T.Quaternion(),up=new T.Vector3(),s={x:0,v:0,am:0,left:0,at:0},me={on:false,shown:false,show(v){G_.visible=me.shown=!!v;me.on=false;s.x=s.v=s.am=s.left=0},
+  /* the liquid stays level in the room and swings like a weight on a spring when the medal is turned, thrown or tilted. About 2 seconds after the last touch it lies still */
+  step(dt,o,move,h){if(!G_.visible)return;const w=performance.now(),ms=Math.min(500,w-s.at);s.at=w;if(still.matches||calmOn()){s.x=s.v=s.am=s.left=0}else{if(move||Math.hypot(o.wx,o.wy,o.wz)>.02)s.left=2e3;else s.left=Math.max(0,s.left-ms);const k=Math.min(1,s.left/1200);
+      if(k){s.v=(s.v+(-s.x*.020-o.vx*.10+o.wz*.10+o.wy*.085)*dt)*.955**dt;s.x=Math.max(-.6,Math.min(.6,s.x+s.v*dt))*(1-(1-k)*.1);const e=k*Math.min(1,Math.abs(s.v)*9+Math.hypot(o.wx,o.wy,o.wz)*3.2);s.am+=(e-s.am)*Math.min(1,(e>s.am?.15:.03)*dt);s.am*=1-(1-k)*.1;U.t.value+=dt/60*k}else s.x=s.v=s.am=0}
+    me.on=s.left>0;U.am.value=s.am;U.lt.value=document.documentElement.dataset.look==='light'?1:0;M.updateMatrixWorld(true);U.C.value.copy(cam.position).applyMatrix4(m4.copy(M.matrixWorld).invert());U.W.value.setFromMatrix4(m4.makeRotationFromQuaternion(M.quaternion));
+    const f=up.set(0,0,1).applyQuaternion(M.quaternion).dot(cam.position)-up.dot(M.position)>0;fa.visible=f;bk.visible=!f;U.U.value.copy(up.set(s.x-tltX()*.3,1,0).normalize().applyQuaternion(q.copy(M.quaternion).invert()));U.A_.value.copy(U.U.value).cross(up.set(.02,.03,1)).normalize();U.L.value.set(-.45,.65,.6).normalize().applyQuaternion(q);bub(h)}};
+  return me}
+/* ---- Settings, Look ---- */
+$('lookB').closest('.sc').querySelector('.cols').insertAdjacentHTML('afterend','<div id="lgM"></div>');
+function lgSeg(){const e=$('lgM');if(!e)return;const n=Math.min(10,duels());e.innerHTML=lgOwn()?`<p class="lgT">Logo medal</p>${seg([['0','Gold'],['1','Liquid glass']],lgGlass()?'1':'0',v=>`data-lg="${v}"`,'Logo medal')}`
+  :`<div class="line"><span>Logo medal</span><span class="mut">Gold</span></div><p class="mut lgL">Finish 10 1v1s to unlock liquid glass. ${n}\u00a0of\u00a010\u00a0done.</p><div class="trk"><u style="width:${n*10}%"></u></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lg]');if(!t||!lgOwn())return;stPut(LGK,t.dataset.lg==='1'?'1':'0');lgSeg();$('lgM').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});try{M3?.glass(lgGlass())}catch(x){console.warn(x);M3?.glass(false)}});
+{const v0=setv;setv=function(){v0();lgSeg()};/* another player on this phone, or a restored save: the medal follows what that player owns */const h0=home;let was=null;home=function(){h0();const g=lgGlass();if(g!==was){was=g;try{M3?.glass(g)}catch(e){M3?.glass(false)}}};
+ const i0=inspect;inspect=function(k,f){i0(k,f);if(k==='LH'&&holds(k))$('medT').querySelector('.mut')?.insertAdjacentHTML('beforebegin','<p class="mut">It also unlocks a liquid glass logo for Play, in Settings under Look.</p>')}}
+lgSeg();document.head.append(Object.assign(document.createElement('style'),{textContent:`#lgM{display:grid;gap:10px}#lgM p{margin:0}#lgM .lgL{text-align:start;padding:0}`}));
 /* Motion. Each move is a spring worked out ahead and given to the browser as one animation of translate, scale, rotate or opacity.
    So nothing is laid out again while it runs, no timer stays behind, and a move can be re-aimed from where it is, at the speed it has.
    Times in the comments are ms after the tap, the same as in the timing table the sounds and touches use ---- */
@@ -7781,6 +7904,42 @@ try{const k=sessionStorage.getItem('wr-sg');if(k){sessionStorage.removeItem('wr-
 document.head.append(Object.assign(document.createElement('style'),{textContent:`.sgX{display:none!important}:is(#setup,#me) .line:has(>h1){gap:12px}.sgB{flex:none}.sgB[hidden]{display:none}.sgO h1{flex:1;min-width:0;font-size:27px;line-height:1.15}#setup.sgO .line>.upB:not(.sgB),#me.sgO :is(#acS,#acN){display:none}#wkP .wkb:not(:has(b:not(:empty))){display:none}
 .sgA{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:14px 16px;border-radius:26px;color:var(--ink)}.sgA[hidden]{display:none}.sgA>span:nth-child(2){flex:1;min-width:0}.sgA b{display:block;font-size:19px;overflow:hidden;text-overflow:ellipsis}.sgA small{display:block;font-size:14px;color:var(--mut);font-weight:500}.sgP{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--fill)}.sgP>*{width:52px!important;height:52px!important;margin:0!important}.sgP>svg.i{width:28px!important;height:28px!important}
 #sgQ{padding:16px 18px}#sgQ .line{min-height:44px;font-weight:600}.sgD{position:static!important;flex:none}#sgLeg{margin:0;padding:0 4px;grid-column:1/-1}#setup>.col{gap:16px}#skD>summary{display:none}`}));
+/* ---- Reviews, ideas and problems ----
+   One sheet with three pages. All of it goes to the admin's dashboard, and the answer comes back as a message and under what was sent. Needs server step 24: an older server answers 404, then it says so.
+   What could not be sent waits on the device and goes out later */
+const FB={k:1,s:0,t:{1:'',2:'',3:''},mine:null,busy:0,saw:0},FBN=[,'Review','Idea','Problem'],FBS={open:'Sent',plan:'Planned',done:'Done',no:'Read'},FBW=[,'Bad','Not great','Okay','Good','Great'],FBH=[,['What do you like, and what not?','Optional'],['What should Ward Rush be able to do?','For example: what you miss most while you revise'],['What went wrong, and where?','For example: the page, and what you tapped last']];
+const fbLn=t=>[...t.trim()].length,fbQ=()=>lsG('wr-fbq',[]).filter(r=>Array.isArray(r)&&r[0]>0&&r[0]<4),fbS='M12 2.800l2.800 5.900 6.400.800-4.700 4.400 1.200 6.400L12 17.200l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.800z';
+function fbOpen(k){if(k)FB.k=k;if(!A?.t){sheet('<h2>Reviews and ideas</h2><p>Log in first, so your answer finds you.</p><button class="go" data-a="idform">Log in or make an ID</button><button class="soft" data-a="hide">Close</button>');return}
+  sheet('<h2>Reviews and ideas</h2><p class="mut">This goes straight to the person who makes Ward Rush. Other players don\'t see it.</p><div id="fbB"></div><div id="fbM"></div><button class="soft" data-a="hide">Close</button>');fbDraw();fbMine();fbFlush().then(()=>fbGet())}
+function fbDraw(){const k=FB.k,h=FBH[k];$('fbB').innerHTML=seg([[1,FBN[1]],[2,FBN[2]],[3,FBN[3]]],k,v=>`data-fb="k:${v}"`,'What you want to send')+(k===1?`<div class="fbS" role="radiogroup" aria-label="Stars">${[1,2,3,4,5].map(n=>`<button role="radio" aria-checked="${FB.s===n}" tabindex="${(FB.s||1)===n?0:-1}" class="${n<=FB.s?'on':''}" data-fb="s:${n}" aria-label="${n} ${n===1?'star':'stars'}, ${FBW[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${fbS}"/></svg></button>`).join('')}</div><p class="fbW" id="fbW" aria-hidden="true">${FBW[FB.s]||'Tap a star'}</p>`:'')+`<label class="rpN">${h[0]}<small class="mut">${h[1]}</small><textarea id="fbT" rows="4" maxlength="1000"></textarea></label><button class="go" data-fb="go:"></button>`;
+  const t=$('fbT');t.value=FB.t[k];t.oninput=()=>{FB.t[k]=t.value;fbGo()};fbGo()}
+const fbR=()=>Array.isArray(FB.mine)&&FB.mine.find(m=>m.k===1);
+function fbGo(){const b=$('sheetB').querySelector('[data-fb="go:"]');if(!b)return;b.disabled=!!FB.busy||(FB.k===1?!FB.s:fbLn(FB.t[FB.k])<3);b.textContent=FB.busy?'Sending':FB.k===1&&fbR()?'Update my review':'Send'}
+/* what this player sent, with the answer */
+function fbMine(){const e=$('fbM');if(!e)return;const q=fbQ().filter(r=>r[4]===A?.n),L=Array.isArray(FB.mine)?FB.mine:[];if(!q.length&&!L.length){e.innerHTML='';return}
+  const it=(k,s,t,st,d,re)=>`<li><span class="fbH"><b>${FBN[k]}${s?` <i aria-label="${s} of 5 stars">${'★'.repeat(s)}<u>${'★'.repeat(5-s)}</u></i>`:''}</b><small class="fbP ${st==='plan'||st==='done'?'on':''}">${d}</small></span>${t?`<p>${escT(t)}</p>`:''}${re?`<p class="fbA"><b>Answer</b> ${escT(re)}</p>`:''}</li>`;
+  e.innerHTML=`<h3>What you sent</h3><ul class="fbL">${q.map(r=>it(r[0],r[1],r[2],'','Waiting for internet','')).join('')}${L.map(m=>it(m.k,m.s,m.t,m.st,`${FBS[m.st]||'Sent'}, ${dSh(m.at)}`,m.re)).join('')}</ul>`}
+async function fbGet(){const w=A?.t;if(!w)return;const r=await call('wr_feedback',{p_token:w});if(A?.t===w&&Array.isArray(r.mine))fbGot(r.mine)}
+function fbGot(L){const f=!Array.isArray(FB.mine);FB.mine=L.filter(m=>FBN[m.k]&&typeof m.t==='string');const r=fbR();if(f&&r&&!FB.s&&!FB.t[1]){FB.s=r.s;FB.t[1]=r.t;if($('fbB')&&FB.k===1&&document.activeElement?.id!=='fbT')fbDraw()}fbMine();fbGo()}
+const fbSend=(r,w)=>call('wr_feedback',{p_token:w,p_k:r[0],p_s:r[1]||null,p_t:r[2],p_ver:r[3]});
+/* one run at a time. A row the server does not take stays and does not hold up the others. After a change of player nothing more is sent or shown */
+const fbDrop=f=>lsS('wr-fbq',fbQ().filter(x=>!f(x)));
+let fbF=null;function fbFlush(){return fbF||=(async()=>{const w=A?.t,n=A?.n;if(!w)return;for(const r of fbQ()){if(r[4]!==n)continue;const a=await fbSend(r,w),k=JSON.stringify(r);if(!a.error)fbDrop(x=>JSON.stringify(x)===k);if(A?.t!==w||a.error==='session'||a.error&&navigator.onLine===false)return;if(a.mine)fbGot(a.mine)}})().catch(()=>{}).finally(()=>{fbF=null})}
+async function fbDo(){const k=FB.k,w=A?.t;if(FB.busy||!w||(k===1?!FB.s:fbLn(FB.t[k])<3))return;const r=[k,k===1?FB.s:0,FB.t[k].trim(),VER,A.n];FB.busy=1;fbGo();await fbF;if(A?.t!==w){FB.busy=0;return}const a=await fbSend(r,w);FB.busy=0;if(A?.t!==w)return;
+  if(a.error&&a.error!=='net'){toast(a.error==='day'?'That is a lot for one day. Try again tomorrow':a.error==='session'?'Log in again to send it':'That did not work. Try again');fbGo();return}
+  if(k===1)fbDrop(x=>x[0]===1&&x[4]===A.n); // a newer review takes the place of one that still waits
+  if(a.error)lsS('wr-fbq',[...fbQ(),r].slice(-20));if(k>1&&FB.t[k].trim()===r[2])FB.t[k]='';if(a.mine)fbGot(a.mine);buzz('lock');toast(a.error?'Saved. It goes out when you are online':k===1&&r[1]>3?'Thank you! That means a lot':'Thank you! You get a message when there is an answer');if($('fbB')){fbDraw();fbMine()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-fb]');if(!t)return;const[c,v]=t.dataset.fb.split(':');if(c==='open')fbOpen(+v||0);else if(c==='k'){FB.k=+v;fbDraw();$('sheetB').querySelector(`[data-fb="k:${v}"]`).focus({preventScroll:true})}else if(c==='s')fbStar(+v);else if(c==='go')fbDo()});
+function fbStar(n){FB.s=n;$('sheetB').querySelectorAll('.fbS button').forEach((b,i)=>{b.classList.toggle('on',i<n);b.setAttribute('aria-checked',i===n-1);b.tabIndex=i===n-1?0:-1});$('fbW').textContent=FBW[n];buzz('tick');fbGo()}
+document.addEventListener('keydown',e=>{if(!e.target.closest?.('.fbS'))return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const n=Math.max(1,Math.min(5,(FB.s||0)+d));fbStar(n);$('sheetB').querySelectorAll('.fbS button')[n-1].focus()});
+/* the way in: a row on the first page of Settings. A message about it opens the sheet */
+$('sgL-setup').insertAdjacentHTML('beforebegin',`<div class="glass rwL" id="fbE"><button class="rw" data-fb="open:"><span class="rwI" style="background:linear-gradient(180deg,#1f9d64,#0f5a38)">${ico('M4 5h16v11H10l-4.500 4v-4H4zM8.500 9.500h7M8.500 12.500h4')}</span><span>Reviews and ideas<small>Rate the app, ask for a feature, report a problem</small></span>${CHEV}</button></div>`);$('fbE').dataset.sg='';
+{const c0=clTo;clTo=function(u){if(String(u||'').split(':')[0]==='feed'){fbOpen();return}c0(u)}}
+{const c0=clInbox;clInbox=async function(){await c0();fbFlush()}}
+{const i0=idView;let n=A?.n;idView=function(){if(A?.n!==n){n=A?.n;if($('fbB')&&$('sheet').open)$('sheet').close();FB.mine=null;FB.s=0;FB.t={1:'',2:'',3:''}}i0()}}
+document.head.append(Object.assign(document.createElement('style'),{textContent:`.fbS{display:flex;justify-content:center;gap:4px}.fbS button{width:54px;height:54px;padding:7px;display:grid;border-radius:50%;background:none;touch-action:manipulation}.fbS svg{width:40px;height:40px;fill:var(--fill);stroke:var(--mut);stroke-width:1.400;stroke-linejoin:round;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}.fbS .on svg{fill:#ffb627;stroke:#b06f00}.fbS button:active svg{transform:scale(.86)}.fbW{text-align:center;font-weight:700;margin:-6px 0 0}
+#fbB,#fbM{display:grid;gap:14px}#fbM:empty{display:none}#fbM h3{margin:8px 0 0;font-size:18px}#fbT{width:100%;box-sizing:border-box;border-radius:16px;padding:12px 14px;background:var(--well);color:var(--ink);border:0;box-shadow:var(--wellr);font:inherit;font-size:16px;resize:vertical;min-height:104px}
+.fbL{list-style:none;margin:0;padding:0;display:grid;gap:10px}.fbL li{padding:14px 16px;border-radius:18px;background:var(--fill);display:grid;gap:6px}.fbL p{margin:0;white-space:pre-line;overflow-wrap:anywhere}.fbH{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.fbH i{font-style:normal;color:#d98a00;letter-spacing:1px}.fbH i u{text-decoration:none;opacity:.25}html[data-look=dark] .fbH i{color:#ffc040}.fbP{color:var(--mut);font-size:14px;white-space:nowrap}.fbP.on{color:var(--ink);font-weight:700}.fbA{border-inline-start:3px solid var(--hot);padding-inline-start:10px}`}));
 /* ---- How it works ----
    One short guide for each tab and one for the study planner. It opens by itself the first time a player is there, and the round ? button on the page shows it again.
    S.hw holds the letters of the guides that were seen, so it follows the player ID: p Play, s Store, c Cards, n News, m Stats, t Settings, l planner.
