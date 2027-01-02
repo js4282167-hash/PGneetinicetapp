@@ -2368,6 +2368,16 @@ let tapAt=null;document.addEventListener('pointerdown',e=>{tapAt=[e.clientX,e.cl
 function hitFx(big,el,combo=1,k=eq('hit')){if(k==='std')return false;const[x,y]=big||!tapAt?mid(el):tapAt;burst(k,x,y,big,big?.92+Math.min(combo,8)*.05:1);if(big&&(k==='asys'||k==='gen')&&!still.matches)setTimeout(()=>$('ses').animate([0,-9,8,-6,4,0].map((v,i)=>({transform:`translate(${v}px,${i%2*4}px)`})),{duration:380}),k==='gen'?740:840);return true}
 function okFx(el,combo){const k=eq('hit');if(!hitFx(1,el,combo))return false;buzz('s_'+k);sfx(k,2**(Math.min(combo-1,9)/12));return true}
 function sfx(k,u=1){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();SFX[k](u)}catch(e){}}
+/* The skins. There are more than 500, so nothing is drawn before it is needed: a shelf gets its first tiles when it comes near the screen and more while it is moved sideways.
+   All of them at once took so much memory that the phone closed the app */
+const SKN={},SKP=8;let skIO=null;
+const skList=c=>[{id:'std',cat:c,n:STD[c],r:-1},...ITEMS.filter(i=>i.cat===c&&(vis(i)||adAll())).sort((a,b)=>!!b.ev-!!a.ev)];
+function skMore(e,to){const c=e.dataset.skc,L=skList(c),n=e.childElementCount;if(n>=L.length||to<=n)return;/* an admin sees every edition, also those whose colours are not loaded yet */evLook(L.slice(n,to));e.insertAdjacentHTML('beforeend',L.slice(n,to).map(tile_).join(''));SKN[c]=[e.childElementCount,e.scrollLeft];fill()}
+const evLook=L=>{const n=peek.size;for(const i of L)if(i?.ev)peek.add(i.ev);if(peek.size>n)evCss()};
+function skShelves(){const h=$('skins');skIO?.disconnect();for(const e of h.querySelectorAll('.shelf'))if(e.childElementCount)SKN[e.dataset.skc]=[e.childElementCount,e.scrollLeft];
+  h.innerHTML=Object.keys(CAT).map(c=>{const A=ITEMS.filter(i=>i.cat===c);return`<div class="line"><h3>${CAT[c]}</h3><span class="mut">${A.filter(i=>ownS(i.id)).length} of ${A.filter(i=>vis(i)||adAll()).length}</span></div><div class="shelf" data-skc="${c}"></div>`}).join('');
+  skIO=new IntersectionObserver(E=>{for(const x of E){const e=x.target;if(!x.isIntersecting||e.childElementCount)continue;const[n,l]=SKN[e.dataset.skc]||[SKP,0];skMore(e,Math.max(SKP,Math.min(n,40)));e.scrollLeft=l}},{root:$('store'),rootMargin:'200px 0px'});
+  const on=h.getClientRects().length;for(const e of h.querySelectorAll('.shelf')){/* drawn before: again at once, so nothing blinks */const o=on&&SKN[e.dataset.skc];if(o){skMore(e,Math.max(SKP,Math.min(o[0],40)));e.scrollLeft=o[1]}skIO.observe(e);e.addEventListener('scroll',()=>{if(e.scrollLeft+e.clientWidth*2>e.scrollWidth)skMore(e,e.childElementCount+SKP)},{passive:true})}}
 /* store page */
 const tag=r=>`<span class="rar" style="--rc:${RCOL[r]}">${RAR[r]}</span>`;
 const cslotS=k=>{const u=shots['bxls'+k];return`<img class="mdl bx" data-k="bxls${k}" alt="" ${u?`src="${u}"`:''}>`};
@@ -2375,7 +2385,7 @@ const cslot=k=>{const u=shots['box'+k];return`<img class="mdl bx" data-k="box${k
 function store(){
   scene(artOf('All',today()+3));dress();$('bal').innerHTML=`${nf(bal())} XP`;$('bal').setAttribute('aria-label',`${nf(bal())} XP to spend. How XP works`);
   stoTop();$('evs2').innerHTML=live().map(banner).join('');crates_();kitCard();
-  $('skins').innerHTML=Object.keys(CAT).map(c=>`<div class="line"><h3>${CAT[c]}</h3><span class="mut">${ITEMS.filter(i=>i.cat===c&&ownS(i.id)).length} of ${ITEMS.filter(i=>i.cat===c&&(vis(i)||adAll())).length}</span></div><div class="shelf">${[{id:'std',cat:c,n:STD[c],r:-1},...ITEMS.filter(i=>i.cat===c&&(vis(i)||adAll())).sort((a,b)=>!!b.ev-!!a.ev)].map(tile_).join('')}</div>`).join('');
+  skShelves();
   storeRows();fill();
 }
 const look=i=>i.cat==='cat'?catLook(i):i.cat==='hit'?`<span class="sw_ hs" data-hit="${i.id}"><span class="opt"><i>A</i></span></span>`:i.cat==='card'?`<span class="sw_" data-card="${i.id}"><span class="fcard mini"><b>Aa</b></span></span>`:i.cat==='track'?`<span class="sw_ tk" style="--rc:${RCOL[i.r]||'#fff'}">${[5,9,14,8,16,11,6].map(h=>`<u style="height:${h*2.6}px"></u>`).join('')}</span>`:i.cat==='arena'?`<span class="sw_ ar" data-arena="${i.id}"><i>VS</i></span>`:`<span class="sw_ ti" style="--rc:${RCOL[i.r]||'#fff'}">${i.id==='std'?'–':i.n}</span>`;
@@ -2384,7 +2394,7 @@ const adAll=()=>{try{return!!A?.t&&(adOn()||localStorage.getItem('wr-full')===A.
 const has=i=>i.id==='std'||ownS(i.id);
 const tile_=i=>`<button class="skin ${i.r<0?'':'rt r'+i.r} ${has(i)?'':'lk'}" data-skin="${i.cat}:${i.id}" style="--rc:${RCOL[i.r]||'#ffffff66'}" ${eq(i.cat)===i.id?'aria-current="true"':''}>${look(i)}<b>${i.n}</b><small>${eq(i.cat)===i.id?'In use':i.r<0?'Standard':RAR[i.r]+(i.y?' '+i.y:'')}</small></button>`;
 const demo=i=>i.cat==='cat'?catDemo(i):i.cat==='hit'?`<div data-hit="${i.id}" class="dark demo"><button class="opt" data-try="${i.id}"><i>A</i><span>Tap me</span></button></div>`:i.cat==='card'?`<div class="demo" data-card="${i.id}"><div class="fcard big_"><div class="face"><p class="was">Which nerve is injured in a mid-shaft humerus fracture?</p><div class="a"><b>Radial nerve</b>, causing wrist drop</div></div><div class="hint">Your flashcards look like this</div></div></div>`:i.cat==='track'?`<button class="soft" data-hear="${i.id}">Play a sample</button>`:i.cat==='arena'?`<div class="demo arD" data-arena="${i.id}">${i.id==='std'?'':`<button class="soft" data-try="${i.f}">Land a hit</button>`}<i>VS</i></div>`:`<p class="big" style="color:${RCOL[i.r]||'inherit'}">${i.id==='std'?'No title':i.n}</p>`;
-function skin(c,id){const i=id==='std'?{id,cat:c,n:STD[c],r:-1,d:c==='cat'?BREED.std.d_+' Temper: Sassy.':c==='track'?'Each subject plays its own music.':'The look you started with.'}:IT.get(id),on=eq(c)===id,from=id==='std'?'':Object.keys(BOX).filter(b=>BOX[b].odds[i.r]&&pool_(b,i.r).includes(i)).map(b=>BOX[b].n).join(' or ');
+function skin(c,id){evLook([IT.get(id)]);const i=id==='std'?{id,cat:c,n:STD[c],r:-1,d:c==='cat'?BREED.std.d_+' Temper: Sassy.':c==='track'?'Each subject plays its own music.':'The look you started with.'}:IT.get(id),on=eq(c)===id,from=id==='std'?'':Object.keys(BOX).filter(b=>BOX[b].odds[i.r]&&pool_(b,i.r).includes(i)).map(b=>BOX[b].n).join(' or ');
   sheet(`<div class="line"><h2>${i.n}</h2>${i.r<0?'':tag(i.r)}</div><p>${i.d}</p>${demo(i)}${still.matches&&c!=='track'&&c!=='title'?'<p class="mut sm">Reduce Motion is on in your phone settings, so effects stay still. Turn it off to see them move.</p>':''}${has(i)?`<button class="go" data-eq="${c}:${id}" ${on?'disabled':''}>${on?'In use':'Use this'}</button>`:`<p class="mut">${i.how?`How to earn it: ${i.how}`:'Found in: '+from}${i.ev?` capsule${isLive(i.ev)?'':', when the event is on'}`:''}</p>`}<button class="soft" data-a="hide">Close</button>`)}
 function odds(k){const b=BOX[k],t=best_(k);sheet(`<h2>${b.n}${b.ev?' capsule':''}</h2><p>One skin in every capsule. You never get one you already own until you have all of that rarity. After that you get XP instead.</p>${b.odds.map((o,r)=>o?`<div class="odd"><div class="line">${tag(r)}<b>${o}%</b></div><p>${pool_(k,r).map(i=>`${S.own.includes(i.id)?'✓ ':''}${i.n}`).join(', ')}</p></div>`:'').join('')}<p class="mut">${anR(RAR[t]).replace('a','A')} skin is guaranteed within ${b.cap} capsules. You have opened ${S.pity[k]||0} since the last one.</p><button class="soft" data-a="hide">Close</button>`)}
 /* trading medals. Mythics stay yours */
@@ -2535,14 +2545,14 @@ function evPoint(){for(const{E}of live()){const s=S.ev[E.key]=S.ev[E.key]||{p:0,
 const evMedal=k=>{const E=EB.get(k.slice(3));if(!E)return;const e=E.e;return{k,n:`${e.n} ${E.y}`,d:`Collected all six ${e.n} ${E.y} skins. No later year can earn it.`,s:[6,0,8,0][EVS.indexOf(e)%4],w:[0,8,0,6][EVS.indexOf(e)%4],a:[0,.07,0,.09][EVS.indexOf(e)%4],m:h3(trim(E.y)[1]),e:h3(e.c[1]),c:h3(e.c[2]),p:e.g,my:1,t:''}};
 function evAward(){for(const E of EB.values()){const k='ev:'+E.key;if(!S.bad.includes(k)&&E.ids.every(i=>S.own.includes(i))){S.bad.push(k);S.got[k]=today();won.push(k)}}}
 /* styles for the editions someone can see right now */
+const evHas=new Set();
 function evCss(){
-  let s=document.getElementById('evS');if(!s){s=document.createElement('style');s.id='evS';document.head.append(s)}
-  const L=new Set(live().map(x=>x.E.key));for(const i of S.own)if(IT.get(i)?.ev)L.add(IT.get(i).ev);for(const k of peek)L.add(k);const id=[...L].join();if(s.dataset.k===id)return;s.dataset.k=id;
-  s.textContent=[...L].map(key=>EB.get(key)).filter(Boolean).map(({e,y,k,key})=>{const[a,b,c,d]=e.c,T=trim(y)[1],lum=h=>rgb(h).reduce((s,v,i)=>s+v*[.3,.59,.11][i],0),hot=lum(c)>.45?c:'#fff',tl=tile2(e.g,c,.13);
+  const L=new Set(live().map(x=>x.E.key));for(const i of S.own)if(IT.get(i)?.ev)L.add(IT.get(i).ev);for(const k of peek)L.add(k);/* each edition once, in a sheet of its own, so a new one never makes the browser read the others again */const N=[...L].filter(k=>!evHas.has(k));if(!N.length)return;for(const k of N)evHas.add(k);const s=document.createElement('style');document.head.append(s);
+  s.textContent=N.map(key=>EB.get(key)).filter(Boolean).map(({e,y,k,key})=>{const[a,b,c,d]=e.c,T=trim(y)[1],lum=h=>rgb(h).reduce((s,v,i)=>s+v*[.3,.59,.11][i],0),hot=lum(c)>.45?c:'#fff',tl=tile2(e.g,c,.13);
    const arena=`${tile2(e.g,c,.16,90)},radial-gradient(circle at 50% 45%,${c}55,transparent 52%),linear-gradient(115deg,${a} 0 20%,color-mix(in srgb,${b} 62%,${a}) 49.3%,${T} 49.3% 50.4%,color-mix(in srgb,${d} 62%,${a}) 50.4%,${a} 88%)`;
    return`[data-hit="${k}-h"]{--obg:${tile2(e.g,c,.22,44)} right center/44px 44px padding-box,linear-gradient(100deg,${a},color-mix(in srgb,${b} 34%,${a})) padding-box,linear-gradient(90deg,${b},${c},${d},${b}) border-box;--osz:44px 44px,auto,300% 100%;--obd:2px solid transparent;--oan:slide 3s linear infinite;--osh:0 0 14px ${b}88;--oib:linear-gradient(145deg,${c},${b});--oic:${lum(c)>.45&&lum(b)>.25?'#14091f':'#fff'}}
 [data-hit="${k}-u"]{--obg:linear-gradient(100deg,transparent 38%,${c}88 50%,transparent 62%) padding-box,${tile2(e.g,c,.3,52)} padding-box,linear-gradient(100deg,${a},color-mix(in srgb,${b} 48%,${a}),${a}) padding-box,linear-gradient(90deg,${T},${b},${c},${d},${T}) border-box;--osz:300% 100%,52px 52px,auto,300% 100%;--obd:3px solid transparent;--oan:slide4 2.2s linear infinite;--osh:0 0 28px ${b},inset 0 0 18px ${c}66;--oib:conic-gradient(${c},${b},${d},${c});--oic:#fff}
-[data-card="${k}-c"]{--cbg:${tl} padding-box,radial-gradient(circle at 80% 0,color-mix(in srgb,${b} 60%,transparent),transparent 58%) padding-box,linear-gradient(160deg,color-mix(in srgb,${b} 22%,${a}),${a}) padding-box,linear-gradient(120deg,${T},${b},${c},${d},${T}) border-box;--cink:#fff;--cmut:#e9e2ef;--chot:${hot};--cbd:4px solid transparent;--csh:0 0 30px ${b}77,0 18px 40px -14px #000;--csz:auto,auto,auto,300% 100%;--can:slide5 7s linear infinite}
+[data-card="${k}-c"]{--cbg:${tl} padding-box,radial-gradient(circle at 80% 0,color-mix(in srgb,${b} 60%,transparent),transparent 58%) padding-box,linear-gradient(160deg,color-mix(in srgb,${b} 22%,${a}),${a}) padding-box,linear-gradient(90deg,${T},${b},${c},${d},${T}) border-box;--cink:#fff;--cmut:#e9e2ef;--chot:${hot};--cbd:4px solid transparent;--csh:0 0 30px ${b}77,0 18px 40px -14px #000;--csz:auto,auto,auto,300% 100%;--can:slide5 7s linear infinite}
 [data-arena="${k}-a"]{--arena:${arena};--h1:linear-gradient(${c},${b});--h2:linear-gradient(#fff,${d});--vsc:${hot}}
 [data-ev="${key}"]{--ea:${a};--eb:${b};--ec:${hot};--ed:${d};--et:${T};--ebg:${tile2(e.g,c,.2,84)},radial-gradient(circle at 85% 10%,color-mix(in srgb,${b} 85%,transparent),transparent 60%),radial-gradient(circle at 0 100%,color-mix(in srgb,${d} 70%,transparent),transparent 55%),linear-gradient(${a},${a})}`}).join('\n');
 }
@@ -4093,7 +4103,7 @@ const draw1=draw;draw=function(){draw1();if(G?.set&&G.mode==='cards'){const b=$(
 /* Versions count 0.2.5, 0.2.6 and so on since 26 December 2026. Before that they were 1.x and 2.x, which a comparison would take for newer, so 0.x always wins over them.
    App version and the Update button. Raise VER for every release: build.sh writes it to www/version.json, and older copies of the app see the change there.
    Web app: updates itself. Phone apps: can only point to the new file. On claude.ai the page is always the newest one. */
-const VER='0.9.8',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
+const VER='0.9.10',HOME='https://js4282167-hash.github.io/PGneetinicetapp/',UP={v:'',at:0};
 const newerV=(a,b)=>{const[x,y]=[a,b].map(v=>{const n=String(v).split('.').map(Number);if(!n[0])n[0]=99;return n});for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
 const upPaint=()=>{const on=!!UP.v;for(const b of document.querySelectorAll('.upB'))b.classList.toggle('on',on);$('upH').hidden=!on;$('verT').textContent=on?`Version ${UP.v} is ready. You have ${VER}`:`You have version ${VER}`;$('upBt').textContent=on?'Update now':'Check for updates'};
 async function upCheck(){if(!OWN)return'claude';if(!navigator.onLine)return'off';
@@ -6449,6 +6459,8 @@ gdWait();
    Newest first. The build stops if the first entry is not the version in update.js, so every update needs its own lines here. Settings shows it again */
 /* a third value: 1 needs the server, 2 also needs notifications */
 const WN=[
+ ['0.9.10',[['Small fixes','The skin tiles in the Store load their colours properly.']]],
+ ['0.9.9',[['Skins open safely','The Skins page is much lighter now, so it no longer makes the phone close the app. If the app ever stops, it opens on Play again.']]],
  ['0.9.8',[['Quiet Hours','A focus timer under Practice. Your kitten naps while you study, and each session knits a square for your quilt in Stats.'],['Your notes, in Ward Rush','Open PDFs, Goodnotes, Notability, Samsung Notes, Word and Notion files, and try writing on them free for 7 days. Scribble is on the Cards tab.'],['Made for a stylus','Pressure, a pencil that shades when you tilt it, palm rest, and the side button rubs out. Tap with two fingers to undo.'],['Fixes','Colours are back in Draw, past-question filters stay on Play, and profile pictures show on older phones.']]],
  ['0.9.6',[['A new medal: Liquid Heart','Finish 10 1v1s, win or lose. Matches you have already played count, also those against the computer.'],['A glass logo','Liquid Heart also unlocks a liquid glass medal for Play. Choose it in Settings, under Look.'],['Sharper medals','The gold medal on Play has cleaner edges, and your medals in Stats are sharper.']]],
  ['0.9.5',[['Reviews and ideas','Rate the app, ask for a feature or report a problem. It goes straight to the person who makes Ward Rush, and the answer comes back to you. It is in Settings.',1]]],
@@ -8047,7 +8059,7 @@ document.head.append(Object.assign(document.createElement('style'),{textContent:
 .pfan.pfan{display:inline-flex;flex:none!important;align-items:center;padding:0 4px}.pfan>span{display:block;border-radius:50%;rotate:calc(var(--i)*7deg);translate:0 calc(var(--y)*1px);animation:pfan .62s ${MSP} backwards}.pfan>span+span{margin-inline-start:-13px}.pfan .pf{width:32px!important;display:block!important}.pfan.st>span{animation:none}
 @keyframes pfan{from{translate:calc(var(--i)*-19px) 10px;rotate:0deg;opacity:0}}
 .palO{margin-bottom:8px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 2px;font-weight:700}.palO .pf{width:46px!important}.palO .pfan>span+span{margin-inline-start:-15px}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.shelf .skin{animation:shD linear both;animation-timeline:view(inline)}}}
+/* tiles out of sight are not painted and stand still */.shelf[data-skc]{min-height:172px}.shelf[data-skc] .skin{content-visibility:auto;contain-intrinsic-size:112px 166px}@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.shelf:not([data-skc]) .skin{animation:shD linear both;animation-timeline:view(inline)}}}
 @keyframes shD{0%{transform:perspective(620px) rotateY(-44deg) scale(.8)}26%{transform:perspective(620px) rotateY(-13deg) scale(.94)}50%{transform:perspective(620px)}74%{transform:perspective(620px) rotateY(13deg) scale(.94)}100%{transform:perspective(620px) rotateY(44deg) scale(.8)}}
 @media(prefers-reduced-motion:reduce){.pfan>span{animation:none}}`}));
 
@@ -8695,6 +8707,11 @@ async function crSend(){const L=window.WRE||[];if(!API||CR.b)return;CR.b=1;try{w
     if(CR.n<5&&!CR.seen.has(k)&&!/^(Script error|ResizeObserver|AbortError|NotAllowedError|TypeError: (Failed to fetch|Load failed|NetworkError))/.test(m)){const r=await call('wr_crashed',{p_v:e.v||VER,p_dev:crDev(),p_msg:m,p_at:crAt(e.s)});if(r.error==='net')return;CR.n++;CR.seen.add(k)}
     L.shift();crKeep(L)}}finally{CR.b=0}}
 const crKeep=L=>{try{if(L.length)localStorage.setItem('wr-crash',JSON.stringify(L.slice(-5)));else localStorage.removeItem('wr-crash')}catch(e){}};
+/* which page is open, written before it is drawn (see load.js) */
+if(window.WRUP!==undefined){const up=()=>{try{if(document.hidden)localStorage.removeItem('wr-up');else localStorage.setItem('wr-up',(D?'duel':G?'round':location.hash.slice(1).split(/[=?]/)[0]||'play')+(!G&&!D&&history.state?.sg?' '+history.state.sg:''))}catch(e){}},off=()=>{try{localStorage.removeItem('wr-up')}catch(e){}};
+  const s0=show;show=function(){up();s0()};addEventListener('popstate',up);document.addEventListener('visibilitychange',up);addEventListener('pagehide',off);addEventListener('pageshow',up);up();
+  /* alive for 20 seconds: a good start */setTimeout(()=>{try{localStorage.setItem('wr-upn','0')}catch(e){}},2e4);
+  if(WRUP){(window.WRE||=[]).push({m:`Closed by the phone on ${WRUP.replace(/[^a-z ]/g,'').slice(0,24)}`,s:'',v:VER});if(WRUN>1&&!calmOn()){CLM.add('calm');calmMore();dispatchEvent(new Event('resize'));setTimeout(()=>toast('Calm look for now, because the app stopped twice'),5e3)}}}
 if(window.WRE)for(const e of WRE)e.v=e.o&&!e.s.includes(WRA)?'0':VER; // 0: from before an update
 setTimeout(()=>{crSend();addEventListener('wrcrash',()=>setTimeout(crSend,1500))},8e3);
 {const n=won.length;award();if(won.length>1)won=won.slice(-1);save()} // progress from before badges existed: celebrate only the top one
